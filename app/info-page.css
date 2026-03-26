@@ -1,0 +1,90 @@
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background:
+        radial-gradient(circle at top left, rgba(203, 78, 64, 0.14), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.04), transparent 24%),
+        #0e0e0e;
+      color: #dbdad6;
+      overflow-x: hidden;
+    }
+
+    .page-shell {
+      min-height: 100svh;
+      padding: clamp(84px, 10vh, 104px) clamp(20px, 4vw, 36px) clamp(28px, 5vh, 42px);
+      display: grid;
+      place-items: center;
+      box-sizing: border-box;
+    }
+
+    .page-menu {
+      top: 28px;
+      right: 28px;
+      min-height: 0;
+      z-index: 40;
+    }
+
+    .page-menu .menu-header {
+      cursor: grab;
+    }
+
+    .page-menu .menu-header:active {
+      cursor: grabbing;
+    }
+
+    .page-panel {
+      width: min(100%, 720px);
+      padding: clamp(24px, 4vw, 36px);
+      background: rgba(18, 18, 18, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.28);
+    }
+
+    .page-kicker {
+      margin: 0 0 14px;
+      color: #cb4e40;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .page-title {
+      margin: 0;
+      color: #cb4e40;
+      font-size: clamp(2.2rem, 5vw, 4.6rem);
+      line-height: 0.94;
+      letter-spacing: -0.045em;
+    }
+
+    .page-copy {
+      margin: 18px 0 0;
+      max-width: 34ch;
+      font-size: clamp(1rem, 1.4vw, 1.14rem);
+      line-height: 1.72;
+    }
+
+    @media (max-width: 900px) {
+      .page-menu {
+        top: 14px;
+        right: 14px;
+        width: min(38vw, 188px);
+      }
+
+      .page-panel {
+        width: min(100%, 320px);
+        padding: 22px 18px;
+      }
+
+      .page-title {
+        font-size: clamp(2rem, 9vw, 3rem);
+      }
+
+      .page-copy {
+        max-width: 24ch;
+        font-size: 0.94rem;
+        line-height: 1.62;
+      }
+    }
+  
