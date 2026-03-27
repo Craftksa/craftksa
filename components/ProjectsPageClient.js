@@ -1,47 +1,46 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import PageMenuCard from "./PageMenuCard";
+import ProjectCaseStudyOverlay from "./ProjectCaseStudyOverlay";
 import SiteLogo from "./SiteLogo";
 import { setupFloatingPageMenu } from "./pageMenuBehavior";
-
-const projects = [
-  {
-    title: "ÙÙŠÙ„Ø§ ÙØ§Ø®Ø±Ø©",
-    image: {
-      src: "/assets/images/project01.jpg",
-      width: 7680,
-      height: 4785,
-    },
-  },
-  {
-    title: "ÙÙŠÙ„Ø§ Ø³ÙƒÙ†ÙŠØ© ÙØ§Ø®Ø±Ø© Ø¨ØªØµÙ…ÙŠÙ… Ø¹ØµØ±ÙŠ",
-    image: {
-      src: "/assets/images/project02.jpg",
-      width: 7680,
-      height: 5114,
-    },
-  },
-  {
-    title: "Ù‚ØµØ± ÙØ§Ø®Ø± Ø¨ØªØµÙ…ÙŠÙ… Ø¹ØµØ±ÙŠ",
-    image: {
-      src: "/assets/images/project03.jpg",
-      width: 7680,
-      height: 5120,
-    },
-  },
-  {
-    title: "Ù‚ØµØ± Ø³ÙƒÙ†ÙŠ ÙØ§Ø®Ø± Ø¨ØªØµÙ…ÙŠÙ… Ø¹ØµØ±ÙŠ",
-    image: {
-      src: "/assets/images/project04.jpg",
-      width: 7680,
-      height: 5090,
-    },
-  },
-];
+import { projects } from "./projectsData";
 
 export default function ProjectsPageClient() {
+  const [selectedProjectSlug, setSelectedProjectSlug] = useState(null);
+  const [currentLanguage, setCurrentLanguage] = useState("en");
+  const selectedProjectSlugRef = useRef(null);
+  const activeProjectIndexRef = useRef(0);
+  const wasDraggingRef = useRef(false);
+  const currentLanguageRef = useRef("en");
+  const animateToProjectRef = useRef(() => {});
+
+  useEffect(() => {
+    currentLanguageRef.current = currentLanguage;
+  }, [currentLanguage]);
+
+  function openProject(index) {
+    const project = projects[index];
+
+    if (!project?.detail) {
+      return;
+    }
+
+    selectedProjectSlugRef.current = project.slug;
+    setSelectedProjectSlug(project.slug);
+  }
+
+  function closeProject() {
+    selectedProjectSlugRef.current = null;
+    setSelectedProjectSlug(null);
+  }
+
+  function toggleLanguage() {
+    setCurrentLanguage((current) => (current === "en" ? "ar" : "en"));
+  }
+
   useEffect(() => {
     const controller = new AbortController();
     const { signal } = controller;
@@ -49,6 +48,7 @@ export default function ProjectsPageClient() {
     const projectsViewport = document.getElementById("projectsViewport");
     const projectsPrevBtn = document.getElementById("projectsPrevBtn");
     const projectsNextBtn = document.getElementById("projectsNextBtn");
+    const supportsPointerEvents = "PointerEvent" in window;
 
     if (!projectsViewport || !projectsPrevBtn || !projectsNextBtn) {
       return () => controller.abort();
@@ -68,17 +68,6 @@ export default function ProjectsPageClient() {
     const projectCards = Array.from(
       projectsViewport.querySelectorAll(".project-card")
     );
-
-    projectCards.forEach((card, index) => {
-      card.addEventListener(
-        "click",
-        () => {
-          if (wasDragging) return;
-          animateToProject(index);
-        },
-        { signal }
-      );
-    });
 
     function normalizePosition(value) {
       const total = projectCards.length;
@@ -166,6 +155,7 @@ export default function ProjectsPageClient() {
       });
 
       activeProjectIndex = nearestIndex;
+      activeProjectIndexRef.current = nearestIndex;
     }
 
     function animateToProject(targetIndex) {
@@ -194,10 +184,34 @@ export default function ProjectsPageClient() {
       animationFrameId = requestAnimationFrame(stepAnimation);
     }
 
+    animateToProjectRef.current = animateToProject;
+
+    function showPreviousProject() {
+      const isArabic = currentLanguageRef.current === "ar";
+      const targetIndex = isArabic
+        ? (activeProjectIndex + 1) % projects.length
+        : (activeProjectIndex - 1 + projects.length) % projects.length;
+
+      animateToProject(targetIndex);
+    }
+
+    function showNextProject() {
+      const isArabic = currentLanguageRef.current === "ar";
+      const targetIndex = isArabic
+        ? (activeProjectIndex - 1 + projects.length) % projects.length
+        : (activeProjectIndex + 1) % projects.length;
+
+      animateToProject(targetIndex);
+    }
+
     projectsPrevBtn.addEventListener(
       "click",
       () => {
-        animateToProject((activeProjectIndex - 1 + projects.length) % projects.length);
+        if (selectedProjectSlugRef.current) {
+          return;
+        }
+
+        showPreviousProject();
       },
       { signal }
     );
@@ -205,7 +219,11 @@ export default function ProjectsPageClient() {
     projectsNextBtn.addEventListener(
       "click",
       () => {
-        animateToProject((activeProjectIndex + 1) % projects.length);
+        if (selectedProjectSlugRef.current) {
+          return;
+        }
+
+        showNextProject();
       },
       { signal }
     );
@@ -213,10 +231,14 @@ export default function ProjectsPageClient() {
     document.addEventListener(
       "keydown",
       (event) => {
+        if (selectedProjectSlugRef.current) {
+          return;
+        }
+
         if (event.key === "ArrowLeft") {
-          animateToProject((activeProjectIndex - 1 + projects.length) % projects.length);
+          showPreviousProject();
         } else if (event.key === "ArrowRight") {
-          animateToProject((activeProjectIndex + 1) % projects.length);
+          showNextProject();
         }
       },
       { signal }
@@ -230,60 +252,140 @@ export default function ProjectsPageClient() {
     }
 
     function onGalleryPointerDown(event) {
+      if (selectedProjectSlugRef.current) return;
       if (event.pointerType === "mouse" && event.button !== 0) return;
-
-      cancelAnimationFrame(animationFrameId);
-      isGalleryDragging = true;
-      wasDragging = false;
-      pressedCardIndex =
+      const pointerPressedIndex =
         event.target instanceof Element
           ? event.target.closest(".project-card")?.getAttribute("data-index") ?? null
           : null;
-      dragStartX = event.clientX;
-      dragStartPosition = currentProjectPosition;
-      projectsViewport.classList.add("is-dragging");
+      startGalleryDrag(event.clientX, pointerPressedIndex);
       projectsViewport.setPointerCapture(event.pointerId);
     }
 
-    function onGalleryPointerMove(event) {
-      if (!isGalleryDragging) return;
+    function startGalleryDrag(clientX, pressedIndex = null) {
+      cancelAnimationFrame(animationFrameId);
+      isGalleryDragging = true;
+      wasDragging = false;
+      wasDraggingRef.current = false;
+      pressedCardIndex = pressedIndex;
+      dragStartX = clientX;
+      dragStartPosition = currentProjectPosition;
+      projectsViewport.classList.add("is-dragging");
+    }
 
-      const deltaX = event.clientX - dragStartX;
+    function updateGalleryDrag(clientX) {
+      const deltaX = clientX - dragStartX;
       if (Math.abs(deltaX) > 6) {
         wasDragging = true;
+        wasDraggingRef.current = true;
       }
 
-      currentProjectPosition = dragStartPosition - deltaX / getDragUnit();
+      const dragDirection = currentLanguageRef.current === "ar" ? 1 : -1;
+      currentProjectPosition =
+        dragStartPosition + (deltaX / getDragUnit()) * dragDirection;
       updateGallery();
     }
 
-    function onGalleryPointerUp(event) {
-      if (!isGalleryDragging) return;
-
+    function finishGalleryDrag() {
       isGalleryDragging = false;
       projectsViewport.classList.remove("is-dragging");
-      if (projectsViewport.hasPointerCapture(event.pointerId)) {
-        projectsViewport.releasePointerCapture(event.pointerId);
-      }
 
       const snappedIndex = getNearestProjectIndex(currentProjectPosition);
-      const targetIndex =
-        !wasDragging && pressedCardIndex !== null
-          ? Number(pressedCardIndex)
-          : snappedIndex;
+      const clickedIndex =
+        !wasDragging && pressedCardIndex !== null ? Number(pressedCardIndex) : null;
 
-      animateToProject(targetIndex);
+      if (clickedIndex !== null) {
+        if (clickedIndex === activeProjectIndex && projects[clickedIndex]?.detail) {
+          animateToProject(clickedIndex);
+          openProject(clickedIndex);
+          pressedCardIndex = null;
+
+          window.setTimeout(() => {
+            wasDragging = false;
+            wasDraggingRef.current = false;
+          }, 40);
+          return;
+        }
+
+        animateToProject(clickedIndex);
+        pressedCardIndex = null;
+
+        window.setTimeout(() => {
+          wasDragging = false;
+          wasDraggingRef.current = false;
+        }, 40);
+        return;
+      }
+
+      animateToProject(snappedIndex);
       pressedCardIndex = null;
 
       window.setTimeout(() => {
         wasDragging = false;
+        wasDraggingRef.current = false;
       }, 40);
+    }
+
+    function onGalleryPointerMove(event) {
+      if (!isGalleryDragging) return;
+      updateGalleryDrag(event.clientX);
+    }
+
+    function onGalleryPointerUp(event) {
+      if (!isGalleryDragging) return;
+      if (projectsViewport.hasPointerCapture(event.pointerId)) {
+        projectsViewport.releasePointerCapture(event.pointerId);
+      }
+      finishGalleryDrag();
+    }
+
+    function onGalleryTouchStart(event) {
+      if (selectedProjectSlugRef.current) return;
+
+      const touch = event.touches[0];
+      if (!touch) return;
+
+      const pressedIndex =
+        event.target instanceof Element
+          ? event.target.closest(".project-card")?.getAttribute("data-index") ?? null
+          : null;
+
+      startGalleryDrag(touch.clientX, pressedIndex);
+    }
+
+    function onGalleryTouchMove(event) {
+      if (!isGalleryDragging) return;
+
+      const touch = event.touches[0];
+      if (!touch) return;
+
+      event.preventDefault();
+      updateGalleryDrag(touch.clientX);
+    }
+
+    function onGalleryTouchEnd() {
+      if (!isGalleryDragging) return;
+      finishGalleryDrag();
     }
 
     projectsViewport.addEventListener("pointerdown", onGalleryPointerDown, { signal });
     projectsViewport.addEventListener("pointermove", onGalleryPointerMove, { signal });
     projectsViewport.addEventListener("pointerup", onGalleryPointerUp, { signal });
     projectsViewport.addEventListener("pointercancel", onGalleryPointerUp, { signal });
+    if (!supportsPointerEvents) {
+      projectsViewport.addEventListener("touchstart", onGalleryTouchStart, {
+        signal,
+        passive: true,
+      });
+      projectsViewport.addEventListener("touchmove", onGalleryTouchMove, {
+        signal,
+        passive: false,
+      });
+      projectsViewport.addEventListener("touchend", onGalleryTouchEnd, { signal });
+      projectsViewport.addEventListener("touchcancel", onGalleryTouchEnd, {
+        signal,
+      });
+    }
 
     function resetProjectsGallery() {
       activeProjectIndex = 0;
@@ -291,7 +393,13 @@ export default function ProjectsPageClient() {
       updateGallery();
     }
 
-    window.addEventListener("resize", updateGallery, { signal });
+    window.addEventListener(
+      "resize",
+      () => {
+        updateGallery();
+      },
+      { signal }
+    );
     window.addEventListener("pageshow", resetProjectsGallery, { signal });
     resetProjectsGallery();
 
@@ -300,6 +408,41 @@ export default function ProjectsPageClient() {
       controller.abort();
     };
   }, []);
+
+  useEffect(() => {
+    function handleProjectDialogKeydown(event) {
+      if (event.key === "Escape") {
+        closeProject();
+      }
+    }
+
+    if (!selectedProjectSlug) {
+      return undefined;
+    }
+
+    document.addEventListener("keydown", handleProjectDialogKeydown);
+
+    return () => {
+      document.removeEventListener("keydown", handleProjectDialogKeydown);
+    };
+  }, [selectedProjectSlug]);
+
+  const selectedProject =
+    projects.find((project) => project.slug === selectedProjectSlug) ?? null;
+
+  function handleProjectCardClick(index) {
+    if (wasDraggingRef.current) {
+      return;
+    }
+
+    if (index !== activeProjectIndexRef.current) {
+      return;
+    }
+
+    if (projects[index]?.detail) {
+      openProject(index);
+    }
+  }
 
   return (
     <>
@@ -312,37 +455,80 @@ export default function ProjectsPageClient() {
             <button
               className="nav-arrow arrow-left"
               id="projectsPrevBtn"
-              aria-label="Previous project"
+              aria-label={
+                currentLanguage === "ar" ? "المشروع السابق" : "Previous project"
+              }
             ></button>
             <div className="projects-viewport" id="projectsViewport">
-              {projects.map((project, index) => (
-                <article
-                  key={project.image.src}
-                  className="project-card"
-                  data-index={index}
-                >
-                  <Image
-                    className="project-card-image"
-                    src={project.image}
-                    alt={project.title}
-                    width={project.image.width}
-                    height={project.image.height}
-                    sizes="(max-width: 900px) 258px, 452px"
-                    quality={88}
-                    priority={index === 0}
-                    loading={index === 0 ? "eager" : "lazy"}
-                  />
-                </article>
-              ))}
+              {projects.map((project, index) => {
+                const localizedTitle = project.title[currentLanguage];
+
+                return (
+                  <article
+                    key={project.image.src}
+                    className="project-card"
+                    data-index={index}
+                    tabIndex={0}
+                    role="button"
+                    aria-label={
+                      project.detail
+                        ? currentLanguage === "ar"
+                          ? `عرض تفاصيل ${localizedTitle}`
+                          : `Open details for ${localizedTitle}`
+                        : localizedTitle
+                    }
+                    onClick={() => {
+                      handleProjectCardClick(index);
+                    }}
+                    onKeyDown={(event) => {
+                      if (event.key !== "Enter" && event.key !== " ") {
+                        return;
+                      }
+
+                      event.preventDefault();
+
+                      if (index !== activeProjectIndexRef.current) {
+                        animateToProjectRef.current(index);
+                        return;
+                      }
+
+                      if (project.detail) {
+                        openProject(index);
+                      }
+                    }}
+                  >
+                    <Image
+                      className="project-card-image"
+                      src={project.image}
+                      alt={localizedTitle}
+                      width={project.image.width}
+                      height={project.image.height}
+                      sizes="(max-width: 900px) 258px, 452px"
+                      quality={88}
+                      priority={index === 0}
+                      loading={index === 0 ? "eager" : "lazy"}
+                    />
+                  </article>
+                );
+              })}
             </div>
             <button
               className="nav-arrow arrow-right"
               id="projectsNextBtn"
-              aria-label="Next project"
+              aria-label={currentLanguage === "ar" ? "المشروع التالي" : "Next project"}
             ></button>
           </section>
         </div>
       </main>
+
+      {selectedProject ? (
+        <ProjectCaseStudyOverlay
+          project={selectedProject}
+          language={currentLanguage}
+          onToggleLanguage={toggleLanguage}
+          onClose={closeProject}
+        />
+      ) : null}
     </>
   );
 }
