@@ -15,8 +15,6 @@ export default function PageMenuCard() {
         <a href="/">Home</a>
         <a href="/services">Services</a>
         <a href="/projects">Projects</a>
-        <a href="/join-our-team">Join Our Team</a>
-        <a href="/our-clients">Our Clients</a>
       </div>
     </div>
   );

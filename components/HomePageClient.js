@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import PremiumIntroCta from "./PremiumIntroCta";
 import SiteLogo from "./SiteLogo";
 
 export default function HomePageClient() {
+  const [isHeroContentVisible, setIsHeroContentVisible] = useState(false);
+
   useEffect(() => {
     const controller = new AbortController();
     const { signal } = controller;
@@ -487,11 +490,8 @@ export default function HomePageClient() {
     function pruneMenuLinks() {
       const links = menuLinks.querySelectorAll("a");
 
-      if (links.length >= 7) {
+      if (links.length >= 5) {
         links[2].remove();
-        links[links.length - 1].remove();
-      } else if (links.length >= 6) {
-        links[1].remove();
         links[links.length - 1].remove();
       }
     }
@@ -524,8 +524,6 @@ export default function HomePageClient() {
         "#",
         "/services",
         "/projects",
-        "/join-our-team",
-        "/our-clients",
       ];
 
       orderedHrefs.forEach((href, index) => {
@@ -543,8 +541,6 @@ export default function HomePageClient() {
           "المدونة",
           "الخدمات",
           "المشاريع",
-          "انضم لنا",
-          "عملاؤنا",
         ];
 
         arabicLabels.forEach((label, index) => {
@@ -560,8 +556,6 @@ export default function HomePageClient() {
         "Blog",
         "Services",
         "Projects",
-        "Join Our Team",
-        "Our Clients",
       ];
 
       englishLabels.forEach((label, index) => {
@@ -573,9 +567,9 @@ export default function HomePageClient() {
     function ensurePrimaryMenuCount() {
       const links = menuLinks.querySelectorAll("a");
 
-      if (links.length >= 6) return;
+      if (links.length >= 4) return;
 
-      const missingCount = 6 - links.length;
+      const missingCount = 4 - links.length;
       for (let index = 0; index < missingCount; index += 1) {
         const extraLink = document.createElement("a");
         extraLink.href = "#";
@@ -599,8 +593,7 @@ export default function HomePageClient() {
             <a href="#">الرئيسية</a>
             <a href="#">من نحن</a>
             <a href="#">الخدمات</a>
-            <a href="#">انضم لنا</a>
-            <a href="#">عملاؤنا</a>
+            <a href="#">المشاريع</a>
             <a href="#">تواصل</a>
           `;
           menuLangToggle.textContent = "EN";
@@ -611,8 +604,6 @@ export default function HomePageClient() {
             <a href="#">About</a>
             <a href="/services">Services</a>
             <a href="/projects">Projects</a>
-            <a href="/join-our-team">Join Our Team</a>
-            <a href="/our-clients">Our Clients</a>
             <a href="#">Contact Us</a>
           `;
           menuLangToggle.textContent = "AR";
@@ -714,7 +705,7 @@ export default function HomePageClient() {
     }
 
     function isOverlayTarget(target) {
-      return Boolean(target?.closest(".note-card, .menu-card, .control-bar"));
+      return Boolean(target?.closest(".note-card, .menu-card, .control-bar, .premium-intro"));
     }
 
     enterServices.addEventListener(
@@ -836,195 +827,210 @@ export default function HomePageClient() {
 
   return (
     <section className="hero theme-0" id="hero">
-      <SiteLogo />
+      <PremiumIntroCta
+        onDockComplete={() => {
+          setIsHeroContentVisible(true);
+        }}
+      />
 
-      <button
-        className="nav-arrow arrow-top"
-        data-direction="top"
-        aria-label="Previous section"
-      ></button>
-      <button
-        className="nav-arrow arrow-right"
-        data-direction="right"
-        aria-label="Next section"
-      ></button>
-      <button
-        className="nav-arrow arrow-bottom"
-        data-direction="bottom"
-        aria-label="Next section"
-      ></button>
-      <button
-        className="nav-arrow arrow-left"
-        data-direction="left"
-        aria-label="Previous section"
-      ></button>
+      <div
+        style={{
+          opacity: isHeroContentVisible ? 1 : 0,
+          visibility: isHeroContentVisible ? "visible" : "hidden",
+          pointerEvents: isHeroContentVisible ? "auto" : "none",
+          transition: "opacity 420ms cubic-bezier(0.22, 1, 0.36, 1)",
+        }}
+      >
+        <SiteLogo />
 
-      <div className="note-card" id="noteCard">
-        <div className="note-header" id="noteHeader">
-          <div className="note-header-left">
-            <span className="note-dot"></span>
-            <span className="note-title" id="noteTitle">
-              Contact
-            </span>
+        <button
+          className="nav-arrow arrow-top"
+          data-direction="top"
+          aria-label="Previous section"
+        ></button>
+        <button
+          className="nav-arrow arrow-right"
+          data-direction="right"
+          aria-label="Next section"
+        ></button>
+        <button
+          className="nav-arrow arrow-bottom"
+          data-direction="bottom"
+          aria-label="Next section"
+        ></button>
+        <button
+          className="nav-arrow arrow-left"
+          data-direction="left"
+          aria-label="Previous section"
+        ></button>
+
+        <div className="note-card" id="noteCard">
+          <div className="note-header" id="noteHeader">
+            <div className="note-header-left">
+              <span className="note-dot"></span>
+              <span className="note-title" id="noteTitle">
+                Contact
+              </span>
+            </div>
+
+            <button className="lang-toggle" id="langToggle">
+              AR
+            </button>
           </div>
 
-          <button className="lang-toggle" id="langToggle">
-            AR
-          </button>
-        </div>
+          <div className="note-body" id="noteBody">
+            <p>
+              <a className="note-link" href="https://wa.me/966555364848" target="_blank">
+                +966 55 536 4848
+              </a>
+            </p>
 
-        <div className="note-body" id="noteBody">
-          <p>
-            <a className="note-link" href="https://wa.me/966555364848" target="_blank">
-              +966 55 536 4848
-            </a>
-          </p>
-
-          <p>
-            <a className="note-link" href="mailto:info@craftksa.com">
-              info@craftksa.com
-            </a>
-          </p>
-
-          <br />
-
-          <p>
-            <a className="note-link" href="https://craftksa.com" target="_blank">
-              craftksa.com
-            </a>
-          </p>
-
-          <br />
-
-          <div className="note-socials">
-            <a href="https://www.linkedin.com/company/craftksa/" target="_blank">
-              in
-            </a>
-            <a href="https://www.instagram.com/craftksa_/" target="_blank">
-              ig
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div className="note-card about-card" id="aboutCard">
-        <div className="note-header" id="aboutHeader">
-          <div className="note-header-left">
-            <span className="note-dot"></span>
-            <span className="note-title" id="aboutTitle">
-              About Us
-            </span>
-          </div>
-
-          <button className="lang-toggle" id="aboutLangToggle">
-            AR
-          </button>
-        </div>
-
-        <div className="about-inner">
-          <div className="note-body collapsed" id="aboutBody">
-            <p id="aboutHeading">
-              Guiding every project with structured oversight and a clear, purposeful vision
+            <p>
+              <a className="note-link" href="mailto:info@craftksa.com">
+                info@craftksa.com
+              </a>
             </p>
 
             <br />
 
-            <p id="aboutText">
-              Craft was established to provide owners with disciplined project leadership
-              grounded in integrity, clarity, and precise coordination. We focus on
-              understanding the client&apos;s goals and ensuring that every requirement,
-              specification, and decision is managed with accuracy and professionalism.
+            <p>
+              <a className="note-link" href="https://craftksa.com" target="_blank">
+                craftksa.com
+              </a>
             </p>
+
+            <br />
+
+            <div className="note-socials">
+              <a href="https://www.linkedin.com/company/craftksa/" target="_blank">
+                in
+              </a>
+              <a href="https://www.instagram.com/craftksa_/" target="_blank">
+                ig
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="note-card about-card" id="aboutCard">
+          <div className="note-header" id="aboutHeader">
+            <div className="note-header-left">
+              <span className="note-dot"></span>
+              <span className="note-title" id="aboutTitle">
+                About Us
+              </span>
+            </div>
+
+            <button className="lang-toggle" id="aboutLangToggle">
+              AR
+            </button>
           </div>
 
-          <a href="#" className="note-link about-more" id="aboutMore">
-            More
-          </a>
-        </div>
-      </div>
+          <div className="about-inner">
+            <div className="note-body collapsed" id="aboutBody">
+              <p id="aboutHeading">
+                Guiding every project with structured oversight and a clear, purposeful
+                vision
+              </p>
 
-      <div className="menu-card" id="menuCard">
-        <div className="menu-header" id="menuHeader">
-          <div className="menu-header-left">
-            <span className="menu-dot"></span>
-            <span className="menu-title">Explore</span>
-          </div>
+              <br />
 
-          <button className="lang-toggle" id="menuLangToggle">
-            AR
-          </button>
-        </div>
+              <p id="aboutText">
+                Craft was established to provide owners with disciplined project
+                leadership grounded in integrity, clarity, and precise coordination. We
+                focus on understanding the client&apos;s goals and ensuring that every
+                requirement, specification, and decision is managed with accuracy and
+                professionalism.
+              </p>
+            </div>
 
-        <div className="menu-links" id="menuLinks">
-          <a href="/">Home</a>
-          <a href="#">Blog</a>
-          <a href="/services">Services</a>
-          <a href="/projects">Projects</a>
-          <a href="/join-our-team">Join Our Team</a>
-          <a href="/our-clients">Our Clients</a>
-        </div>
-      </div>
-
-      <div className="note-card blog-card is-empty" id="blogCard">
-        <div className="note-header" id="blogHeader">
-          <div className="note-header-left">
-            <span className="note-dot"></span>
-            <span className="note-title" id="blogTitle">
-              Blog
-            </span>
-          </div>
-
-          <button className="lang-toggle" id="blogLangToggle">
-            AR
-          </button>
-        </div>
-
-        <div className="blog-inner">
-          <div className="note-body blog-body collapsed" id="blogBody">
-            <a href="#" className="note-link blog-post-title" id="blogPostTitle">
-              Sample article title
+            <a href="#" className="note-link about-more" id="aboutMore">
+              More
             </a>
-            <p className="blog-post-excerpt" id="blogPostExcerpt">
-              Sample excerpt text for a future blog article will appear here.
-            </p>
           </div>
         </div>
-      </div>
 
-      <div className="control-bar" id="controlBar">
-        <div className="control-bar-header" id="controlBarHeader">
-          <button className="control-enter" id="enterServices">
-            Enter
-          </button>
+        <div className="menu-card" id="menuCard">
+          <div className="menu-header" id="menuHeader">
+            <div className="menu-header-left">
+              <span className="menu-dot"></span>
+              <span className="menu-title">Explore</span>
+            </div>
 
-          <div className="control-actions">
-            <button
-              className="control-icon-btn"
-              id="reorderCardsBtn"
-              aria-label="Reorder cards"
-            >
-              <span className="icon-lines" aria-hidden="true">
-                <span className="icon-line"></span>
-                <span className="icon-line"></span>
-                <span className="icon-line"></span>
-                <span className="icon-dot"></span>
-                <span className="icon-dot"></span>
-                <span className="icon-dot"></span>
+            <button className="lang-toggle" id="menuLangToggle">
+              AR
+            </button>
+          </div>
+
+          <div className="menu-links" id="menuLinks">
+            <a href="/">Home</a>
+            <a href="#">Blog</a>
+            <a href="/services">Services</a>
+            <a href="/projects">Projects</a>
+          </div>
+        </div>
+
+        <div className="note-card blog-card is-empty" id="blogCard">
+          <div className="note-header" id="blogHeader">
+            <div className="note-header-left">
+              <span className="note-dot"></span>
+              <span className="note-title" id="blogTitle">
+                Blog
               </span>
+            </div>
+
+            <button className="lang-toggle" id="blogLangToggle">
+              AR
+            </button>
+          </div>
+
+          <div className="blog-inner">
+            <div className="note-body blog-body collapsed" id="blogBody">
+              <a href="#" className="note-link blog-post-title" id="blogPostTitle">
+                Sample article title
+              </a>
+              <p className="blog-post-excerpt" id="blogPostExcerpt">
+                Sample excerpt text for a future blog article will appear here.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="control-bar" id="controlBar">
+          <div className="control-bar-header" id="controlBarHeader">
+            <button className="control-enter" id="enterServices">
+              Enter
             </button>
 
-            <button
-              className="control-icon-btn"
-              id="toggleCardsBtn"
-              aria-label="Hide or show cards"
-            >
-              <span className="icon-expand" aria-hidden="true">
-                <span className="expand-corner top-left"></span>
-                <span className="expand-corner top-right"></span>
-                <span className="expand-corner bottom-left"></span>
-                <span className="expand-corner bottom-right"></span>
-              </span>
-            </button>
+            <div className="control-actions">
+              <button
+                className="control-icon-btn"
+                id="reorderCardsBtn"
+                aria-label="Reorder cards"
+              >
+                <span className="icon-lines" aria-hidden="true">
+                  <span className="icon-line"></span>
+                  <span className="icon-line"></span>
+                  <span className="icon-line"></span>
+                  <span className="icon-dot"></span>
+                  <span className="icon-dot"></span>
+                  <span className="icon-dot"></span>
+                </span>
+              </button>
+
+              <button
+                className="control-icon-btn"
+                id="toggleCardsBtn"
+                aria-label="Hide or show cards"
+              >
+                <span className="icon-expand" aria-hidden="true">
+                  <span className="expand-corner top-left"></span>
+                  <span className="expand-corner top-right"></span>
+                  <span className="expand-corner bottom-left"></span>
+                  <span className="expand-corner bottom-right"></span>
+                </span>
+              </button>
+            </div>
           </div>
         </div>
       </div>

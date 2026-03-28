@@ -2,16 +2,12 @@ const englishMenuMarkup = `
   <a href="/">Home</a>
   <a href="/services">Services</a>
   <a href="/projects">Projects</a>
-  <a href="/join-our-team">Join Our Team</a>
-  <a href="/our-clients">Our Clients</a>
 `;
 
 const arabicMenuMarkup = `
   <a href="/">&#1575;&#1604;&#1585;&#1574;&#1610;&#1587;&#1610;&#1577;</a>
   <a href="/services">&#1575;&#1604;&#1582;&#1583;&#1605;&#1575;&#1578;</a>
   <a href="/projects">&#1575;&#1604;&#1605;&#1588;&#1575;&#1585;&#1610;&#1593;</a>
-  <a href="/join-our-team">&#1575;&#1606;&#1590;&#1605; &#1604;&#1606;&#1575;</a>
-  <a href="/our-clients">&#1593;&#1605;&#1604;&#1575;&#1572;&#1606;&#1575;</a>
 `;
 
 export function setupFloatingPageMenu({ signal } = {}) {
