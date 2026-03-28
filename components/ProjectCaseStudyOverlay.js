@@ -65,6 +65,11 @@ export default function ProjectCaseStudyOverlay({
 
   const { detail } = project;
   const [inspirationSection, conceptSection] = detail.sections;
+  const conceptSecondaryImage = conceptSection?.images?.[1];
+  const conceptSecondaryImageAlt =
+    conceptSecondaryImage?.alt?.[language] ||
+    conceptSecondaryImage?.alt?.en ||
+    "";
 
   return (
     <div
@@ -182,15 +187,17 @@ export default function ProjectCaseStudyOverlay({
                 <p>{conceptSection.text[language]}</p>
               </div>
 
-              <div className="case-study-media-card case-study-media-card-compact">
-                <Image
-                  src={conceptSection.images[1].src}
-                  alt={conceptSection.images[1].alt[language]}
-                  fill
-                  sizes="(max-width: 900px) 100vw, 28vw"
-                  className="case-study-image"
-                />
-              </div>
+              {conceptSecondaryImage?.src ? (
+                <div className="case-study-media-card case-study-media-card-compact">
+                  <Image
+                    src={conceptSecondaryImage.src}
+                    alt={conceptSecondaryImageAlt}
+                    fill
+                    sizes="(max-width: 900px) 100vw, 28vw"
+                    className="case-study-image"
+                  />
+                </div>
+              ) : null}
             </div>
           </section>
         </div>

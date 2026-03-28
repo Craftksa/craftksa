@@ -403,5 +403,117 @@ export const projects = [
       width: 7680,
       height: 5090,
     },
+    detail: {
+      title: {
+        en: "Luxury Residential Palace",
+        ar: "قصر سكني فاخر",
+      },
+      intro: {
+        en: "A luxurious and elegant residential palace executed by Craft with premium finishes, precise delivery, and an exceptional living experience defined by quality and distinction.",
+        ar: "قصر سكني فاخر وأنيق من تنفيذ كرافت، يجمع بين التشطيبات الراقية ودقة التنفيذ لتقديم تجربة سكنية استثنائية تعكس الجودة والتميز.",
+      },
+      heroImage: {
+        src: "/assets/images/project04_01.jpg",
+        alt: {
+          en: "Main hero image of Craft's luxury residential palace project",
+          ar: "الصورة الرئيسية لمشروع القصر السكني الفاخر من تنفيذ كرافت",
+        },
+      },
+      infoItems: [
+        {
+          icon: "schedule",
+          label: {
+            en: "Project Duration",
+            ar: "مدة المشروع",
+          },
+          value: {
+            en: "According to the scheduled timeline to ensure on-time delivery.",
+            ar: "وفق الجدول الزمني المحدد لضمان التسليم في الوقت المحدد",
+          },
+        },
+        {
+          icon: "quality",
+          label: {
+            en: "Quality Standards",
+            ar: "معايير الجودة",
+          },
+          value: {
+            en: "Luxury finishes, premium materials, and meticulous attention to the smallest details.",
+            ar: "تشطيبات فاخرة، مواد عالية الجودة، واهتمام دقيق بأدق التفاصيل",
+          },
+        },
+        {
+          icon: "target",
+          label: {
+            en: "Project Goal",
+            ar: "هدف المشروع",
+          },
+          value: {
+            en: "To build a luxurious and elegant palace with the highest quality standards, ensuring precision in execution and delivering an exceptional residential experience.",
+            ar: "تنفيذ قصر فاخر وأنيق بأعلى معايير الجودة، مع ضمان الدقة في التنفيذ وتقديم تجربة سكنية استثنائية",
+          },
+        },
+        {
+          icon: "area",
+          label: {
+            en: "Total Area",
+            ar: "المساحة الإجمالية",
+          },
+          value: {
+            en: "1,375 m²",
+            ar: "1,375 م²",
+          },
+        },
+      ],
+      sections: [
+        {
+          id: "inspiration",
+          label: {
+            en: "Inspiration",
+            ar: "الإلهام",
+          },
+          text: {
+            en: "This project reflects Craft's commitment to excellence, where every element, from structure to the finest finishes, is completed with the highest levels of craftsmanship and luxury.",
+            ar: "يعكس هذا المشروع التزام كرافت بالتميز، حيث يتم تنفيذ كل عنصر، من الهيكل إلى أدق التشطيبات، بأعلى مستويات الحرفية والفخامة.",
+          },
+          images: [
+            {
+              src: "/assets/images/project04_02.jpg",
+              alt: {
+                en: "Architectural detail from the luxury residential palace project",
+                ar: "تفاصيل معمارية من مشروع القصر السكني الفاخر",
+              },
+            },
+            {
+              src: "/assets/images/project04_03.jpg",
+              alt: {
+                en: "Wide project view from the luxury residential palace",
+                ar: "لقطة واسعة من مشروع القصر السكني الفاخر",
+              },
+            },
+          ],
+        },
+        {
+          id: "concept",
+          label: {
+            en: "Concept",
+            ar: "المفهوم",
+          },
+          text: {
+            en: "A contemporary architectural masterpiece by Craft, combining luxury and functionality with the highest standards of quality and precision. The palace reflects a refined modern lifestyle, blending sleek design with upscale finishes. With expert craftsmanship and meticulous attention to detail, Craft delivers a unique residential experience that demonstrates professionalism and excellence.",
+            ar: "تحفة معمارية حديثة من تنفيذ كرافت، تجمع بين الفخامة والعملية مع أعلى معايير الجودة والدقة. يعكس القصر أسلوب حياة عصري راقٍ، يجمع بين التصميم الأنيق والتشطيبات الفاخرة. من خلال الحرفية العالية والاهتمام الدقيق بالتفاصيل، تقدم كرافت تجربة سكنية فريدة تعكس الاحترافية والتميز.",
+          },
+          images: [
+            {
+              src: "/assets/images/project04_04.jpg",
+              alt: {
+                en: "Closing image from the luxury residential palace project",
+                ar: "صورة ختامية من مشروع القصر السكني الفاخر",
+              },
+            },
+          ],
+        },
+      ],
+    },
   },
 ];
