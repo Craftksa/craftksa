@@ -107,7 +107,7 @@ export default function PremiumIntroCta({
   heroId = "hero",
   anchorId = "enterServices",
   href = "https://craft-9kbvier24-craftksa.vercel.app/login?callbackUrl=%2F",
-  onDockComplete,
+  morphDelayMs = 3000,
 }) {
   const [language, setLanguage] = useState("en");
   const [isVisible, setIsVisible] = useState(false);
@@ -148,7 +148,7 @@ export default function PremiumIntroCta({
       window.requestAnimationFrame(() => {
         setIsDocked(true);
       });
-    }, 3000);
+    }, morphDelayMs);
 
     window.addEventListener("resize", measure);
 
@@ -157,19 +157,7 @@ export default function PremiumIntroCta({
       window.clearTimeout(morphTimer);
       window.removeEventListener("resize", measure);
     };
-  }, [anchorId, heroId]);
-
-  useEffect(() => {
-    if (!isButton || !isDocked || !onDockComplete) return;
-
-    const revealTimer = window.setTimeout(() => {
-      onDockComplete();
-    }, 900);
-
-    return () => {
-      window.clearTimeout(revealTimer);
-    };
-  }, [isButton, isDocked, onDockComplete]);
+  }, [anchorId, heroId, morphDelayMs]);
 
   const className = [
     styles.root,

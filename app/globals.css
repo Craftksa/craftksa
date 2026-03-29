@@ -163,12 +163,27 @@ body {
 
 .theme-1 {
   background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)),
-    url("/assets/images/hero02.jpg");
+    url("/assets/images/hero02.png");
 }
 
 .theme-2 {
   background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)),
     url("/assets/images/hero03.jpg");
+}
+
+.theme-3 {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)),
+    url("/assets/images/hero04.jpg");
+}
+
+.theme-4 {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)),
+    url("/assets/images/hero05.jpg");
+}
+
+.theme-5 {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)),
+    url("/assets/images/hero06.jpg");
 }
 
 /* ===== NOTE CARD BASE ===== */
@@ -834,6 +849,36 @@ body {
     min-height: 100svh;
     padding: 0;
     overflow: hidden;
+  }
+
+  .theme-0 {
+    background-size: auto 100%;
+    background-position: 61% 50%;
+  }
+
+  .theme-1 {
+    background-size: auto 100%;
+    background-position: 52% 50%;
+  }
+
+  .theme-2 {
+    background-size: auto 100%;
+    background-position: 50% 50%;
+  }
+
+  .theme-3 {
+    background-size: auto 100%;
+    background-position: 50% 50%;
+  }
+
+  .theme-4 {
+    background-size: auto 100%;
+    background-position: 50% 50%;
+  }
+
+  .theme-5 {
+    background-size: auto 100%;
+    background-position: 50% 50%;
   }
 
   .hero-content {
