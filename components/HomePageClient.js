@@ -1,28 +1,70 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useComponentLanguage } from "./useComponentLanguage";
 import PremiumIntroCta from "./PremiumIntroCta";
 import SiteLogo from "./SiteLogo";
+import { homeContent } from "../lib/siteTranslations";
 
 const HERO_CARDS_REVEAL_DELAY_MS = 3000;
 
-export default function HomePageClient() {
-  const [areHeroCardsVisible, setAreHeroCardsVisible] = useState(false);
+function setCardPosition(hero, card, left, top) {
+  if (!hero || !card || card.offsetParent === null) return;
 
-  const heroCardsRevealStyle = {
-    opacity: areHeroCardsVisible ? 1 : 0,
-    visibility: areHeroCardsVisible ? "visible" : "hidden",
-    pointerEvents: areHeroCardsVisible ? "auto" : "none",
-    transform: areHeroCardsVisible ? "translate3d(0, 0, 0)" : "translate3d(0, 14px, 0)",
-    filter: areHeroCardsVisible ? "blur(0px)" : "blur(8px)",
-    transition: [
-      "opacity 780ms cubic-bezier(0.22, 1, 0.36, 1)",
-      "transform 860ms cubic-bezier(0.22, 1, 0.36, 1)",
-      "filter 860ms cubic-bezier(0.22, 1, 0.36, 1)",
-      "visibility 0ms linear 0ms",
-    ].join(", "),
-    willChange: "opacity, transform, filter",
-  };
+  const heroRect = hero.getBoundingClientRect();
+  const cardRect = card.getBoundingClientRect();
+  const maxLeft = Math.max(0, heroRect.width - cardRect.width);
+  const maxTop = Math.max(0, heroRect.height - cardRect.height);
+  const safeLeft = Math.min(Math.max(left, 0), maxLeft);
+  const safeTop = Math.min(Math.max(top, 0), maxTop);
+
+  card.style.right = "auto";
+  card.style.transform = "none";
+  card.style.left = `${safeLeft}px`;
+  card.style.top = `${safeTop}px`;
+}
+
+function keepCardInBounds(hero, card) {
+  if (!hero || !card || card.offsetParent === null) return;
+
+  const heroRect = hero.getBoundingClientRect();
+  const cardRect = card.getBoundingClientRect();
+  const currentLeft = cardRect.left - heroRect.left;
+  const currentTop = cardRect.top - heroRect.top;
+
+  setCardPosition(hero, card, currentLeft, currentTop);
+}
+
+export default function HomePageClient() {
+  const contactLanguage = useComponentLanguage();
+  const aboutLanguage = useComponentLanguage();
+  const menuLanguage = useComponentLanguage();
+  const blogLanguage = useComponentLanguage();
+  const defaultContent = homeContent.ar;
+  const contactContent = homeContent[contactLanguage.language].contact;
+  const aboutContent = homeContent[aboutLanguage.language].about;
+  const menuContent = homeContent[menuLanguage.language].menu;
+  const blogContent = homeContent[blogLanguage.language].blog;
+  const [areHeroCardsVisible, setAreHeroCardsVisible] = useState(false);
+  const [isAboutExpanded, setIsAboutExpanded] = useState(false);
+
+  const heroCardsRevealStyle = useMemo(
+    () => ({
+      opacity: areHeroCardsVisible ? 1 : 0,
+      visibility: areHeroCardsVisible ? "visible" : "hidden",
+      pointerEvents: areHeroCardsVisible ? "auto" : "none",
+      transform: areHeroCardsVisible ? "translate3d(0, 0, 0)" : "translate3d(0, 14px, 0)",
+      filter: areHeroCardsVisible ? "blur(0px)" : "blur(8px)",
+      transition: [
+        "opacity 780ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "transform 860ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "filter 860ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "visibility 0ms linear 0ms",
+      ].join(", "),
+      willChange: "opacity, transform, filter",
+    }),
+    [areHeroCardsVisible]
+  );
 
   useEffect(() => {
     const controller = new AbortController();
@@ -32,30 +74,18 @@ export default function HomePageClient() {
     const arrows = document.querySelectorAll(".nav-arrow");
     const noteCard = document.getElementById("noteCard");
     const noteHeader = document.getElementById("noteHeader");
+    const noteBody = document.getElementById("noteBody");
     const aboutCard = document.getElementById("aboutCard");
     const aboutHeader = document.getElementById("aboutHeader");
+    const aboutBody = document.getElementById("aboutBody");
     const blogCard = document.getElementById("blogCard");
     const blogHeader = document.getElementById("blogHeader");
+    const blogBody = document.getElementById("blogBody");
     const menuCard = document.getElementById("menuCard");
     const menuHeader = document.getElementById("menuHeader");
+    const menuLinks = document.getElementById("menuLinks");
     const controlBar = document.getElementById("controlBar");
     const controlBarHeader = document.getElementById("controlBarHeader");
-    const noteTitle = document.getElementById("noteTitle");
-    const noteBody = document.getElementById("noteBody");
-    const langToggle = document.getElementById("langToggle");
-    const aboutTitle = document.getElementById("aboutTitle");
-    const aboutBody = document.getElementById("aboutBody");
-    const aboutHeading = document.getElementById("aboutHeading");
-    const aboutText = document.getElementById("aboutText");
-    const aboutLangToggle = document.getElementById("aboutLangToggle");
-    const aboutMoreBtn = document.getElementById("aboutMore");
-    const blogTitle = document.getElementById("blogTitle");
-    const blogLangToggle = document.getElementById("blogLangToggle");
-    const blogBody = document.getElementById("blogBody");
-    const blogPostTitle = document.getElementById("blogPostTitle");
-    const blogPostExcerpt = document.getElementById("blogPostExcerpt");
-    const menuLinks = document.getElementById("menuLinks");
-    const menuLangToggle = document.getElementById("menuLangToggle");
     const enterServices = document.getElementById("enterServices");
     const reorderCardsBtn = document.getElementById("reorderCardsBtn");
     const toggleCardsBtn = document.getElementById("toggleCardsBtn");
@@ -66,30 +96,18 @@ export default function HomePageClient() {
       !hero ||
       !noteCard ||
       !noteHeader ||
+      !noteBody ||
       !aboutCard ||
       !aboutHeader ||
+      !aboutBody ||
       !blogCard ||
       !blogHeader ||
+      !blogBody ||
       !menuCard ||
       !menuHeader ||
+      !menuLinks ||
       !controlBar ||
       !controlBarHeader ||
-      !noteTitle ||
-      !noteBody ||
-      !langToggle ||
-      !aboutTitle ||
-      !aboutBody ||
-      !aboutHeading ||
-      !aboutText ||
-      !aboutLangToggle ||
-      !aboutMoreBtn ||
-      !blogTitle ||
-      !blogLangToggle ||
-      !blogBody ||
-      !blogPostTitle ||
-      !blogPostExcerpt ||
-      !menuLinks ||
-      !menuLangToggle ||
       !enterServices ||
       !reorderCardsBtn ||
       !toggleCardsBtn ||
@@ -107,17 +125,12 @@ export default function HomePageClient() {
     let startY = 0;
     let endX = 0;
     let endY = 0;
-    let isArabic = false;
-    let isAboutArabic = false;
-    let isAboutExpanded = false;
-    let isBlogArabic = false;
-    let isMenuArabic = false;
     let cardsVisible = true;
     let cardOrderState = 0;
     let reorderIconPressCount = 0;
 
     function updateTheme() {
-      hero.className = `hero ${themes[currentTheme]}`;
+      hero.className = `hero ${themes[currentTheme]} is-arabic`;
     }
 
     function nextTheme() {
@@ -134,9 +147,9 @@ export default function HomePageClient() {
       arrow.addEventListener(
         "click",
         () => {
-          const direction = arrow.dataset.direction;
+          const directionValue = arrow.dataset.direction;
 
-          if (direction === "right" || direction === "bottom") {
+          if (directionValue === "right" || directionValue === "bottom") {
             nextTheme();
           } else {
             prevTheme();
@@ -205,37 +218,6 @@ export default function HomePageClient() {
 
     updateTheme();
 
-    function getHeroBounds() {
-      return hero.getBoundingClientRect();
-    }
-
-    function setCardPosition(card, left, top) {
-      if (!card || card.offsetParent === null) return;
-
-      const heroRect = getHeroBounds();
-      const cardRect = card.getBoundingClientRect();
-      const maxLeft = Math.max(0, heroRect.width - cardRect.width);
-      const maxTop = Math.max(0, heroRect.height - cardRect.height);
-      const safeLeft = Math.min(Math.max(left, 0), maxLeft);
-      const safeTop = Math.min(Math.max(top, 0), maxTop);
-
-      card.style.right = "auto";
-      card.style.transform = "none";
-      card.style.left = `${safeLeft}px`;
-      card.style.top = `${safeTop}px`;
-    }
-
-    function keepCardInBounds(card) {
-      if (!card || card.offsetParent === null) return;
-
-      const heroRect = getHeroBounds();
-      const cardRect = card.getBoundingClientRect();
-      const currentLeft = cardRect.left - heroRect.left;
-      const currentTop = cardRect.top - heroRect.top;
-
-      setCardPosition(card, currentLeft, currentTop);
-    }
-
     function enableDrag(card, header) {
       const dragThreshold = 6;
       let isPointerDown = false;
@@ -271,7 +253,7 @@ export default function HomePageClient() {
           card.style.transition = "none";
         }
 
-        setCardPosition(card, clientX - offsetX, clientY - offsetY);
+        setCardPosition(hero, card, clientX - offsetX, clientY - offsetY);
       }
 
       function endPointerDrag() {
@@ -341,10 +323,10 @@ export default function HomePageClient() {
     enableDrag(noteCard, noteHeader);
     enableDrag(aboutCard, aboutHeader);
     enableDrag(blogCard, blogHeader);
+    enableDrag(menuCard, menuHeader);
+    enableDrag(controlBar, controlBarHeader);
 
-    const scrollableCardAreas = [noteBody, aboutBody, blogBody, menuLinks];
-
-    scrollableCardAreas.forEach((area) => {
+    [noteBody, aboutBody, blogBody, menuLinks].forEach((area) => {
       area.addEventListener(
         "touchstart",
         (event) => {
@@ -383,279 +365,24 @@ export default function HomePageClient() {
       );
     });
 
-    langToggle.addEventListener(
-      "click",
-      () => {
-        isArabic = !isArabic;
-
-        const phoneLink = noteBody.querySelector('a[href^="https://wa.me/"]');
-        const emailLink = noteBody.querySelector('a[href^="mailto:"]');
-        const websiteLink = noteBody.querySelector('a[href^="https://craftksa.com"]');
-
-        if (!phoneLink || !emailLink || !websiteLink) return;
-
-        if (isArabic) {
-          noteTitle.textContent = "تواصل";
-          phoneLink.textContent = "راسلنا واتساب";
-          emailLink.textContent = "راسلنا بالبريد";
-          websiteLink.textContent = "زوروا موقعنا";
-          langToggle.textContent = "EN";
-          noteBody.classList.add("rtl");
-        } else {
-          noteTitle.textContent = "Contact";
-          phoneLink.textContent = "+966 55 536 4848";
-          emailLink.textContent = "info@craftksa.com";
-          websiteLink.textContent = "craftksa.com";
-          langToggle.textContent = "AR";
-          noteBody.classList.remove("rtl");
-        }
-
-        requestAnimationFrame(() => {
-          keepCardInBounds(noteCard);
-        });
-      },
-      { signal }
-    );
-
-    function updateAboutToggleLabel() {
-      aboutMoreBtn.textContent = isAboutArabic
-        ? isAboutExpanded
-          ? "أقل"
-          : "المزيد"
-        : isAboutExpanded
-          ? "Less"
-          : "More";
-    }
-
-    function syncAboutExpansion() {
-      aboutBody.classList.toggle("expanded", isAboutExpanded);
-      aboutBody.classList.toggle("collapsed", !isAboutExpanded);
-      updateAboutToggleLabel();
-
-      requestAnimationFrame(() => {
-        keepCardInBounds(aboutCard);
-      });
-    }
-
-    syncAboutExpansion();
-
-    aboutLangToggle.addEventListener(
-      "click",
-      () => {
-        isAboutArabic = !isAboutArabic;
-
-        if (isAboutArabic) {
-          aboutTitle.textContent = "من نحن";
-          aboutHeading.textContent = "نقود كل مشروع بإشراف منظم ورؤية واضحة وهادفة";
-          aboutText.textContent =
-            "تأسست كرافت لتقديم قيادة منضبطة للمشاريع ترتكز على النزاهة والوضوح ودقة التنسيق. نركز على فهم أهداف العميل وضمان إدارة كل متطلب ومواصفة وقرار بدقة واحترافية.";
-          aboutLangToggle.textContent = "EN";
-          aboutBody.classList.add("rtl");
-        } else {
-          aboutTitle.textContent = "About Us";
-          aboutHeading.textContent =
-            "Guiding every project with structured oversight and a clear, purposeful vision";
-          aboutText.textContent =
-            "Craft was established to provide owners with disciplined project leadership grounded in integrity, clarity, and precise coordination. We focus on understanding the client’s goals and ensuring that every requirement, specification, and decision is managed with accuracy and professionalism.";
-          aboutLangToggle.textContent = "AR";
-          aboutBody.classList.remove("rtl");
-        }
-
-        updateAboutToggleLabel();
-      },
-      { signal }
-    );
-
-    aboutMoreBtn.addEventListener(
-      "click",
-      (event) => {
-        event.preventDefault();
-        isAboutExpanded = !isAboutExpanded;
-        syncAboutExpansion();
-      },
-      { signal }
-    );
-
-    blogLangToggle.addEventListener(
-      "click",
-      () => {
-        isBlogArabic = !isBlogArabic;
-
-        if (isBlogArabic) {
-          blogTitle.textContent = "المدونة";
-          blogPostTitle.textContent = "عنوان مقال تجريبي";
-          blogPostExcerpt.textContent =
-            "سيظهر هنا لاحقًا وصف قصير لمقال من سطرين داخل كارد المدونة.";
-          blogLangToggle.textContent = "EN";
-          blogBody.classList.add("rtl");
-        } else {
-          blogTitle.textContent = "Blog";
-          blogPostTitle.textContent = "Sample article title";
-          blogPostExcerpt.textContent =
-            "Sample excerpt text for a future blog article will appear here.";
-          blogLangToggle.textContent = "AR";
-          blogBody.classList.remove("rtl");
-        }
-
-        requestAnimationFrame(() => {
-          keepCardInBounds(blogCard);
-        });
-      },
-      { signal }
-    );
-
-    function pruneMenuLinks() {
-      const links = menuLinks.querySelectorAll("a");
-
-      if (links.length >= 5) {
-        links[2].remove();
-        links[links.length - 1].remove();
-      }
-    }
-
-    function syncBlogMenuLink() {
-      const links = menuLinks.querySelectorAll("a");
-      const blogLabel = isMenuArabic ? "المدونة" : "Blog";
-      const existingBlogLink = Array.from(links).find(
-        (link) => link.textContent.trim() === blogLabel
-      );
-
-      if (existingBlogLink) return;
-
-      const blogLink = document.createElement("a");
-      blogLink.href = "#";
-      blogLink.textContent = blogLabel;
-
-      if (links.length > 1) {
-        menuLinks.insertBefore(blogLink, links[1]);
-        return;
-      }
-
-      menuLinks.appendChild(blogLink);
-    }
-
-    function applyMenuNavigationLinks() {
-      const links = menuLinks.querySelectorAll("a");
-      const orderedHrefs = [
-        "/",
-        "#",
-        "/services",
-        "/projects",
-      ];
-
-      orderedHrefs.forEach((href, index) => {
-        if (!links[index]) return;
-        links[index].href = href;
-      });
-    }
-
-    function normalizeMenuLabels() {
-      const links = menuLinks.querySelectorAll("a");
-
-      if (isMenuArabic) {
-        const arabicLabels = [
-          "الرئيسية",
-          "المدونة",
-          "الخدمات",
-          "المشاريع",
-        ];
-
-        arabicLabels.forEach((label, index) => {
-          if (!links[index]) return;
-          links[index].textContent = label;
-        });
-
-        return;
-      }
-
-      const englishLabels = [
-        "Home",
-        "Blog",
-        "Services",
-        "Projects",
-      ];
-
-      englishLabels.forEach((label, index) => {
-        if (!links[index]) return;
-        links[index].textContent = label;
-      });
-    }
-
-    function ensurePrimaryMenuCount() {
-      const links = menuLinks.querySelectorAll("a");
-
-      if (links.length >= 4) return;
-
-      const missingCount = 4 - links.length;
-      for (let index = 0; index < missingCount; index += 1) {
-        const extraLink = document.createElement("a");
-        extraLink.href = "#";
-        extraLink.textContent = "";
-        menuLinks.appendChild(extraLink);
-      }
-    }
-
-    pruneMenuLinks();
-    ensurePrimaryMenuCount();
-    applyMenuNavigationLinks();
-    normalizeMenuLabels();
-
-    menuLangToggle.addEventListener(
-      "click",
-      () => {
-        isMenuArabic = !isMenuArabic;
-
-        if (isMenuArabic) {
-          menuLinks.innerHTML = `
-            <a href="#">الرئيسية</a>
-            <a href="#">من نحن</a>
-            <a href="#">الخدمات</a>
-            <a href="#">المشاريع</a>
-            <a href="#">تواصل</a>
-          `;
-          menuLangToggle.textContent = "EN";
-          menuLinks.classList.add("rtl");
-        } else {
-          menuLinks.innerHTML = `
-            <a href="/">Home</a>
-            <a href="#">About</a>
-            <a href="/services">Services</a>
-            <a href="/projects">Projects</a>
-            <a href="#">Contact Us</a>
-          `;
-          menuLangToggle.textContent = "AR";
-          menuLinks.classList.remove("rtl");
-        }
-
-        syncBlogMenuLink();
-        pruneMenuLinks();
-        ensurePrimaryMenuCount();
-        applyMenuNavigationLinks();
-        normalizeMenuLabels();
-
-        requestAnimationFrame(() => {
-          keepCardInBounds(menuCard);
-        });
-      },
-      { signal }
-    );
-
-    enableDrag(menuCard, menuHeader);
-
-    const draggableCards = [noteCard, aboutCard, blogCard, menuCard, controlBar];
-
-    enableDrag(controlBar, controlBarHeader);
-
     function isMobileViewport() {
       return window.innerWidth <= 768;
     }
 
+    function applyCardLayers() {
+      noteCard.style.zIndex = "21";
+      menuCard.style.zIndex = "22";
+      blogCard.style.zIndex = "23";
+      aboutCard.style.zIndex = "24";
+      controlBar.style.zIndex = "25";
+    }
+
     function applyCardOrderLayout() {
       if (isMobileViewport()) {
-        const heroRect = getHeroBounds();
+        const heroRect = hero.getBoundingClientRect();
         const topRowTop = heroRect.height * 0.1;
-        const middleTop = heroRect.height * 0.2;
-        const lowerTop = heroRect.height * 0.48;
+        const middleTop = heroRect.height * 0.18;
+        const lowerTop = heroRect.height * 0.46;
         const sideMargin = Math.max(12, heroRect.width * 0.04);
         const cardRects = new Map(
           [noteCard, aboutCard, blogCard, menuCard].map((card) => [
@@ -664,18 +391,18 @@ export default function HomePageClient() {
           ])
         );
         const mobileSlots = [
-          { left: sideMargin, top: topRowTop },
+          { left: sideMargin, top: topRowTop + 8 },
           {
-            left: Math.max(0, (heroRect.width - cardRects.get(aboutCard).width) / 2),
+            left: Math.max(0, (heroRect.width - cardRects.get(aboutCard).width) / 2) - 10,
             top: middleTop,
           },
           {
-            left: Math.max(0, (heroRect.width - cardRects.get(blogCard).width) / 2),
-            top: lowerTop,
+            left: Math.max(0, (heroRect.width - cardRects.get(blogCard).width) / 2) + 12,
+            top: lowerTop + 10,
           },
           {
             left: Math.max(0, heroRect.width - cardRects.get(menuCard).width - sideMargin),
-            top: topRowTop,
+            top: topRowTop - 4,
           },
         ];
         const mobileCardOrders = [
@@ -687,18 +414,19 @@ export default function HomePageClient() {
 
         mobileCardOrders[cardOrderState].forEach((card, index) => {
           const { left, top } = mobileSlots[index];
-          setCardPosition(card, left, top);
+          setCardPosition(hero, card, left, top);
         });
 
-        keepCardInBounds(controlBar);
+        applyCardLayers();
+        keepCardInBounds(hero, controlBar);
         return;
       }
 
       const desktopSlots = [
-        { left: 56, top: 94 },
-        { left: 324, top: 110 },
-        { left: 324, top: 318 },
-        { left: 592, top: 128 },
+        { left: 56, top: 108 },
+        { left: 304, top: 86 },
+        { left: 348, top: 306 },
+        { left: 608, top: 136 },
       ];
       const desktopCardOrders = [
         [noteCard, aboutCard, blogCard, menuCard],
@@ -709,15 +437,17 @@ export default function HomePageClient() {
 
       desktopCardOrders[cardOrderState].forEach((card, index) => {
         const { left, top } = desktopSlots[index];
-        setCardPosition(card, left, top);
+        setCardPosition(hero, card, left, top);
       });
 
-      keepCardInBounds(controlBar);
+      applyCardLayers();
+      keepCardInBounds(hero, controlBar);
     }
 
     function keepAllCardsInBounds() {
-      draggableCards.forEach((card) => {
-        keepCardInBounds(card);
+      applyCardLayers();
+      [noteCard, aboutCard, blogCard, menuCard, controlBar].forEach((card) => {
+        keepCardInBounds(hero, card);
       });
     }
 
@@ -852,56 +582,85 @@ export default function HomePageClient() {
     };
   }, []);
 
+  useEffect(() => {
+    const hero = document.getElementById("hero");
+
+    if (!hero) return;
+
+    window.requestAnimationFrame(() => {
+      ["noteCard", "aboutCard", "blogCard", "menuCard", "controlBar"].forEach((id) => {
+        keepCardInBounds(hero, document.getElementById(id));
+      });
+    });
+  }, [
+    contactLanguage.language,
+    aboutLanguage.language,
+    menuLanguage.language,
+    blogLanguage.language,
+    isAboutExpanded,
+  ]);
+
   return (
-    <section className="hero theme-0" id="hero">
+    <section className="hero theme-0 is-arabic" id="hero" lang="ar" dir="rtl">
       <PremiumIntroCta morphDelayMs={HERO_CARDS_REVEAL_DELAY_MS} />
 
       <SiteLogo />
       <button
         className="nav-arrow arrow-top"
         data-direction="top"
-        aria-label="Previous section"
+        aria-label={defaultContent.arrows.previous}
       ></button>
       <button
         className="nav-arrow arrow-right"
         data-direction="right"
-        aria-label="Next section"
+        aria-label={defaultContent.arrows.next}
       ></button>
       <button
         className="nav-arrow arrow-bottom"
         data-direction="bottom"
-        aria-label="Next section"
+        aria-label={defaultContent.arrows.next}
       ></button>
       <button
         className="nav-arrow arrow-left"
         data-direction="left"
-        aria-label="Previous section"
+        aria-label={defaultContent.arrows.previous}
       ></button>
 
       <div className="note-card" id="noteCard" style={heroCardsRevealStyle}>
         <div className="note-header" id="noteHeader">
           <div className="note-header-left">
             <span className="note-dot"></span>
-            <span className="note-title" id="noteTitle">
-              Contact
+            <span className="note-title" id="noteTitle" lang={contactLanguage.language}>
+              {contactContent.title}
             </span>
           </div>
 
-          <button className="lang-toggle" id="langToggle">
-            AR
+          <button
+            className="lang-toggle"
+            id="langToggle"
+            lang="en"
+            type="button"
+            onClick={contactLanguage.toggleLanguage}
+          >
+            {contactLanguage.isArabic ? "EN" : "AR"}
           </button>
         </div>
 
-        <div className="note-body" id="noteBody">
+        <div
+          className={`note-body${contactLanguage.isArabic ? " rtl" : ""}`}
+          id="noteBody"
+          lang={contactLanguage.language}
+          dir={contactLanguage.direction}
+        >
           <p>
             <a className="note-link" href="https://wa.me/966555364848" target="_blank">
-              +966 55 536 4848
+              {contactContent.phone}
             </a>
           </p>
 
           <p>
             <a className="note-link" href="mailto:info@craftksa.com">
-              info@craftksa.com
+              {contactContent.email}
             </a>
           </p>
 
@@ -909,17 +668,17 @@ export default function HomePageClient() {
 
           <p>
             <a className="note-link" href="https://craftksa.com" target="_blank">
-              craftksa.com
+              {contactContent.website}
             </a>
           </p>
 
           <br />
 
           <div className="note-socials">
-            <a href="https://www.linkedin.com/company/craftksa/" target="_blank">
+            <a href="https://www.linkedin.com/company/craftksa/" target="_blank" lang="en">
               in
             </a>
-            <a href="https://www.instagram.com/craftksa_/" target="_blank">
+            <a href="https://www.instagram.com/craftksa_/" target="_blank" lang="en">
               ig
             </a>
           </div>
@@ -930,36 +689,49 @@ export default function HomePageClient() {
         <div className="note-header" id="aboutHeader">
           <div className="note-header-left">
             <span className="note-dot"></span>
-            <span className="note-title" id="aboutTitle">
-              About Us
+            <span className="note-title" id="aboutTitle" lang={aboutLanguage.language}>
+              {aboutContent.title}
             </span>
           </div>
 
-          <button className="lang-toggle" id="aboutLangToggle">
-            AR
+          <button
+            className="lang-toggle"
+            id="aboutLangToggle"
+            lang="en"
+            type="button"
+            onClick={aboutLanguage.toggleLanguage}
+          >
+            {aboutLanguage.isArabic ? "EN" : "AR"}
           </button>
         </div>
 
         <div className="about-inner">
-          <div className="note-body collapsed" id="aboutBody">
-            <p id="aboutHeading">
-              Guiding every project with structured oversight and a clear, purposeful
-              vision
-            </p>
+          <div
+            className={`note-body ${isAboutExpanded ? "expanded" : "collapsed"}${
+              aboutLanguage.isArabic ? " rtl" : ""
+            }`}
+            id="aboutBody"
+            lang={aboutLanguage.language}
+            dir={aboutLanguage.direction}
+          >
+            <p id="aboutHeading">{aboutContent.heading}</p>
 
             <br />
 
-            <p id="aboutText">
-              Craft was established to provide owners with disciplined project
-              leadership grounded in integrity, clarity, and precise coordination. We
-              focus on understanding the client&apos;s goals and ensuring that every
-              requirement, specification, and decision is managed with accuracy and
-              professionalism.
-            </p>
+            <p id="aboutText">{aboutContent.body}</p>
           </div>
 
-          <a href="#" className="note-link about-more" id="aboutMore">
-            More
+          <a
+            href="#"
+            className="note-link about-more"
+            id="aboutMore"
+            lang={aboutLanguage.language}
+            onClick={(event) => {
+              event.preventDefault();
+              setIsAboutExpanded((current) => !current);
+            }}
+          >
+            {isAboutExpanded ? aboutContent.less : aboutContent.more}
           </a>
         </div>
       </div>
@@ -968,47 +740,68 @@ export default function HomePageClient() {
         <div className="menu-header" id="menuHeader">
           <div className="menu-header-left">
             <span className="menu-dot"></span>
-            <span className="menu-title">Explore</span>
-          </div>
-
-          <button className="lang-toggle" id="menuLangToggle">
-            AR
-          </button>
-        </div>
-
-        <div className="menu-links" id="menuLinks">
-          <a href="/">Home</a>
-          <a href="#">Blog</a>
-          <a href="/services">Services</a>
-          <a href="/projects">Projects</a>
-        </div>
-      </div>
-
-      <div
-        className="note-card blog-card is-empty"
-        id="blogCard"
-        style={heroCardsRevealStyle}
-      >
-        <div className="note-header" id="blogHeader">
-          <div className="note-header-left">
-            <span className="note-dot"></span>
-            <span className="note-title" id="blogTitle">
-              Blog
+            <span className="menu-title" lang={menuLanguage.language}>
+              {menuContent.title}
             </span>
           </div>
 
-          <button className="lang-toggle" id="blogLangToggle">
-            AR
+          <button
+            className="lang-toggle"
+            id="menuLangToggle"
+            lang="en"
+            type="button"
+            onClick={menuLanguage.toggleLanguage}
+          >
+            {menuLanguage.isArabic ? "EN" : "AR"}
+          </button>
+        </div>
+
+        <div
+          className={`menu-links${menuLanguage.isArabic ? " rtl" : ""}`}
+          id="menuLinks"
+          lang={menuLanguage.language}
+          dir={menuLanguage.direction}
+        >
+          {menuContent.links.map((link) => (
+            <a href={link.href} key={`${link.href}-${link.label}`}>
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div className="note-card blog-card is-empty" id="blogCard" style={heroCardsRevealStyle}>
+        <div className="note-header" id="blogHeader">
+          <div className="note-header-left">
+            <span className="note-dot"></span>
+            <span className="note-title" id="blogTitle" lang={blogLanguage.language}>
+              {blogContent.title}
+            </span>
+          </div>
+
+          <button
+            className="lang-toggle"
+            id="blogLangToggle"
+            lang="en"
+            type="button"
+            onClick={blogLanguage.toggleLanguage}
+          >
+            {blogLanguage.isArabic ? "EN" : "AR"}
           </button>
         </div>
 
         <div className="blog-inner">
-          <div className="note-body blog-body collapsed" id="blogBody">
+          <div
+            className={`note-body blog-body collapsed${blogLanguage.isArabic ? " rtl" : ""}`}
+            id="blogBody"
+            lang={blogLanguage.language}
+            dir={blogLanguage.direction}
+          >
             <a href="#" className="note-link blog-post-title" id="blogPostTitle">
-              Sample article title
+              {blogContent.articleTitle}
             </a>
             <p className="blog-post-excerpt" id="blogPostExcerpt">
-              Sample excerpt text for a future blog article will appear here.
+              {blogContent.excerpt}
             </p>
           </div>
         </div>
@@ -1016,15 +809,15 @@ export default function HomePageClient() {
 
       <div className="control-bar" id="controlBar" style={heroCardsRevealStyle}>
         <div className="control-bar-header" id="controlBarHeader">
-          <button className="control-enter" id="enterServices">
-            Enter
+          <button className="control-enter" id="enterServices" lang="ar">
+            {defaultContent.controls.enter}
           </button>
 
           <div className="control-actions">
             <button
               className="control-icon-btn"
               id="reorderCardsBtn"
-              aria-label="Reorder cards"
+              aria-label={defaultContent.controls.reorderCards}
             >
               <span className="icon-lines" aria-hidden="true">
                 <span className="icon-line"></span>
@@ -1039,7 +832,7 @@ export default function HomePageClient() {
             <button
               className="control-icon-btn"
               id="toggleCardsBtn"
-              aria-label="Hide or show cards"
+              aria-label={defaultContent.controls.toggleCards}
             >
               <span className="icon-expand" aria-hidden="true">
                 <span className="expand-corner top-left"></span>

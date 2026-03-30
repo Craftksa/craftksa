@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import { useComponentLanguage } from "./useComponentLanguage";
 
 function DetailIcon({ icon }) {
   if (icon === "schedule") {
@@ -46,14 +47,9 @@ function DetailIcon({ icon }) {
   );
 }
 
-export default function ProjectCaseStudyOverlay({
-  project,
-  language,
-  onToggleLanguage,
-  onClose,
-}) {
+export default function ProjectCaseStudyOverlay({ project, onClose }) {
   const closeButtonRef = useRef(null);
-  const isArabic = language === "ar";
+  const { language, isArabic, toggleLanguage } = useComponentLanguage();
 
   useEffect(() => {
     closeButtonRef.current?.focus();
@@ -74,6 +70,7 @@ export default function ProjectCaseStudyOverlay({
   return (
     <div
       className={`case-study-overlay ${isArabic ? "is-arabic" : "is-english"}`}
+      lang={language}
       role="dialog"
       aria-modal="true"
       aria-labelledby="caseStudyTitle"
@@ -93,15 +90,16 @@ export default function ProjectCaseStudyOverlay({
       <button
         type="button"
         className="lang-toggle case-study-lang-toggle"
-        onClick={onToggleLanguage}
+        onClick={toggleLanguage}
+        lang="en"
       >
         {isArabic ? "EN" : "AR"}
       </button>
 
-      <div className="case-study-scroll" dir={isArabic ? "rtl" : "ltr"}>
-        <div className="case-study-track">
-          <section className="case-study-panel case-study-hero-panel">
-            <div className="case-study-meta" dir={isArabic ? "rtl" : "ltr"}>
+      <div className="case-study-scroll" dir={isArabic ? "rtl" : "ltr"} lang={language}>
+        <div className="case-study-track" lang={language}>
+          <section className="case-study-panel case-study-hero-panel" lang={language}>
+            <div className="case-study-meta" dir={isArabic ? "rtl" : "ltr"} lang={language}>
               <h1 className="case-study-title" id="caseStudyTitle">
                 {detail.title[language]}
               </h1>
@@ -136,8 +134,8 @@ export default function ProjectCaseStudyOverlay({
             </div>
           </section>
 
-          <section className="case-study-panel case-study-editorial-panel">
-            <div className="case-study-copy-flow" dir={isArabic ? "rtl" : "ltr"}>
+          <section className="case-study-panel case-study-editorial-panel" lang={language}>
+            <div className="case-study-copy-flow" dir={isArabic ? "rtl" : "ltr"} lang={language}>
               <span className="case-study-section-label">
                 {inspirationSection.label[language]}
               </span>
@@ -165,7 +163,7 @@ export default function ProjectCaseStudyOverlay({
             </div>
           </section>
 
-          <section className="case-study-panel case-study-gallery-panel">
+          <section className="case-study-panel case-study-gallery-panel" lang={language}>
             <div className="case-study-media-card case-study-media-card-large">
               <Image
                 src={conceptSection.images[0].src}
@@ -180,6 +178,7 @@ export default function ProjectCaseStudyOverlay({
               <div
                 className="case-study-copy-flow case-study-copy-flow-strong"
                 dir={isArabic ? "rtl" : "ltr"}
+                lang={language}
               >
                 <span className="case-study-section-label">
                   {conceptSection.label[language]}

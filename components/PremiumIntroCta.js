@@ -1,22 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useComponentLanguage } from "./useComponentLanguage";
+import { premiumIntroContent } from "../lib/siteTranslations";
 import styles from "./PremiumIntroCta.module.css";
-
-const COPY = {
-  en: {
-    intro: "Follow every stage of execution... from anywhere, at any time",
-    cta: "Track Progress",
-    toggle: "AR",
-    dir: "ltr",
-  },
-  ar: {
-    intro: "تابع جميع مراحل التنفيذ… من أي مكان، وفي كل وقت",
-    cta: "تتبعنا",
-    toggle: "EN",
-    dir: "rtl",
-  },
-};
 
 const defaultMetrics = {
   viewport: "desktop",
@@ -109,7 +96,7 @@ export default function PremiumIntroCta({
   href = "https://craft-9kbvier24-craftksa.vercel.app/login?callbackUrl=%2F",
   morphDelayMs = 3000,
 }) {
-  const [language, setLanguage] = useState("en");
+  const { language, isArabic, toggleLanguage } = useComponentLanguage();
   const [isVisible, setIsVisible] = useState(false);
   const [isButton, setIsButton] = useState(false);
   const [isDocked, setIsDocked] = useState(false);
@@ -169,12 +156,13 @@ export default function PremiumIntroCta({
     .filter(Boolean)
     .join(" ");
 
-  const content = COPY[language];
+  const content = premiumIntroContent[language];
 
   return (
     <div
       className={className}
-      dir={content.dir}
+      lang={language}
+      dir={content.direction}
       style={{
         "--premium-shell-width": `${isButton ? metrics.buttonWidth : metrics.dialogWidth}px`,
         "--premium-dialog-width": `${metrics.dialogWidth}px`,
@@ -193,11 +181,10 @@ export default function PremiumIntroCta({
         <button
           type="button"
           className={`lang-toggle ${styles.langToggle}`}
-          onClick={() => {
-            setLanguage((current) => (current === "en" ? "ar" : "en"));
-          }}
+          lang="en"
+          onClick={toggleLanguage}
         >
-          {content.toggle}
+          {isArabic ? "EN" : "AR"}
         </button>
       ) : null}
 

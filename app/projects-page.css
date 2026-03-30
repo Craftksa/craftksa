@@ -21,7 +21,6 @@
         radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.04), transparent 24%),
         var(--projects-bg);
       color: var(--projects-text);
-      font-family: Calibri, "Segoe UI", sans-serif;
     }
 
     .projects-hero {

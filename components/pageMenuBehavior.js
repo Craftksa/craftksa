@@ -1,42 +1,5 @@
-const englishMenuMarkup = `
-  <a href="/">Home</a>
-  <a href="/services">Services</a>
-  <a href="/projects">Projects</a>
-`;
-
-const arabicMenuMarkup = `
-  <a href="/">&#1575;&#1604;&#1585;&#1574;&#1610;&#1587;&#1610;&#1577;</a>
-  <a href="/services">&#1575;&#1604;&#1582;&#1583;&#1605;&#1575;&#1578;</a>
-  <a href="/projects">&#1575;&#1604;&#1605;&#1588;&#1575;&#1585;&#1610;&#1593;</a>
-`;
-
 export function setupFloatingPageMenu({ signal } = {}) {
-  const pageMenuLangToggle = document.getElementById("pageMenuLangToggle");
-  const pageMenuLinks = document.getElementById("pageMenuLinks");
   const pageMenuCard = document.getElementById("pageMenuCard");
-
-  if (pageMenuLangToggle && pageMenuLinks) {
-    let isArabic = false;
-
-    pageMenuLangToggle.addEventListener(
-      "click",
-      () => {
-        isArabic = !isArabic;
-
-        if (isArabic) {
-          pageMenuLinks.innerHTML = arabicMenuMarkup;
-          pageMenuLangToggle.textContent = "EN";
-          pageMenuLinks.classList.add("rtl");
-          return;
-        }
-
-        pageMenuLinks.innerHTML = englishMenuMarkup;
-        pageMenuLangToggle.textContent = "AR";
-        pageMenuLinks.classList.remove("rtl");
-      },
-      { signal }
-    );
-  }
 
   enableMenuDrag(pageMenuCard, pageMenuCard?.querySelector(".menu-header"), signal);
 }

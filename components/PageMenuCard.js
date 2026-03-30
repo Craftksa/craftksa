@@ -1,20 +1,43 @@
+"use client";
+
+import { useComponentLanguage } from "./useComponentLanguage";
+import { sharedPageMenu } from "../lib/siteTranslations";
+
 export default function PageMenuCard() {
+  const { language, isArabic, toggleLanguage } = useComponentLanguage();
+  const content = sharedPageMenu[language];
+
   return (
     <div className="menu-card page-menu" id="pageMenuCard">
       <div className="menu-header">
         <div className="menu-header-left">
           <span className="menu-dot"></span>
-          <span className="menu-title">Explore</span>
+          <span className="menu-title" lang={language}>
+            {content.title}
+          </span>
         </div>
-        <button className="lang-toggle" id="pageMenuLangToggle">
-          AR
+        <button
+          className="lang-toggle"
+          id="pageMenuLangToggle"
+          lang="en"
+          type="button"
+          onClick={toggleLanguage}
+        >
+          {isArabic ? "EN" : "AR"}
         </button>
       </div>
 
-      <div className="menu-links" id="pageMenuLinks">
-        <a href="/">Home</a>
-        <a href="/services">Services</a>
-        <a href="/projects">Projects</a>
+      <div
+        className={`menu-links ${isArabic ? "rtl" : ""}`}
+        id="pageMenuLinks"
+        lang={language}
+        dir={isArabic ? "rtl" : "ltr"}
+      >
+        {content.links.map((link) => (
+          <a href={link.href} key={`${link.href}-${link.label}`}>
+            {link.label}
+          </a>
+        ))}
       </div>
     </div>
   );

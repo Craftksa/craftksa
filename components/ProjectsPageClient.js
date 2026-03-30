@@ -9,17 +9,19 @@ import { setupFloatingPageMenu } from "./pageMenuBehavior";
 import { projects } from "./projectsData";
 
 export default function ProjectsPageClient() {
+  const language = "ar";
+  const direction = "rtl";
+  const projectsUi = {
+    galleryLabel: "معرض المشاريع",
+    previousProject: "المشروع السابق",
+    nextProject: "المشروع التالي",
+    openDetails: "عرض تفاصيل",
+  };
   const [selectedProjectSlug, setSelectedProjectSlug] = useState(null);
-  const [currentLanguage, setCurrentLanguage] = useState("en");
   const selectedProjectSlugRef = useRef(null);
   const activeProjectIndexRef = useRef(0);
   const wasDraggingRef = useRef(false);
-  const currentLanguageRef = useRef("en");
   const animateToProjectRef = useRef(() => {});
-
-  useEffect(() => {
-    currentLanguageRef.current = currentLanguage;
-  }, [currentLanguage]);
 
   function openProject(index) {
     const project = projects[index];
@@ -35,10 +37,6 @@ export default function ProjectsPageClient() {
   function closeProject() {
     selectedProjectSlugRef.current = null;
     setSelectedProjectSlug(null);
-  }
-
-  function toggleLanguage() {
-    setCurrentLanguage((current) => (current === "en" ? "ar" : "en"));
   }
 
   useEffect(() => {
@@ -65,9 +63,7 @@ export default function ProjectsPageClient() {
     let animationFrameId = 0;
     let pressedCardIndex = null;
 
-    const projectCards = Array.from(
-      projectsViewport.querySelectorAll(".project-card")
-    );
+    const projectCards = Array.from(projectsViewport.querySelectorAll(".project-card"));
 
     function normalizePosition(value) {
       const total = projectCards.length;
@@ -168,8 +164,7 @@ export default function ProjectsPageClient() {
       function stepAnimation(now) {
         const progress = Math.min((now - startTime) / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
-        currentProjectPosition =
-          startPosition + (endPosition - startPosition) * eased;
+        currentProjectPosition = startPosition + (endPosition - startPosition) * eased;
         updateGallery();
 
         if (progress < 1) {
@@ -187,19 +182,13 @@ export default function ProjectsPageClient() {
     animateToProjectRef.current = animateToProject;
 
     function showPreviousProject() {
-      const isArabic = currentLanguageRef.current === "ar";
-      const targetIndex = isArabic
-        ? (activeProjectIndex + 1) % projects.length
-        : (activeProjectIndex - 1 + projects.length) % projects.length;
+      const targetIndex = (activeProjectIndex + 1) % projects.length;
 
       animateToProject(targetIndex);
     }
 
     function showNextProject() {
-      const isArabic = currentLanguageRef.current === "ar";
-      const targetIndex = isArabic
-        ? (activeProjectIndex - 1 + projects.length) % projects.length
-        : (activeProjectIndex + 1) % projects.length;
+      const targetIndex = (activeProjectIndex - 1 + projects.length) % projects.length;
 
       animateToProject(targetIndex);
     }
@@ -280,9 +269,7 @@ export default function ProjectsPageClient() {
         wasDraggingRef.current = true;
       }
 
-      const dragDirection = currentLanguageRef.current === "ar" ? 1 : -1;
-      currentProjectPosition =
-        dragStartPosition + (deltaX / getDragUnit()) * dragDirection;
+      currentProjectPosition = dragStartPosition + (deltaX / getDragUnit());
       updateGallery();
     }
 
@@ -382,9 +369,7 @@ export default function ProjectsPageClient() {
         passive: false,
       });
       projectsViewport.addEventListener("touchend", onGalleryTouchEnd, { signal });
-      projectsViewport.addEventListener("touchcancel", onGalleryTouchEnd, {
-        signal,
-      });
+      projectsViewport.addEventListener("touchcancel", onGalleryTouchEnd, { signal });
     }
 
     function resetProjectsGallery() {
@@ -407,7 +392,7 @@ export default function ProjectsPageClient() {
       cancelAnimationFrame(animationFrameId);
       controller.abort();
     };
-  }, []);
+  }, [language]);
 
   useEffect(() => {
     function handleProjectDialogKeydown(event) {
@@ -449,32 +434,29 @@ export default function ProjectsPageClient() {
       <SiteLogo />
       <PageMenuCard />
 
-      <main className="projects-hero">
-        <div className="projects-shell">
-          <section className="projects-stage" aria-label="Projects gallery">
+      <main className="projects-hero" lang={language} dir={direction}>
+        <div className="projects-shell" lang={language}>
+          <section className="projects-stage" aria-label={projectsUi.galleryLabel} lang={language}>
             <button
               className="nav-arrow arrow-left"
               id="projectsPrevBtn"
-              aria-label={
-                currentLanguage === "ar" ? "المشروع السابق" : "Previous project"
-              }
+              aria-label={projectsUi.previousProject}
             ></button>
-            <div className="projects-viewport" id="projectsViewport">
+            <div className="projects-viewport" id="projectsViewport" lang={language}>
               {projects.map((project, index) => {
-                const localizedTitle = project.title[currentLanguage];
+                const localizedTitle = project.title[language];
 
                 return (
                   <article
                     key={project.image.src}
                     className="project-card"
+                    lang={language}
                     data-index={index}
                     tabIndex={0}
                     role="button"
                     aria-label={
                       project.detail
-                        ? currentLanguage === "ar"
-                          ? `عرض تفاصيل ${localizedTitle}`
-                          : `Open details for ${localizedTitle}`
+                        ? `${projectsUi.openDetails} ${localizedTitle}`
                         : localizedTitle
                     }
                     onClick={() => {
@@ -515,7 +497,7 @@ export default function ProjectsPageClient() {
             <button
               className="nav-arrow arrow-right"
               id="projectsNextBtn"
-              aria-label={currentLanguage === "ar" ? "المشروع التالي" : "Next project"}
+              aria-label={projectsUi.nextProject}
             ></button>
           </section>
         </div>
@@ -524,8 +506,6 @@ export default function ProjectsPageClient() {
       {selectedProject ? (
         <ProjectCaseStudyOverlay
           project={selectedProject}
-          language={currentLanguage}
-          onToggleLanguage={toggleLanguage}
           onClose={closeProject}
         />
       ) : null}

@@ -1,11 +1,44 @@
 "use client";
 
 import { useEffect } from "react";
+import { useComponentLanguage } from "./useComponentLanguage";
 import PageMenuCard from "./PageMenuCard";
 import SiteLogo from "./SiteLogo";
 import { setupFloatingPageMenu } from "./pageMenuBehavior";
 
+const initialServicesContent = {
+  en: {
+    title: "Comprehensive Construction Management",
+    description:
+      "We oversee the full construction process on behalf of the owner, from initial planning to final handover.",
+  },
+  ar: {
+    title: "الإدارة الشاملة للمشاريع الإنشائية",
+    description: "نشرف على كامل عملية التنفيذ نيابة عن المالك، من التخطيط الأولي وحتى التسليم النهائي.",
+  },
+};
+
 export default function ServicesPageClient() {
+  const { language, isArabic, toggleLanguage, direction } = useComponentLanguage();
+  const initialContent = initialServicesContent[language];
+  const servicesUi = isArabic
+    ? {
+        previousService: "الخدمة السابقة",
+        nextService: "الخدمة التالية",
+        previousItem: "العنصر السابق",
+        nextItem: "العنصر التالي",
+        mediaPanel: "مرئيات إدارة التنفيذ",
+        toggleMosaic: "تبديل توزيع شرائح الصور",
+      }
+    : {
+        previousService: "Previous service",
+        nextService: "Next service",
+        previousItem: "Previous item",
+        nextItem: "Next item",
+        mediaPanel: "Construction management visuals",
+        toggleMosaic: "Toggle image tiles layout",
+      };
+
   useEffect(() => {
     const controller = new AbortController();
     const { signal } = controller;
@@ -219,8 +252,13 @@ export default function ServicesPageClient() {
     };
     let isScattered = false;
     let currentService = 0;
-    let currentContentLanguage = "en";
+    let currentContentLanguage = language;
     let activeStoryCleanup = null;
+    let suppressMosaicToggleUntil = 0;
+    let serviceSwipeStartX = 0;
+    let serviceSwipeStartY = 0;
+    let isTrackingServiceSwipe = false;
+    let shouldHandleServiceSwipe = false;
     const storyIndices = {};
 
     function randomBetween(min, max) {
@@ -258,6 +296,10 @@ export default function ServicesPageClient() {
     }
 
     function toggleMosaic() {
+      if (Date.now() < suppressMosaicToggleUntil) {
+        return;
+      }
+
       isScattered = !isScattered;
       mosaic.classList.toggle("is-scattered", isScattered);
       mosaic.setAttribute("aria-pressed", String(isScattered));
@@ -280,6 +322,9 @@ export default function ServicesPageClient() {
       const currentItem = servicePages[currentService];
       const tileImages = mosaic.querySelectorAll(".tile-slice");
 
+      servicesCopy.setAttribute("lang", currentContentLanguage);
+      serviceTitle.setAttribute("lang", currentContentLanguage);
+      serviceContent.setAttribute("lang", currentContentLanguage);
       serviceTitle.textContent = currentItem.title;
       servicesLangToggle.textContent = currentContentLanguage === "en" ? "AR" : "EN";
       servicesCopy.classList.toggle("is-arabic", currentContentLanguage === "ar");
@@ -288,7 +333,7 @@ export default function ServicesPageClient() {
       if (currentItem.bodyType === "list") {
         serviceContent.innerHTML = `
           <div class="services-story-shell">
-            <button class="services-story-preview is-prev is-hidden" type="button" data-story-preview="prev" aria-label="Previous item"></button>
+            <button class="services-story-preview is-prev is-hidden" type="button" data-story-preview="prev" aria-label="${servicesUi.previousItem}"></button>
             <div class="services-story-viewport">
               <div class="services-story-track" data-story-track>
                 ${currentItem.items
@@ -306,7 +351,7 @@ export default function ServicesPageClient() {
                   .join("")}
               </div>
             </div>
-            <button class="services-story-preview is-next is-hidden" type="button" data-story-preview="next" aria-label="Next item"></button>
+            <button class="services-story-preview is-next is-hidden" type="button" data-story-preview="next" aria-label="${servicesUi.nextItem}"></button>
           </div>
         `;
         const storyTrack = serviceContent.querySelector("[data-story-track]");
@@ -341,6 +386,91 @@ export default function ServicesPageClient() {
       renderService();
     }
 
+    function isArabicContent() {
+      return currentContentLanguage === "ar";
+    }
+
+    function isMobileViewport() {
+      return window.matchMedia("(max-width: 900px)").matches;
+    }
+
+    function shouldIgnoreServiceSwipeTarget(target) {
+      if (!(target instanceof Element)) {
+        return true;
+      }
+
+      return Boolean(
+        target.closest(
+          ".services-story-viewport, .services-story-preview, .services-lang-toggle, .page-menu, .logo-frame, .nav-arrow"
+        )
+      );
+    }
+
+    function onServiceTouchStart(event) {
+      if (!isMobileViewport()) return;
+
+      const touch = event.touches[0];
+      if (!touch) return;
+
+      isTrackingServiceSwipe = true;
+      shouldHandleServiceSwipe = !shouldIgnoreServiceSwipeTarget(event.target);
+      serviceSwipeStartX = touch.clientX;
+      serviceSwipeStartY = touch.clientY;
+    }
+
+    function onServiceTouchMove(event) {
+      if (!isTrackingServiceSwipe || !shouldHandleServiceSwipe) return;
+
+      const touch = event.touches[0];
+      if (!touch) return;
+
+      const deltaX = touch.clientX - serviceSwipeStartX;
+      const deltaY = touch.clientY - serviceSwipeStartY;
+
+      if (Math.abs(deltaY) > Math.abs(deltaX) || Math.abs(deltaX) < 14) {
+        return;
+      }
+
+      event.preventDefault();
+    }
+
+    function onServiceTouchEnd(event) {
+      if (!isTrackingServiceSwipe || !shouldHandleServiceSwipe) {
+        isTrackingServiceSwipe = false;
+        shouldHandleServiceSwipe = false;
+        return;
+      }
+
+      const touch = event.changedTouches[0];
+      if (!touch) {
+        isTrackingServiceSwipe = false;
+        shouldHandleServiceSwipe = false;
+        return;
+      }
+
+      const deltaX = touch.clientX - serviceSwipeStartX;
+      const deltaY = touch.clientY - serviceSwipeStartY;
+      const threshold = Math.max(40, window.innerWidth * 0.1);
+
+      if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) >= threshold) {
+        suppressMosaicToggleUntil = Date.now() + 420;
+
+        if (isArabicContent() ? deltaX > 0 : deltaX < 0) {
+          showNextService();
+        } else {
+          showPreviousService();
+        }
+      }
+
+      isTrackingServiceSwipe = false;
+      shouldHandleServiceSwipe = false;
+    }
+
+    function onServiceTouchCancel() {
+      isTrackingServiceSwipe = false;
+      shouldHandleServiceSwipe = false;
+    }
+
     function updateStoryFocus(track, activeIndex) {
       const slides = Array.from(track.querySelectorAll(".services-story-slide"));
       if (!slides.length) return;
@@ -370,6 +500,9 @@ export default function ServicesPageClient() {
       let isDraggingStory = false;
       let isDesktopAnimating = false;
       let activeIndex = Math.min(storyIndices[serviceIndex] || 0, slides.length - 1);
+      const isRtl = isArabicContent();
+
+      viewport.setAttribute("dir", isRtl ? "rtl" : "ltr");
 
       function isMobileStory() {
         return window.matchMedia("(max-width: 900px)").matches;
@@ -587,9 +720,9 @@ export default function ServicesPageClient() {
         const threshold = Math.max(26, viewport.clientWidth * 0.08);
         let nextIndex = getNearestIndex(currentTranslate);
 
-        if (deltaX <= -threshold) {
+        if (isRtl ? deltaX >= threshold : deltaX <= -threshold) {
           nextIndex = Math.min(activeIndex + 1, slides.length - 1);
-        } else if (deltaX >= threshold) {
+        } else if (isRtl ? deltaX <= -threshold : deltaX >= threshold) {
           nextIndex = Math.max(activeIndex - 1, 0);
         }
 
@@ -685,15 +818,16 @@ export default function ServicesPageClient() {
     );
     prevServiceBtn.addEventListener("click", showPreviousService, { signal });
     nextServiceBtn.addEventListener("click", showNextService, { signal });
-
-    servicesLangToggle.addEventListener(
-      "click",
-      () => {
-        currentContentLanguage = currentContentLanguage === "en" ? "ar" : "en";
-        renderService();
-      },
-      { signal }
-    );
+    servicesStage.addEventListener("touchstart", onServiceTouchStart, {
+      signal,
+      passive: true,
+    });
+    servicesStage.addEventListener("touchmove", onServiceTouchMove, {
+      signal,
+      passive: false,
+    });
+    servicesStage.addEventListener("touchend", onServiceTouchEnd, { signal });
+    servicesStage.addEventListener("touchcancel", onServiceTouchCancel, { signal });
 
     document.addEventListener(
       "keydown",
@@ -714,47 +848,52 @@ export default function ServicesPageClient() {
       controller.abort();
       mosaic.innerHTML = "";
     };
-  }, []);
+  }, [language]);
 
   return (
-    <section className="hero services-hero" id="hero">
+    <section className="hero services-hero" id="hero" lang={language} dir={direction}>
       <SiteLogo />
       <PageMenuCard />
 
       <button
         className="nav-arrow arrow-left"
         id="prevServiceBtn"
-        aria-label="Previous service"
+        aria-label={servicesUi.previousService}
       ></button>
       <button
         className="nav-arrow arrow-right"
         id="nextServiceBtn"
-        aria-label="Next service"
+        aria-label={servicesUi.nextService}
       ></button>
 
-      <div className="services-stage">
-        <article className="services-copy-panel">
-          <div className="services-copy">
-            <button className="services-lang-toggle" id="servicesLangToggle" type="button">
-              AR
+      <div className="services-stage" lang={language}>
+        <article className="services-copy-panel" lang={language}>
+          <div className={`services-copy${isArabic ? " is-arabic" : ""}`} lang={language}>
+            <button
+              className="services-lang-toggle"
+              id="servicesLangToggle"
+              type="button"
+              lang="en"
+              onClick={toggleLanguage}
+            >
+              {isArabic ? "EN" : "AR"}
             </button>
-            <h1 id="serviceTitle">Comprehensive Construction Management</h1>
-            <div className="services-copy-body" id="serviceContent">
+            <h1 id="serviceTitle">{initialContent.title}</h1>
+            <div className="services-copy-body" id="serviceContent" lang={language}>
               <p id="serviceDescription">
-                We oversee the full construction process on behalf of the owner, from
-                initial planning to final handover.
+                {initialContent.description}
               </p>
             </div>
           </div>
         </article>
 
-        <section className="services-media-panel" aria-label="Construction management visuals">
+        <section className="services-media-panel" aria-label={servicesUi.mediaPanel}>
           <div
             className="services-mosaic"
             id="servicesMosaic"
             role="button"
             tabIndex="0"
-            aria-label="Toggle image tiles layout"
+            aria-label={servicesUi.toggleMosaic}
             aria-pressed="false"
           ></div>
         </section>

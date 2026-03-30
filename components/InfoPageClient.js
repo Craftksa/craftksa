@@ -4,8 +4,11 @@ import { useEffect } from "react";
 import PageMenuCard from "./PageMenuCard";
 import SiteLogo from "./SiteLogo";
 import { setupFloatingPageMenu } from "./pageMenuBehavior";
+import { getLocalizedValue } from "../lib/siteTranslations";
 
 export default function InfoPageClient({ kicker, title, copy }) {
+  const language = "ar";
+
   useEffect(() => {
     const controller = new AbortController();
 
@@ -21,11 +24,11 @@ export default function InfoPageClient({ kicker, title, copy }) {
       <SiteLogo />
       <PageMenuCard />
 
-      <main className="page-shell">
-        <section className="page-panel">
-          <p className="page-kicker">{kicker}</p>
-          <h1 className="page-title">{title}</h1>
-          <p className="page-copy">{copy}</p>
+      <main className="page-shell" lang={language} dir="rtl">
+        <section className="page-panel" lang={language} dir="rtl">
+          <p className="page-kicker">{getLocalizedValue(kicker, language)}</p>
+          <h1 className="page-title">{getLocalizedValue(title, language)}</h1>
+          <p className="page-copy">{getLocalizedValue(copy, language)}</p>
         </section>
       </main>
     </>

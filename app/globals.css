@@ -5,13 +5,9 @@
   box-sizing: border-box;
 }
 
-/* ===== BASE ===== */
-body {
-  font-family: sans-serif;
-  overflow: hidden;
-}
-
 :root {
+  --font-en-stack: var(--font-en), "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-ar-stack: var(--font-ar), Tahoma, Arial, sans-serif;
   --logo-edge-gap: 0.5cm;
   --logo-size: 290px;
   --desktop-card-width: 226px;
@@ -23,6 +19,94 @@ body {
   --desktop-control-icon-width: 58px;
   --desktop-card-radius: 9px;
   --desktop-card-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+/* ===== BASE ===== */
+html {
+  font-family: var(--font-en-stack);
+  direction: ltr;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: inherit;
+  direction: inherit;
+  overflow: hidden;
+}
+
+body,
+main,
+section,
+article,
+aside,
+nav,
+header,
+footer,
+div,
+button,
+input,
+textarea,
+select,
+option,
+label,
+a,
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+ul,
+ol,
+dl,
+dt,
+dd,
+blockquote,
+cite,
+figcaption,
+summary,
+legend,
+small,
+strong,
+em,
+span,
+dialog {
+  font-family: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:lang(en),
+[lang="en"],
+[lang^="en-"] {
+  font-family: var(--font-en-stack);
+}
+
+:lang(ar),
+[lang="ar"],
+[lang^="ar-"] {
+  font-family: var(--font-ar-stack);
+}
+
+html[dir="rtl"] {
+  direction: rtl;
+}
+
+html[dir="ltr"] {
+  direction: ltr;
 }
 
 /* ===== HERO ===== */
@@ -627,7 +711,15 @@ body {
   height: calc(var(--logo-size) * 0.245);
   overflow: hidden;
   z-index: 10;
-  pointer-events: none;
+  pointer-events: auto;
+  display: block;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.logo-frame:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 4px;
 }
 
 .logo {
@@ -840,6 +932,42 @@ body {
     --mobile-card-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
   }
 
+  html,
+  body,
+  .hero,
+  .note-card,
+  .menu-card,
+  .control-bar,
+  .page-shell,
+  .page-panel,
+  .services-hero,
+  .services-stage,
+  .services-copy,
+  .services-media-panel,
+  .projects-hero,
+  .projects-shell,
+  .projects-stage,
+  .projects-viewport,
+  .project-card,
+  .case-study-overlay,
+  .case-study-scroll,
+  .case-study-track,
+  .case-study-panel,
+  .premium-intro,
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
   body {
     overflow: hidden;
   }
@@ -934,9 +1062,9 @@ body {
   .note-card,
   .menu-card {
     position: absolute;
-    width: 38vw;
-    min-width: 150px;
-    max-width: 190px;
+    width: 34vw;
+    min-width: 138px;
+    max-width: 176px;
     height: auto;
     min-height: 0;
     max-height: none;
@@ -958,33 +1086,33 @@ body {
     top: 18%;
     left: 58%;
     transform: translateX(-50%);
-    width: 40vw;
-    min-width: 162px;
-    max-width: 196px;
+    width: 36vw;
+    min-width: 148px;
+    max-width: 182px;
   }
 
   .blog-card {
     top: 48%;
     left: 50%;
     transform: translateX(-50%);
-    width: 40vw;
-    min-width: 162px;
-    max-width: 196px;
+    width: 36vw;
+    min-width: 148px;
+    max-width: 182px;
   }
 
   #menuCard {
     top: 10%;
     right: 4%;
-    width: 38vw;
-    min-width: 155px;
-    max-width: 190px;
-    min-height: 224px;
+    width: 34vw;
+    min-width: 142px;
+    max-width: 176px;
+    min-height: 0;
     max-height: none;
   }
 
   .note-header,
   .menu-header {
-    padding: 9px 10px;
+    padding: 8px 9px;
   }
 
   .note-header-left,
@@ -995,14 +1123,14 @@ body {
 
   .note-title,
   .menu-title {
-    font-size: 0.79rem;
+    font-size: 0.75rem;
     white-space: nowrap;
   }
 
   .lang-toggle,
   .menu-card .lang-toggle {
-    font-size: 0.58rem;
-    padding: 5px 8px;
+    font-size: 0.55rem;
+    padding: 4px 7px;
   }
 
   .note-body {
@@ -1010,9 +1138,9 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    padding: 11px;
-    font-size: 0.79rem;
-    line-height: 1.42;
+    padding: 10px;
+    font-size: 0.75rem;
+    line-height: 1.38;
   }
 
   #noteCard .note-body {
@@ -1038,21 +1166,21 @@ body {
   }
 
   .about-inner {
-    padding: 11px;
+    padding: 10px;
   }
 
   .blog-inner {
-    padding: 11px;
+    padding: 10px;
   }
 
   .about-card .note-body {
-    font-size: 0.79rem;
-    line-height: 1.42;
+    font-size: 0.75rem;
+    line-height: 1.38;
   }
 
   .blog-card .note-body {
-    font-size: 0.79rem;
-    line-height: 1.42;
+    font-size: 0.75rem;
+    line-height: 1.38;
   }
 
   .about-card .note-body.collapsed {
@@ -1077,14 +1205,14 @@ body {
 
   #aboutHeading,
   #aboutText {
-    font-size: 0.79rem;
-    line-height: 1.48;
+    font-size: 0.75rem;
+    line-height: 1.42;
   }
 
   .blog-post-title,
   .blog-post-excerpt {
-    font-size: 0.79rem;
-    line-height: 1.48;
+    font-size: 0.75rem;
+    line-height: 1.42;
   }
 
   .blog-post-excerpt {
@@ -1097,13 +1225,13 @@ body {
 
   .about-more {
     margin-top: 5px;
-    font-size: 0.72rem;
+    font-size: 0.68rem;
   }
 
   .note-socials a {
-    width: 30px;
-    height: 30px;
-    font-size: 0.75rem;
+    width: 28px;
+    height: 28px;
+    font-size: 0.7rem;
   }
 
   .menu-links {
@@ -1111,13 +1239,13 @@ body {
     flex-direction: column;
     overflow-y: auto;
     flex: none;
-    padding: 1px 0;
+    padding: 0;
   }
 
   .menu-links a {
-    min-height: 36px;
-    padding: 9px 11px;
-    font-size: 0.79rem;
+    min-height: 34px;
+    padding: 8px 10px;
+    font-size: 0.75rem;
     line-height: 1.28;
   }
 
