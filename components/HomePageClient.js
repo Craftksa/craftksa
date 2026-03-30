@@ -1,6 +1,8 @@
 ﻿"use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { getBlogEntries } from "../lib/blogEntries";
 import { useComponentLanguage } from "./useComponentLanguage";
 import PremiumIntroCta from "./PremiumIntroCta";
 import SiteLogo from "./SiteLogo";
@@ -54,6 +56,24 @@ export default function HomePageClient() {
       ),
     [menuContent.links]
   );
+  const primaryBlogEntry = useMemo(() => getBlogEntries()[0] ?? null, []);
+  const blogPreview = primaryBlogEntry
+    ? {
+        href: `/blog/${primaryBlogEntry.slug}`,
+        date: primaryBlogEntry.date,
+        title: primaryBlogEntry.title,
+        excerpt: primaryBlogEntry.content?.[1] ?? primaryBlogEntry.content?.[0] ?? "",
+        language: "ar",
+        direction: "rtl",
+      }
+    : {
+        href: "#",
+        date: "",
+        title: blogContent.articleTitle,
+        excerpt: blogContent.excerpt,
+        language: blogLanguage.language,
+        direction: blogLanguage.direction,
+      };
   const [areHeroCardsVisible, setAreHeroCardsVisible] = useState(false);
   const [isAboutExpanded, setIsAboutExpanded] = useState(false);
 
@@ -799,7 +819,7 @@ export default function HomePageClient() {
         </div>
       </div>
 
-      <div className="note-card blog-card is-empty" id="blogCard" style={heroCardsRevealStyle}>
+      <div className="note-card blog-card" id="blogCard" style={heroCardsRevealStyle}>
         <div className="note-header" id="blogHeader">
           <div className="note-header-left">
             <span className="note-dot"></span>
@@ -821,19 +841,24 @@ export default function HomePageClient() {
 
         <div className="blog-inner">
           <div
-            className={`note-body blog-body collapsed${blogLanguage.isArabic ? " rtl" : ""}`}
+            className={`note-body blog-body collapsed${blogPreview.direction === "rtl" ? " rtl" : ""}`}
             id="blogBody"
-            lang={blogLanguage.language}
-            dir={blogLanguage.direction}
+            lang={blogPreview.language}
+            dir={blogPreview.direction}
           >
-            <a href="#" className="blog-post-link" id="blogPostLink">
-              <span className="note-link blog-post-title" id="blogPostTitle">
-                {blogContent.articleTitle}
+            <Link href={blogPreview.href} className="blog-post-link note-link" id="blogPostLink">
+              {blogPreview.date ? (
+                <span className="blog-post-date" id="blogPostDate" lang="en">
+                  {blogPreview.date}
+                </span>
+              ) : null}
+              <span className="blog-post-title" id="blogPostTitle" lang={blogPreview.language}>
+                {blogPreview.title}
               </span>
               <p className="blog-post-excerpt" id="blogPostExcerpt">
-                {blogContent.excerpt}
+                {blogPreview.excerpt}
               </p>
-            </a>
+            </Link>
           </div>
         </div>
       </div>

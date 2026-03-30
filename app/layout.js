@@ -1,4 +1,4 @@
-import { Poppins, Readex_Pro } from "next/font/google";
+import { Almarai, Poppins } from "next/font/google";
 import "./globals.css";
 
 const craftEnglish = Poppins({
@@ -9,9 +9,9 @@ const craftEnglish = Poppins({
   fallback: ["Segoe UI", "Tahoma", "Arial", "sans-serif"],
 });
 
-const craftArabic = Readex_Pro({
+const craftArabic = Almarai({
   subsets: ["arabic"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["300", "400", "700", "800"],
   display: "swap",
   variable: "--font-ar",
   fallback: ["Tahoma", "Arial", "sans-serif"],

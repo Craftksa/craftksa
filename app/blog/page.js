@@ -42,6 +42,8 @@ export default function BlogPage() {
             <section className="blog-track-wrap" aria-label="Craft articles">
               <div className="blog-track">
                 {entries.map((entry) => {
+                  const previewText = entry.summary ?? entry.content?.[1] ?? entry.content?.[0] ?? "";
+
                   const articleBody = (
                     <article className="blog-article">
                       {entry.image?.src ? (
@@ -65,8 +67,8 @@ export default function BlogPage() {
                         )}
 
                         {entry.title ? <h2 className="blog-article-title">{entry.title}</h2> : null}
-                        {entry.summary ? (
-                          <p className="blog-article-summary">{entry.summary}</p>
+                        {previewText ? (
+                          <p className="blog-article-summary">{previewText}</p>
                         ) : null}
                       </div>
                     </article>

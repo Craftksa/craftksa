@@ -83,7 +83,7 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
         aria-label={isArabic ? "إغلاق تفاصيل المشروع" : "Close project details"}
       >
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d={isArabic ? "M9 6l6 6-6 6" : "M15 6l-6 6 6 6"} />
+          <path d={isArabic ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"} />
         </svg>
       </button>
 
