@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useMemo, useState } from "react";
 import { useComponentLanguage } from "./useComponentLanguage";
@@ -45,6 +45,15 @@ export default function HomePageClient() {
   const aboutContent = homeContent[aboutLanguage.language].about;
   const menuContent = homeContent[menuLanguage.language].menu;
   const blogContent = homeContent[blogLanguage.language].blog;
+  const menuLinks = useMemo(
+    () =>
+      menuContent.links.map((link) =>
+        link.href === "#" && (link.label === "Blog" || link.label === "المدونة")
+          ? { ...link, href: "/blog" }
+          : link
+      ),
+    [menuContent.links]
+  );
   const [areHeroCardsVisible, setAreHeroCardsVisible] = useState(false);
   const [isAboutExpanded, setIsAboutExpanded] = useState(false);
 
@@ -128,6 +137,22 @@ export default function HomePageClient() {
     let cardsVisible = true;
     let cardOrderState = 0;
     let reorderIconPressCount = 0;
+    const baseCardStack = [noteCard, menuCard, blogCard, aboutCard, controlBar];
+    let cardStackOrder = [...baseCardStack];
+
+    function applyCardStackOrder() {
+      cardStackOrder.forEach((card, index) => {
+        card.style.zIndex = `${21 + index}`;
+      });
+    }
+
+    function bringCardToFront(card) {
+      if (!card) return;
+
+      cardStackOrder = cardStackOrder.filter((stackedCard) => stackedCard !== card);
+      cardStackOrder.push(card);
+      applyCardStackOrder();
+    }
 
     function updateTheme() {
       hero.className = `hero ${themes[currentTheme]} is-arabic`;
@@ -229,6 +254,7 @@ export default function HomePageClient() {
       let startPointerY = 0;
 
       function beginPointerDrag(clientX, clientY) {
+        bringCardToFront(card);
         isPointerDown = true;
         hasDragged = false;
         startPointerX = clientX;
@@ -320,6 +346,17 @@ export default function HomePageClient() {
       );
     }
 
+    function enableCardActivation(card) {
+      function activateCard() {
+        bringCardToFront(card);
+      }
+
+      card.addEventListener("mousedown", activateCard, { capture: true, signal });
+      card.addEventListener("touchstart", activateCard, { capture: true, passive: true, signal });
+    }
+
+    [noteCard, aboutCard, blogCard, menuCard, controlBar].forEach(enableCardActivation);
+
     enableDrag(noteCard, noteHeader);
     enableDrag(aboutCard, aboutHeader);
     enableDrag(blogCard, blogHeader);
@@ -369,14 +406,6 @@ export default function HomePageClient() {
       return window.innerWidth <= 768;
     }
 
-    function applyCardLayers() {
-      noteCard.style.zIndex = "21";
-      menuCard.style.zIndex = "22";
-      blogCard.style.zIndex = "23";
-      aboutCard.style.zIndex = "24";
-      controlBar.style.zIndex = "25";
-    }
-
     function applyCardOrderLayout() {
       if (isMobileViewport()) {
         const heroRect = hero.getBoundingClientRect();
@@ -417,7 +446,7 @@ export default function HomePageClient() {
           setCardPosition(hero, card, left, top);
         });
 
-        applyCardLayers();
+        applyCardStackOrder();
         keepCardInBounds(hero, controlBar);
         return;
       }
@@ -440,12 +469,12 @@ export default function HomePageClient() {
         setCardPosition(hero, card, left, top);
       });
 
-      applyCardLayers();
+      applyCardStackOrder();
       keepCardInBounds(hero, controlBar);
     }
 
     function keepAllCardsInBounds() {
-      applyCardLayers();
+      applyCardStackOrder();
       [noteCard, aboutCard, blogCard, menuCard, controlBar].forEach((card) => {
         keepCardInBounds(hero, card);
       });
@@ -762,7 +791,7 @@ export default function HomePageClient() {
           lang={menuLanguage.language}
           dir={menuLanguage.direction}
         >
-          {menuContent.links.map((link) => (
+          {menuLinks.map((link) => (
             <a href={link.href} key={`${link.href}-${link.label}`}>
               {link.label}
             </a>
@@ -797,12 +826,14 @@ export default function HomePageClient() {
             lang={blogLanguage.language}
             dir={blogLanguage.direction}
           >
-            <a href="#" className="note-link blog-post-title" id="blogPostTitle">
-              {blogContent.articleTitle}
+            <a href="#" className="blog-post-link" id="blogPostLink">
+              <span className="note-link blog-post-title" id="blogPostTitle">
+                {blogContent.articleTitle}
+              </span>
+              <p className="blog-post-excerpt" id="blogPostExcerpt">
+                {blogContent.excerpt}
+              </p>
             </a>
-            <p className="blog-post-excerpt" id="blogPostExcerpt">
-              {blogContent.excerpt}
-            </p>
           </div>
         </div>
       </div>
@@ -847,3 +878,5 @@ export default function HomePageClient() {
     </section>
   );
 }
+
+

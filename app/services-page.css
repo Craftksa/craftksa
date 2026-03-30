@@ -109,10 +109,10 @@
     .services-copy h1 {
       margin: 0;
       color: var(--services-accent);
-      font-size: clamp(2.1rem, 4.2vw, 4.8rem);
-      line-height: 0.96;
+      font-size: clamp(1.72rem, 3.1vw, 3.52rem);
+      line-height: 1.04;
       font-weight: 700;
-      letter-spacing: -0.045em;
+      letter-spacing: -0.03em;
       text-wrap: balance;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
     }
@@ -279,12 +279,12 @@
     .services-story-title {
       margin: 0;
       color: var(--services-accent);
-      font-size: clamp(2rem, 3.2vw, 3.2rem);
-      line-height: 0.94;
+      font-size: clamp(1.52rem, 2.25vw, 2.34rem);
+      line-height: 1.04;
       font-weight: 700;
-      letter-spacing: -0.04em;
+      letter-spacing: -0.026em;
       text-wrap: balance;
-      max-width: 14ch;
+      max-width: 11.2ch;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
     }
 
@@ -548,10 +548,10 @@
       }
 
       .services-copy h1 {
-        max-width: 7.4ch;
-        font-size: clamp(1.78rem, 7.6vw, 2.55rem);
-        line-height: 0.98;
-        letter-spacing: -0.03em;
+        max-width: 6.2ch;
+        font-size: clamp(1.42rem, 6.1vw, 1.94rem);
+        line-height: 1.06;
+        letter-spacing: -0.018em;
       }
 
       .services-copy.is-overview h1 {
@@ -583,7 +583,7 @@
       }
 
       .services-detail-title {
-        font-size: 0.95rem;
+        font-size: 0.9rem;
         white-space: normal;
       }
 
@@ -692,9 +692,9 @@
       }
 
       .services-story-title {
-        font-size: clamp(1.58rem, 6.8vw, 2.04rem);
-        line-height: 0.98;
-        max-width: 10ch;
+        font-size: clamp(1.22rem, 5.2vw, 1.58rem);
+        line-height: 1.06;
+        max-width: 8ch;
       }
 
       .services-story-text {
@@ -761,10 +761,10 @@
       }
 
       .services-copy h1 {
-        max-width: 7ch;
-        font-size: clamp(1.56rem, 7vw, 2.06rem);
-        line-height: 0.98;
-        letter-spacing: -0.025em;
+        max-width: 5.8ch;
+        font-size: clamp(1.24rem, 5.6vw, 1.58rem);
+        line-height: 1.08;
+        letter-spacing: -0.014em;
       }
 
       .services-copy-body {
@@ -795,7 +795,7 @@
       }
 
       .services-detail-title {
-        font-size: 0.9rem;
+        font-size: 0.84rem;
         white-space: normal;
       }
 
@@ -833,9 +833,9 @@
       }
 
       .services-story-title {
-        font-size: clamp(1.4rem, 6.2vw, 1.76rem);
-        line-height: 0.98;
-        max-width: 9.4ch;
+        font-size: clamp(1.08rem, 5vw, 1.36rem);
+        line-height: 1.08;
+        max-width: 7.4ch;
       }
 
       .services-story-text {

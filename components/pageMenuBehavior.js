@@ -4,6 +4,15 @@ export function setupFloatingPageMenu({ signal } = {}) {
   enableMenuDrag(pageMenuCard, pageMenuCard?.querySelector(".menu-header"), signal);
 }
 
+let nextFloatingCardZIndex = 30;
+
+function bringCardToFront(card) {
+  if (!card) return;
+
+  nextFloatingCardZIndex += 1;
+  card.style.zIndex = String(nextFloatingCardZIndex);
+}
+
 function enableMenuDrag(card, handle, signal) {
   if (!card || !handle) return;
 
@@ -47,6 +56,8 @@ function enableMenuDrag(card, handle, signal) {
     (event) => {
       if (event.button !== 0) return;
 
+      bringCardToFront(card);
+
       const rect = card.getBoundingClientRect();
       isDragging = true;
       startX = event.clientX;
@@ -62,6 +73,14 @@ function enableMenuDrag(card, handle, signal) {
       document.addEventListener("pointerup", onPointerUp);
     },
     { signal }
+  );
+
+  card.addEventListener(
+    "pointerdown",
+    () => {
+      bringCardToFront(card);
+    },
+    { capture: true, signal }
   );
 
   window.addEventListener(

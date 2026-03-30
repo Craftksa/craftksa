@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useComponentLanguage } from "./useComponentLanguage";
 import { sharedPageMenu } from "../lib/siteTranslations";
@@ -6,6 +6,15 @@ import { sharedPageMenu } from "../lib/siteTranslations";
 export default function PageMenuCard() {
   const { language, isArabic, toggleLanguage } = useComponentLanguage();
   const content = sharedPageMenu[language];
+  const links = content.links.some((link) => link.href === "/blog")
+    ? content.links
+    : [
+        ...content.links,
+        {
+          href: "/blog",
+          label: isArabic ? "المدونة" : "Blog",
+        },
+      ];
 
   return (
     <div className="menu-card page-menu" id="pageMenuCard">
@@ -33,7 +42,7 @@ export default function PageMenuCard() {
         lang={language}
         dir={isArabic ? "rtl" : "ltr"}
       >
-        {content.links.map((link) => (
+        {links.map((link) => (
           <a href={link.href} key={`${link.href}-${link.label}`}>
             {link.label}
           </a>
@@ -42,3 +51,4 @@ export default function PageMenuCard() {
     </div>
   );
 }
+

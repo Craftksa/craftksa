@@ -1,0 +1,208 @@
+    :root {
+      --blog-bg: #0e0e0e;
+      --blog-text: #dbdad6;
+      --blog-text-soft: rgba(219, 218, 214, 0.68);
+      --blog-heading: #f3eee4;
+      --blog-accent: #cb4e40;
+    }
+
+    .blog-shell {
+      position: relative;
+      min-height: 100vh;
+      padding: 9rem 2rem 3rem;
+      background:
+        radial-gradient(circle at top right, rgba(203, 78, 64, 0.08), transparent 24%),
+        linear-gradient(180deg, rgba(17, 17, 17, 0.98), rgba(10, 10, 10, 1)),
+        var(--blog-bg);
+      color: var(--blog-text);
+    }
+
+    .blog-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.028), transparent 24%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.01), transparent 28%);
+      pointer-events: none;
+    }
+
+    .blog-shell > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .blog-frame {
+      max-width: 84rem;
+      margin: 0 auto;
+      display: grid;
+      gap: 2rem;
+    }
+
+    .blog-header {
+      display: grid;
+      gap: 0.85rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(219, 218, 214, 0.1);
+    }
+
+    .blog-title {
+      margin: 0;
+      color: var(--blog-accent);
+      font-size: clamp(1.65rem, 3vw, 2.6rem);
+      line-height: 1.02;
+      letter-spacing: -0.05em;
+      text-wrap: balance;
+    }
+
+    .blog-track-wrap {
+      position: relative;
+      min-height: min(72vh, 46rem);
+    }
+
+    .blog-track {
+      display: flex;
+      gap: 0;
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      overscroll-behavior-x: contain;
+      touch-action: pan-x;
+    }
+
+    .blog-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .blog-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      scroll-snap-align: start;
+    }
+
+    .blog-article {
+      min-height: min(72vh, 46rem);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    .blog-article-media {
+      position: relative;
+      overflow: hidden;
+      min-height: 100%;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .blog-article-image {
+      object-fit: cover;
+    }
+
+    .blog-article-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 1rem;
+      min-width: 0;
+      padding-block: 0.35rem;
+    }
+
+    .blog-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+      color: var(--blog-text-soft);
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .blog-article-title {
+      margin: 0;
+      color: var(--blog-heading);
+      font-size: clamp(2rem, 3vw, 3.5rem);
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+    }
+
+    .blog-article-summary {
+      margin: 0;
+      max-width: 34rem;
+      color: var(--blog-text-soft);
+      font-size: 1rem;
+      line-height: 1.82;
+    }
+
+    .blog-empty {
+      min-height: min(72vh, 46rem);
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+
+    .blog-empty-copy {
+      display: grid;
+      gap: 0.85rem;
+      max-width: 32rem;
+    }
+
+    .blog-empty-title {
+      margin: 0;
+      color: var(--blog-heading);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+
+    .blog-empty-text {
+      margin: 0;
+      color: var(--blog-text-soft);
+      font-size: 0.98rem;
+      line-height: 1.75;
+    }
+
+    @media (max-width: 900px) {
+      .blog-shell {
+        padding: 7.5rem 1rem 2rem;
+      }
+
+      .blog-title {
+        font-size: clamp(1.35rem, 6vw, 1.9rem);
+      }
+
+      .blog-track-wrap,
+      .blog-empty,
+      .blog-article {
+        min-height: auto;
+      }
+
+      .blog-article {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .blog-article-media {
+        min-height: 0;
+        aspect-ratio: 4 / 5;
+      }
+
+      .blog-article-copy {
+        justify-content: flex-start;
+      }
+
+      .blog-article-title {
+        font-size: clamp(1.7rem, 8vw, 2.5rem);
+      }
+
+      .blog-article-summary,
+      .blog-empty-text {
+        font-size: 0.94rem;
+        line-height: 1.72;
+      }
+    }
