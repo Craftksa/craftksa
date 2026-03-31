@@ -702,13 +702,24 @@ export default function HomePageClient() {
           dir={contactLanguage.direction}
         >
           <p>
-            <a className="note-link" href="https://wa.me/966555364848" target="_blank">
+            <a
+              className="note-link"
+              href="https://wa.me/966555364848"
+              target="_blank"
+              lang={contactLanguage.language}
+              dir={contactLanguage.direction}
+            >
               {contactContent.phone}
             </a>
           </p>
 
           <p>
-            <a className="note-link" href="mailto:info@craftksa.com">
+            <a
+              className="note-link"
+              href="mailto:info@craftksa.com"
+              lang={contactLanguage.language}
+              dir={contactLanguage.direction}
+            >
               {contactContent.email}
             </a>
           </p>
@@ -716,7 +727,13 @@ export default function HomePageClient() {
           <br />
 
           <p>
-            <a className="note-link" href="https://craftksa.com" target="_blank">
+            <a
+              className="note-link"
+              href="https://craftksa.com"
+              target="_blank"
+              lang={contactLanguage.language}
+              dir={contactLanguage.direction}
+            >
               {contactContent.website}
             </a>
           </p>
@@ -734,7 +751,11 @@ export default function HomePageClient() {
         </div>
       </div>
 
-      <div className="note-card about-card" id="aboutCard" style={heroCardsRevealStyle}>
+      <div
+        className={`note-card about-card${isAboutExpanded ? " is-expanded" : ""}`}
+        id="aboutCard"
+        style={heroCardsRevealStyle}
+      >
         <div className="note-header" id="aboutHeader">
           <div className="note-header-left">
             <span className="note-dot"></span>
@@ -763,11 +784,15 @@ export default function HomePageClient() {
             lang={aboutLanguage.language}
             dir={aboutLanguage.direction}
           >
-            <p id="aboutHeading">{aboutContent.heading}</p>
+            <p id="aboutHeading" lang={aboutLanguage.language} dir={aboutLanguage.direction}>
+              {aboutContent.heading}
+            </p>
 
             <br />
 
-            <p id="aboutText">{aboutContent.body}</p>
+            <p id="aboutText" lang={aboutLanguage.language} dir={aboutLanguage.direction}>
+              {aboutContent.body}
+            </p>
           </div>
 
           <a
@@ -846,7 +871,13 @@ export default function HomePageClient() {
             lang={blogPreview.language}
             dir={blogPreview.direction}
           >
-            <Link href={blogPreview.href} className="blog-post-link note-link" id="blogPostLink">
+            <Link
+              href={blogPreview.href}
+              className="blog-post-link note-link"
+              id="blogPostLink"
+              lang={blogPreview.language}
+              dir={blogPreview.direction}
+            >
               {blogPreview.date ? (
                 <span className="blog-post-date" id="blogPostDate" lang="en">
                   {blogPreview.date}
@@ -855,7 +886,12 @@ export default function HomePageClient() {
               <span className="blog-post-title" id="blogPostTitle" lang={blogPreview.language}>
                 {blogPreview.title}
               </span>
-              <p className="blog-post-excerpt" id="blogPostExcerpt">
+              <p
+                className="blog-post-excerpt"
+                id="blogPostExcerpt"
+                lang={blogPreview.language}
+                dir={blogPreview.direction}
+              >
                 {blogPreview.excerpt}
               </p>
             </Link>

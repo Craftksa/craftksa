@@ -109,6 +109,35 @@ html[dir="ltr"] {
   direction: ltr;
 }
 
+/* ===== CARD TYPOGRAPHY ===== */
+.note-title:lang(ar),
+.menu-title:lang(ar),
+.note-body:lang(ar),
+.note-body:lang(ar) a,
+.note-body:lang(ar) p,
+.note-body:lang(ar) span,
+.about-more:lang(ar),
+.blog-post-link:lang(ar),
+.blog-post-title:lang(ar),
+.blog-post-excerpt:lang(ar) {
+  font-family: var(--font-ar-stack);
+  letter-spacing: 0;
+}
+
+.note-title:lang(en),
+.menu-title:lang(en),
+.note-body:lang(en),
+.note-body:lang(en) a,
+.note-body:lang(en) p,
+.note-body:lang(en) span,
+.about-more:lang(en),
+.blog-post-link:lang(en),
+.blog-post-title:lang(en),
+.blog-post-excerpt:lang(en) {
+  font-family: var(--font-en-stack);
+  letter-spacing: 0;
+}
+
 /* ===== HERO ===== */
 .hero {
   position: relative;
@@ -401,6 +430,11 @@ html[dir="ltr"] {
 .about-card {
   top: 110px;
   left: 324px;
+}
+
+.about-card.is-expanded {
+  height: auto;
+  max-height: min(468px, calc(100vh - 140px));
 }
 
 .blog-card {
@@ -1103,6 +1137,11 @@ html[dir="ltr"] {
     width: 36vw;
     min-width: 148px;
     max-width: 182px;
+  }
+
+  .about-card.is-expanded {
+    height: auto;
+    max-height: min(42svh, calc(100svh - 170px));
   }
 
   .blog-card {

@@ -45,6 +45,7 @@
       gap: var(--services-center-gap);
       align-items: stretch;
       justify-content: center;
+      direction: ltr;
     }
 
     .services-stage.is-overview {
@@ -307,6 +308,7 @@
       display: flex;
       align-items: center;
       justify-content: flex-start;
+      direction: ltr;
     }
 
     .services-mosaic {
@@ -321,6 +323,7 @@
       gap: var(--services-gap);
       cursor: pointer;
       user-select: none;
+      direction: ltr;
     }
 
     .service-tile {
