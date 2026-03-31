@@ -93,7 +93,7 @@ function getDesktopMetrics(heroRect, anchorRect, buttonRadius) {
 export default function PremiumIntroCta({
   heroId = "hero",
   anchorId = "enterServices",
-  href = "https://app.craftksa.com/login",
+  href = "https://app.craftksa.com/login?callbackUrl=%2F",
   morphDelayMs = 3000,
 }) {
   const { language, isArabic, toggleLanguage } = useComponentLanguage();
