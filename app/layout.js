@@ -20,6 +20,10 @@ const craftArabic = Almarai({
 export const metadata = {
   title: "Craft",
   description: "Craft website",
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+  },
 };
 
 export default function RootLayout({ children }) {
