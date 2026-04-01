@@ -145,7 +145,12 @@ export default function HomePageClient() {
       return () => controller.abort();
     }
 
-    const themes = ["theme-0", "theme-1", "theme-2", "theme-3", "theme-4", "theme-5"];
+    const shouldUseMobileThemeSet = window.matchMedia("(max-width: 768px)").matches;
+    const themes = shuffleArray(
+      shouldUseMobileThemeSet
+        ? ["theme-0", "theme-1", "theme-2", "theme-3", "theme-4", "theme-5", "theme-6"]
+        : ["theme-0", "theme-1", "theme-2", "theme-3", "theme-4", "theme-5", "theme-6"]
+    );
     let currentTheme = 0;
     let isDraggingCard = false;
     let isTouchInsideCardBody = false;
