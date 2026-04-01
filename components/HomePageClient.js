@@ -37,6 +37,161 @@ function keepCardInBounds(hero, card) {
   setCardPosition(hero, card, currentLeft, currentTop);
 }
 
+function clampValue(value, min, max) {
+  return Math.min(Math.max(value, min), max);
+}
+
+function getDistributedCardLayout(cards, heroRect, options = {}) {
+  const {
+    topPadding = 24,
+    bottomPadding = 24,
+    sidePaddingRatio = 0.18,
+    maxSidePadding = 112,
+    rowGapRatio = 0.2,
+    minRowGap = 24,
+    maxRowGap = 96,
+  } = options;
+  const cardRects = new Map(cards.map((card) => [card, card.getBoundingClientRect()]));
+  const rows = [cards.slice(0, 2), cards.slice(2, 4)];
+  const rowHeights = rows.map((row) =>
+    row.reduce((largestHeight, card) => {
+      const cardHeight = cardRects.get(card)?.height ?? 0;
+      return Math.max(largestHeight, cardHeight);
+    }, 0)
+  );
+  const totalCardsHeight = rowHeights.reduce((sum, height) => sum + height, 0);
+  const availableVerticalSpace = Math.max(0, heroRect.height - totalCardsHeight);
+  const rowGap = clampValue(
+    availableVerticalSpace * rowGapRatio,
+    minRowGap,
+    Math.min(maxRowGap, availableVerticalSpace)
+  );
+  const preferredTop = (heroRect.height - totalCardsHeight - rowGap) / 2;
+  const maxStartTop = Math.max(0, heroRect.height - totalCardsHeight - rowGap - bottomPadding);
+  const startTop = clampValue(preferredTop, Math.min(topPadding, maxStartTop), maxStartTop);
+  const positions = [];
+  let currentTop = startTop;
+
+  rows.forEach((row, rowIndex) => {
+    const [leftCard, rightCard] = row;
+    const leftRect = cardRects.get(leftCard);
+    const rightRect = cardRects.get(rightCard);
+
+    if (!leftRect || !rightRect) {
+      return;
+    }
+
+    const freeHorizontalSpace = Math.max(0, heroRect.width - leftRect.width - rightRect.width);
+    const sidePadding = clampValue(
+      freeHorizontalSpace * sidePaddingRatio,
+      0,
+      Math.min(maxSidePadding, freeHorizontalSpace / 2)
+    );
+
+    positions.push({
+      card: leftCard,
+      left: sidePadding,
+      top: currentTop + (rowHeights[rowIndex] - leftRect.height) / 2,
+    });
+    positions.push({
+      card: rightCard,
+      left: heroRect.width - rightRect.width - sidePadding,
+      top: currentTop + (rowHeights[rowIndex] - rightRect.height) / 2,
+    });
+
+    currentTop += rowHeights[rowIndex] + rowGap;
+  });
+
+  return positions;
+}
+
+function getDesktopSpreadLayout(cards, heroRect, logoRect, topPadding, layoutVariant = 0) {
+  const bottomPadding = 52;
+  const cardRects = new Map(cards.map((card) => [card, card.getBoundingClientRect()]));
+  const rows = [cards.slice(0, 2), cards.slice(2, 4)];
+  const rowHeights = rows.map((row) =>
+    row.reduce((largestHeight, card) => {
+      const cardHeight = cardRects.get(card)?.height ?? 0;
+      return Math.max(largestHeight, cardHeight);
+    }, 0)
+  );
+  const totalCardsHeight = rowHeights.reduce((sum, height) => sum + height, 0);
+  const logoRight =
+    logoRect && logoRect.width > 0 ? Math.max(0, logoRect.right - heroRect.left) : 0;
+  const logoBottom =
+    logoRect && logoRect.height > 0 ? Math.max(0, logoRect.bottom - heroRect.top) : 0;
+  const effectiveTopPadding = Math.max(topPadding, logoBottom + 24);
+  const availableVerticalSpace = Math.max(
+    0,
+    heroRect.height - effectiveTopPadding - bottomPadding - totalCardsHeight
+  );
+  const rowGap = clampValue(availableVerticalSpace * 0.09, 20, Math.min(56, availableVerticalSpace));
+  const horizontalGap = clampValue(heroRect.width * 0.08, 88, 164);
+  const rightOuterMargin = 42;
+  const layoutVariants = [
+    { x: [-18, 24, 18, -14], rowY: [0, 8] },
+    { x: [14, -16, -20, 18], rowY: [10, -6] },
+    { x: [-10, 28, 12, -18], rowY: [14, 4] },
+    { x: [20, -22, -8, 24], rowY: [6, 12] },
+  ];
+  const variant = layoutVariants[layoutVariant % layoutVariants.length] ?? layoutVariants[0];
+  const positions = [];
+  let currentTop = effectiveTopPadding;
+
+  rows.forEach((row, rowIndex) => {
+    const [leftCard, rightCard] = row;
+    const leftRect = cardRects.get(leftCard);
+    const rightRect = cardRects.get(rightCard);
+
+    if (!leftRect || !rightRect) {
+      return;
+    }
+
+    const leftBase = rowIndex === 0 ? heroRect.width * 0.17 : heroRect.width * 0.23;
+    const rightBase = rowIndex === 0 ? heroRect.width * 0.59 : heroRect.width * 0.55;
+    const leftMin = logoRight + 28;
+    const leftMax = Math.max(
+      leftMin,
+      heroRect.width - leftRect.width - rightRect.width - horizontalGap - rightOuterMargin
+    );
+    const left = clampValue(leftBase + (variant.x[rowIndex * 2] ?? 0), leftMin, leftMax);
+    const rightMin = left + leftRect.width + horizontalGap;
+    const rightMax = Math.max(rightMin, heroRect.width - rightRect.width - rightOuterMargin);
+    const right = clampValue(
+      rightBase + (variant.x[rowIndex * 2 + 1] ?? 0),
+      rightMin,
+      rightMax
+    );
+    const rowTop = currentTop + (variant.rowY[rowIndex] ?? 0);
+
+    positions.push({
+      card: leftCard,
+      left,
+      top: rowTop + (rowHeights[rowIndex] - leftRect.height) / 2,
+    });
+    positions.push({
+      card: rightCard,
+      left: right,
+      top: rowTop + (rowHeights[rowIndex] - rightRect.height) / 2,
+    });
+
+    currentTop += rowHeights[rowIndex] + rowGap;
+  });
+
+  return positions;
+}
+
+function getDockedControlBarPosition(heroRect, controlBarRect, isMobile) {
+  const topMargin = isMobile ? 38 : 22;
+  const sideMargin = isMobile ? 12 : clampValue(heroRect.width * 0.04, 20, 38);
+
+  return {
+    left: heroRect.width - controlBarRect.width - sideMargin,
+    top: topMargin,
+    topPadding: topMargin + controlBarRect.height + (isMobile ? 16 : 24),
+  };
+}
+
 export default function HomePageClient() {
   const contactLanguage = useComponentLanguage();
   const aboutLanguage = useComponentLanguage();
@@ -115,6 +270,7 @@ export default function HomePageClient() {
     const menuLinks = document.getElementById("menuLinks");
     const controlBar = document.getElementById("controlBar");
     const controlBarHeader = document.getElementById("controlBarHeader");
+    const logoFrame = document.querySelector(".logo-frame");
     const enterServices = document.getElementById("enterServices");
     const reorderCardsBtn = document.getElementById("reorderCardsBtn");
     const toggleCardsBtn = document.getElementById("toggleCardsBtn");
@@ -162,6 +318,7 @@ export default function HomePageClient() {
     let cardsVisible = true;
     let cardOrderState = 0;
     let reorderIconPressCount = 0;
+    let hasSpreadCards = false;
     const baseCardStack = [noteCard, menuCard, blogCard, aboutCard, controlBar];
     let cardStackOrder = [...baseCardStack];
 
@@ -431,71 +588,75 @@ export default function HomePageClient() {
       return window.innerWidth <= 768;
     }
 
+    function dockControlBarForSpread() {
+      const heroRect = hero.getBoundingClientRect();
+      const controlBarRect = controlBar.getBoundingClientRect();
+      const mobileViewport = isMobileViewport();
+      const { left, top, topPadding } = getDockedControlBarPosition(
+        heroRect,
+        controlBarRect,
+        mobileViewport
+      );
+
+      controlBar.style.transition = [
+        "left 520ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "top 520ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "box-shadow 260ms ease",
+      ].join(", ");
+      controlBar.style.boxShadow = mobileViewport
+        ? "0 10px 26px rgba(0, 0, 0, 0.18)"
+        : "0 12px 28px rgba(0, 0, 0, 0.18)";
+      setCardPosition(hero, controlBar, left, top);
+      bringCardToFront(controlBar);
+
+      return topPadding;
+    }
+
     function applyCardOrderLayout() {
-      if (isMobileViewport()) {
-        const heroRect = hero.getBoundingClientRect();
-        const topRowTop = heroRect.height * 0.1;
-        const middleTop = heroRect.height * 0.18;
-        const lowerTop = heroRect.height * 0.46;
-        const sideMargin = Math.max(12, heroRect.width * 0.04);
-        const cardRects = new Map(
-          [noteCard, aboutCard, blogCard, menuCard].map((card) => [
-            card,
-            card.getBoundingClientRect(),
-          ])
-        );
-        const mobileSlots = [
-          { left: sideMargin, top: topRowTop + 8 },
-          {
-            left: Math.max(0, (heroRect.width - cardRects.get(aboutCard).width) / 2) - 10,
-            top: middleTop,
-          },
-          {
-            left: Math.max(0, (heroRect.width - cardRects.get(blogCard).width) / 2) + 12,
-            top: lowerTop + 10,
-          },
-          {
-            left: Math.max(0, heroRect.width - cardRects.get(menuCard).width - sideMargin),
-            top: topRowTop - 4,
-          },
-        ];
-        const mobileCardOrders = [
-          [noteCard, aboutCard, blogCard, menuCard],
-          [menuCard, noteCard, aboutCard, blogCard],
-          [blogCard, menuCard, noteCard, aboutCard],
-          [aboutCard, blogCard, menuCard, noteCard],
-        ];
-
-        mobileCardOrders[cardOrderState].forEach((card, index) => {
-          const { left, top } = mobileSlots[index];
-          setCardPosition(hero, card, left, top);
-        });
-
-        applyCardStackOrder();
-        keepCardInBounds(hero, controlBar);
-        return;
-      }
-
-      const desktopSlots = [
-        { left: 56, top: 108 },
-        { left: 304, top: 86 },
-        { left: 348, top: 306 },
-        { left: 608, top: 136 },
-      ];
-      const desktopCardOrders = [
+      const cardOrders = [
         [noteCard, aboutCard, blogCard, menuCard],
         [menuCard, noteCard, aboutCard, blogCard],
         [blogCard, menuCard, noteCard, aboutCard],
         [aboutCard, blogCard, menuCard, noteCard],
       ];
+      const orderedCards = cardOrders[cardOrderState];
 
-      desktopCardOrders[cardOrderState].forEach((card, index) => {
-        const { left, top } = desktopSlots[index];
+      if (isMobileViewport()) {
+        const heroRect = hero.getBoundingClientRect();
+        const topPadding = dockControlBarForSpread();
+        const mobileLayout = getDistributedCardLayout(orderedCards, heroRect, {
+          topPadding,
+          bottomPadding: 28,
+          sidePaddingRatio: 0.1,
+          maxSidePadding: 24,
+          rowGapRatio: 0.16,
+          minRowGap: 24,
+          maxRowGap: 58,
+        });
+
+        mobileLayout.forEach(({ card, left, top }) => {
+          setCardPosition(hero, card, left, top);
+        });
+
+        applyCardStackOrder();
+        return;
+      }
+
+      const heroRect = hero.getBoundingClientRect();
+      const topPadding = dockControlBarForSpread();
+      const desktopLayout = getDesktopSpreadLayout(
+        orderedCards,
+        heroRect,
+        logoFrame?.getBoundingClientRect() ?? null,
+        topPadding,
+        cardOrderState
+      );
+
+      desktopLayout.forEach(({ card, left, top }) => {
         setCardPosition(hero, card, left, top);
       });
 
       applyCardStackOrder();
-      keepCardInBounds(hero, controlBar);
     }
 
     function keepAllCardsInBounds() {
@@ -532,6 +693,11 @@ export default function HomePageClient() {
         menuCard.style.display = displayValue;
 
         if (cardsVisible) {
+          if (hasSpreadCards) {
+            applyCardOrderLayout();
+            return;
+          }
+
           keepAllCardsInBounds();
         }
       },
@@ -597,6 +763,7 @@ export default function HomePageClient() {
           scatterReorderDots();
         }
 
+        hasSpreadCards = true;
         cardOrderState = (cardOrderState + 1) % 4;
         applyCardOrderLayout();
       },
@@ -614,6 +781,11 @@ export default function HomePageClient() {
     window.addEventListener(
       "resize",
       () => {
+        if (hasSpreadCards) {
+          applyCardOrderLayout();
+          return;
+        }
+
         keepAllCardsInBounds();
       },
       { signal }
