@@ -961,23 +961,23 @@ html[dir="ltr"] {
 }
 
 .nav-arrow.is-attention {
-  animation: nav-arrow-fade-pulse 4.8s ease-in-out infinite;
+  animation: nav-arrow-fade-pulse 3s ease-in-out infinite;
 }
 
 .arrow-top.is-attention::before {
-  animation: nav-arrow-top-pulse 4.8s ease-in-out infinite;
+  animation: nav-arrow-top-pulse 3s ease-in-out infinite;
 }
 
 .arrow-right.is-attention::before {
-  animation: nav-arrow-right-pulse 4.8s ease-in-out infinite;
+  animation: nav-arrow-right-pulse 3s ease-in-out infinite;
 }
 
 .arrow-bottom.is-attention::before {
-  animation: nav-arrow-bottom-pulse 4.8s ease-in-out infinite;
+  animation: nav-arrow-bottom-pulse 3s ease-in-out infinite;
 }
 
 .arrow-left.is-attention::before {
-  animation: nav-arrow-left-pulse 4.8s ease-in-out infinite;
+  animation: nav-arrow-left-pulse 3s ease-in-out infinite;
 }
 
 @keyframes icon-line-top-pulse {
