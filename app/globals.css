@@ -958,7 +958,7 @@ html[dir="ltr"] {
   }
 
   35% {
-    opacity: 0.95;
+    opacity: 0.05;
     transform: scale(0.94);
     filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.16));
   }
