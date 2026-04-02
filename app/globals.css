@@ -930,15 +930,15 @@ html[dir="ltr"] {
 }
 
 .icon-lines.is-attention:not(.is-spread) .icon-line:nth-child(1) {
-  animation: icon-line-top-pulse 4.2s ease-in-out infinite;
+  animation: icon-line-top-pulse 4.8s ease-in-out infinite;
 }
 
 .icon-lines.is-attention:not(.is-spread) .icon-line:nth-child(2) {
-  animation: icon-line-middle-pulse 4.2s ease-in-out infinite;
+  animation: icon-line-middle-pulse 4.8s ease-in-out infinite;
 }
 
 .icon-lines.is-attention:not(.is-spread) .icon-line:nth-child(3) {
-  animation: icon-line-bottom-pulse 4.2s ease-in-out infinite;
+  animation: icon-line-bottom-pulse 4.8s ease-in-out infinite;
 }
 
 .icon-lines.is-attention.is-spread {
@@ -961,81 +961,61 @@ html[dir="ltr"] {
 }
 
 .nav-arrow.is-attention {
-  animation: nav-arrow-fade-pulse 4.2s ease-in-out infinite;
+  animation: nav-arrow-fade-pulse 4.8s ease-in-out infinite;
 }
 
 .arrow-top.is-attention::before {
-  animation: nav-arrow-top-pulse 4.2s ease-in-out infinite;
+  animation: nav-arrow-top-pulse 4.8s ease-in-out infinite;
 }
 
 .arrow-right.is-attention::before {
-  animation: nav-arrow-right-pulse 4.2s ease-in-out infinite;
+  animation: nav-arrow-right-pulse 4.8s ease-in-out infinite;
 }
 
 .arrow-bottom.is-attention::before {
-  animation: nav-arrow-bottom-pulse 4.2s ease-in-out infinite;
+  animation: nav-arrow-bottom-pulse 4.8s ease-in-out infinite;
 }
 
 .arrow-left.is-attention::before {
-  animation: nav-arrow-left-pulse 4.2s ease-in-out infinite;
+  animation: nav-arrow-left-pulse 4.8s ease-in-out infinite;
 }
 
 @keyframes icon-line-top-pulse {
   0%,
   100% {
-    transform: translateX(-50%) translateY(0);
+    transform: translateX(-50%) scaleX(1);
     opacity: 1;
   }
 
-  22% {
-    transform: translateX(calc(-50% - 0.5px)) translateY(-0.5px);
-    opacity: 0.94;
-  }
-
   50% {
-    transform: translateX(calc(-50% - 1px)) translateY(-1px);
-    opacity: 0.84;
-  }
-
-  78% {
-    transform: translateX(calc(-50% - 0.5px)) translateY(-0.5px);
-    opacity: 0.94;
+    transform: translateX(-50%) scaleX(0.96);
+    opacity: 0.7;
   }
 }
 
 @keyframes icon-line-middle-pulse {
   0%,
   100% {
-    transform: translateX(-50%);
+    transform: translateX(-50%) scaleX(1);
     opacity: 1;
   }
 
   50% {
-    transform: translateX(-50%) scaleX(0.94);
-    opacity: 0.84;
+    transform: translateX(-50%) scaleX(0.92);
+    opacity: 0.64;
   }
 }
 
 @keyframes icon-line-bottom-pulse {
   0%,
   100% {
-    transform: translateX(-50%) translateY(0);
+    transform: translateX(-50%) scaleX(1);
     opacity: 1;
   }
 
-  22% {
-    transform: translateX(calc(-50% + 0.5px)) translateY(0.5px);
-    opacity: 0.94;
-  }
-
   50% {
-    transform: translateX(calc(-50% + 1px)) translateY(1px);
-    opacity: 0.84;
-  }
-
-  78% {
-    transform: translateX(calc(-50% + 0.5px)) translateY(0.5px);
-    opacity: 0.94;
+    transform: translateX(-50%) scaleX(0.96);
+    opacity: 0.7;
   }
 }
 
@@ -1061,7 +1041,7 @@ html[dir="ltr"] {
   }
 
   50% {
-    opacity: 0.66;
+    opacity: 0.72;
   }
 }
 
@@ -1073,8 +1053,8 @@ html[dir="ltr"] {
   }
 
   50% {
-    transform: translate(-50%, calc(-50% - 5.5px)) rotate(-135deg);
-    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.3));
+    transform: translate(-50%, calc(-50% - 4px)) rotate(-135deg);
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.18));
   }
 }
 
@@ -1086,8 +1066,8 @@ html[dir="ltr"] {
   }
 
   50% {
-    transform: translate(calc(-50% + 5.5px), -50%) rotate(-45deg);
-    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.3));
+    transform: translate(calc(-50% + 4px), -50%) rotate(-45deg);
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.18));
   }
 }
 
@@ -1099,8 +1079,8 @@ html[dir="ltr"] {
   }
 
   50% {
-    transform: translate(-50%, calc(-50% + 5.5px)) rotate(45deg);
-    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.3));
+    transform: translate(-50%, calc(-50% + 4px)) rotate(45deg);
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.18));
   }
 }
 
@@ -1112,8 +1092,8 @@ html[dir="ltr"] {
   }
 
   50% {
-    transform: translate(calc(-50% - 5.5px), -50%) rotate(135deg);
-    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.3));
+    transform: translate(calc(-50% - 4px), -50%) rotate(135deg);
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.18));
   }
 }
 
