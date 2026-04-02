@@ -370,7 +370,7 @@ html[dir="ltr"] {
   transform-origin: center;
   transform: scale(1);
   filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.16));
-  animation: card-symbol-pulse 3s ease-in-out infinite;
+  animation: card-symbol-pulse 4s ease-in-out infinite;
   will-change: transform, opacity, filter;
   transition: transform 180ms ease, opacity 180ms ease, filter 180ms ease;
 }
@@ -934,11 +934,11 @@ html[dir="ltr"] {
 }
 
 .icon-lines.is-attention:not(.is-spread) {
-  animation: card-symbol-pulse 3s ease-in-out infinite;
+  animation: card-symbol-pulse 4s ease-in-out infinite;
 }
 
 .icon-lines.is-attention.is-spread {
-  animation: icon-symbol-pulse 3s ease-in-out infinite;
+  animation: icon-symbol-pulse 4s ease-in-out infinite;
 }
 
 @keyframes card-symbol-pulse {
@@ -963,23 +963,23 @@ html[dir="ltr"] {
 }
 
 .nav-arrow.is-attention {
-  animation: nav-arrow-unified-pulse 3s ease-in-out infinite;
+  animation: nav-arrow-unified-pulse 4s ease-in-out infinite;
 }
 
 .arrow-top.is-attention::before {
-  animation: nav-arrow-glyph-pulse 3s ease-in-out infinite;
+  animation: nav-arrow-glyph-pulse 4s ease-in-out infinite;
 }
 
 .arrow-right.is-attention::before {
-  animation: nav-arrow-glyph-pulse 3s ease-in-out infinite;
+  animation: nav-arrow-glyph-pulse 4s ease-in-out infinite;
 }
 
 .arrow-bottom.is-attention::before {
-  animation: nav-arrow-glyph-pulse 3s ease-in-out infinite;
+  animation: nav-arrow-glyph-pulse 4s ease-in-out infinite;
 }
 
 .arrow-left.is-attention::before {
-  animation: nav-arrow-glyph-pulse 3s ease-in-out infinite;
+  animation: nav-arrow-glyph-pulse 4s ease-in-out infinite;
 }
 
 @keyframes icon-symbol-pulse {
