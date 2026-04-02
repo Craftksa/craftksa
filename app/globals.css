@@ -933,16 +933,8 @@ html[dir="ltr"] {
   transform: translateX(-50%) scaleX(0.55);
 }
 
-.icon-lines.is-attention:not(.is-spread) .icon-line:nth-child(1) {
-  animation: icon-line-top-pulse 3s ease-in-out infinite;
-}
-
-.icon-lines.is-attention:not(.is-spread) .icon-line:nth-child(2) {
-  animation: icon-line-middle-pulse 3s ease-in-out infinite;
-}
-
-.icon-lines.is-attention:not(.is-spread) .icon-line:nth-child(3) {
-  animation: icon-line-bottom-pulse 3s ease-in-out infinite;
+.icon-lines.is-attention:not(.is-spread) {
+  animation: card-symbol-pulse 3s ease-in-out infinite;
 }
 
 .icon-lines.is-attention.is-spread {
@@ -988,45 +980,6 @@ html[dir="ltr"] {
 
 .arrow-left.is-attention::before {
   animation: nav-arrow-glyph-pulse 3s ease-in-out infinite;
-}
-
-@keyframes icon-line-top-pulse {
-  0%,
-  100% {
-    transform: translateX(-50%) scaleX(1);
-    opacity: 1;
-  }
-
-  50% {
-    transform: translateX(-50%) scaleX(0.96);
-    opacity: 0.7;
-  }
-}
-
-@keyframes icon-line-middle-pulse {
-  0%,
-  100% {
-    transform: translateX(-50%) scaleX(1);
-    opacity: 1;
-  }
-
-  50% {
-    transform: translateX(-50%) scaleX(0.92);
-    opacity: 0.64;
-  }
-}
-
-@keyframes icon-line-bottom-pulse {
-  0%,
-  100% {
-    transform: translateX(-50%) scaleX(1);
-    opacity: 1;
-  }
-
-  50% {
-    transform: translateX(-50%) scaleX(0.96);
-    opacity: 0.7;
-  }
 }
 
 @keyframes icon-symbol-pulse {
