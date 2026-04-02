@@ -961,23 +961,23 @@ html[dir="ltr"] {
 }
 
 .nav-arrow.is-attention {
-  animation: nav-arrow-fade-pulse 3s ease-in-out infinite;
+  animation: nav-arrow-unified-pulse 3s ease-in-out infinite;
 }
 
 .arrow-top.is-attention::before {
-  animation: none;
+  animation: nav-arrow-glyph-pulse 3s ease-in-out infinite;
 }
 
 .arrow-right.is-attention::before {
-  animation: none;
+  animation: nav-arrow-glyph-pulse 3s ease-in-out infinite;
 }
 
 .arrow-bottom.is-attention::before {
-  animation: none;
+  animation: nav-arrow-glyph-pulse 3s ease-in-out infinite;
 }
 
 .arrow-left.is-attention::before {
-  animation: none;
+  animation: nav-arrow-glyph-pulse 3s ease-in-out infinite;
 }
 
 @keyframes icon-line-top-pulse {
@@ -1034,14 +1034,25 @@ html[dir="ltr"] {
   }
 }
 
-@keyframes nav-arrow-fade-pulse {
+@keyframes nav-arrow-unified-pulse {
   0%,
   100% {
-    opacity: 0.96;
+    opacity: 0.86;
   }
 
   50% {
-    opacity: 0.7;
+    opacity: 1;
+  }
+}
+
+@keyframes nav-arrow-glyph-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.28));
+  }
+
+  50% {
+    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.34));
   }
 }
 
