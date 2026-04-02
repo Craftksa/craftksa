@@ -231,6 +231,8 @@ export default function HomePageClient() {
       };
   const [areHeroCardsVisible, setAreHeroCardsVisible] = useState(false);
   const [isAboutExpanded, setIsAboutExpanded] = useState(false);
+  const [hasActivatedReorderIcon, setHasActivatedReorderIcon] = useState(false);
+  const isReorderIconSpread = hasActivatedReorderIcon;
 
   const heroCardsRevealStyle = useMemo(
     () => ({
@@ -275,7 +277,6 @@ export default function HomePageClient() {
     const reorderCardsBtn = document.getElementById("reorderCardsBtn");
     const toggleCardsBtn = document.getElementById("toggleCardsBtn");
     const reorderIcon = reorderCardsBtn?.querySelector(".icon-lines");
-    const reorderDots = reorderIcon?.querySelectorAll(".icon-dot") || [];
 
     if (
       !hero ||
@@ -317,7 +318,6 @@ export default function HomePageClient() {
     let endY = 0;
     let cardsVisible = true;
     let cardOrderState = 0;
-    let reorderIconPressCount = 0;
     let hasSpreadCards = false;
     const baseCardStack = [noteCard, menuCard, blogCard, aboutCard, controlBar];
     let cardStackOrder = [...baseCardStack];
@@ -704,10 +704,6 @@ export default function HomePageClient() {
       { signal }
     );
 
-    function randomBetween(min, max) {
-      return Math.random() * (max - min) + min;
-    }
-
     function shuffleArray(values) {
       const shuffled = [...values];
 
@@ -719,50 +715,11 @@ export default function HomePageClient() {
       return shuffled;
     }
 
-    function resetReorderIcon() {
-      reorderIcon.classList.remove("is-dots");
-      reorderDots.forEach((dot) => {
-        dot.style.removeProperty("--dot-origin-y");
-        dot.style.removeProperty("--dot-x");
-        dot.style.removeProperty("--dot-y");
-      });
-    }
-
-    function scatterReorderDots() {
-      const iconRect = reorderIcon.getBoundingClientRect();
-      const referenceDotRect = reorderDots[0].getBoundingClientRect();
-      const maxY = Math.max(0, (iconRect.height - referenceDotRect.height) / 2 - 0.5);
-      const laneSpread = maxY * 0.8;
-      const laneOffsets = [-laneSpread, 0, laneSpread];
-      const slotReach = Math.max(0, (iconRect.width - referenceDotRect.width) / 2 - 0.5);
-      const horizontalSlots = shuffleArray([-slotReach, 0, slotReach]);
-
-      reorderDots.forEach((dot, index) => {
-        const laneCenterY = laneOffsets[index] ?? 0;
-        const laneTravel = Math.max(0.45, maxY * 0.08);
-        const x = horizontalSlots[index] ?? 0;
-        const y = randomBetween(laneCenterY - laneTravel, laneCenterY + laneTravel);
-
-        dot.style.setProperty("--dot-origin-y", `${laneCenterY}px`);
-        dot.style.setProperty("--dot-x", `${x}px`);
-        dot.style.setProperty("--dot-y", `${y}px`);
-      });
-
-      reorderIcon.classList.add("is-dots");
-    }
-
     reorderCardsBtn.addEventListener(
       "click",
       (event) => {
         event.stopPropagation();
-        reorderIconPressCount = (reorderIconPressCount + 1) % 3;
-
-        if (reorderIconPressCount === 0) {
-          resetReorderIcon();
-        } else {
-          scatterReorderDots();
-        }
-
+        setHasActivatedReorderIcon(true);
         hasSpreadCards = true;
         cardOrderState = (cardOrderState + 1) % 4;
         applyCardOrderLayout();
@@ -832,22 +789,22 @@ export default function HomePageClient() {
 
       <SiteLogo />
       <button
-        className="nav-arrow arrow-top"
+        className={`nav-arrow arrow-top${areHeroCardsVisible ? " is-attention" : ""}`}
         data-direction="top"
         aria-label={defaultContent.arrows.previous}
       ></button>
       <button
-        className="nav-arrow arrow-right"
+        className={`nav-arrow arrow-right${areHeroCardsVisible ? " is-attention" : ""}`}
         data-direction="right"
         aria-label={defaultContent.arrows.next}
       ></button>
       <button
-        className="nav-arrow arrow-bottom"
+        className={`nav-arrow arrow-bottom${areHeroCardsVisible ? " is-attention" : ""}`}
         data-direction="bottom"
         aria-label={defaultContent.arrows.next}
       ></button>
       <button
-        className="nav-arrow arrow-left"
+        className={`nav-arrow arrow-left${areHeroCardsVisible ? " is-attention" : ""}`}
         data-direction="left"
         aria-label={defaultContent.arrows.previous}
       ></button>
@@ -1088,13 +1045,15 @@ export default function HomePageClient() {
               id="reorderCardsBtn"
               aria-label={defaultContent.controls.reorderCards}
             >
-              <span className="icon-lines" aria-hidden="true">
+              <span
+                className={`icon-lines${isReorderIconSpread ? " is-spread" : ""}${
+                  areHeroCardsVisible ? " is-attention" : ""
+                }`}
+                aria-hidden="true"
+              >
                 <span className="icon-line"></span>
                 <span className="icon-line"></span>
                 <span className="icon-line"></span>
-                <span className="icon-dot"></span>
-                <span className="icon-dot"></span>
-                <span className="icon-dot"></span>
               </span>
             </button>
 
