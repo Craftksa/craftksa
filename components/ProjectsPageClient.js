@@ -2,10 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import PageMenuCard from "./PageMenuCard";
 import ProjectCaseStudyOverlay from "./ProjectCaseStudyOverlay";
 import SiteLogo from "./SiteLogo";
-import { setupFloatingPageMenu } from "./pageMenuBehavior";
 import { projects } from "./projectsData";
 
 export default function ProjectsPageClient() {
@@ -51,9 +49,6 @@ export default function ProjectsPageClient() {
     if (!projectsViewport || !projectsPrevBtn || !projectsNextBtn) {
       return () => controller.abort();
     }
-
-    setupFloatingPageMenu({ signal });
-
     let activeProjectIndex = 0;
     let currentProjectPosition = 0;
     let isGalleryDragging = false;
@@ -432,7 +427,6 @@ export default function ProjectsPageClient() {
   return (
     <>
       <SiteLogo />
-      <PageMenuCard />
 
       <main className="projects-hero" lang={language} dir={direction}>
         <div className="projects-shell" lang={language}>

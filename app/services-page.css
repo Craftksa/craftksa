@@ -551,10 +551,16 @@
       }
 
       .services-copy h1 {
-        max-width: 6.2ch;
-        font-size: clamp(1.42rem, 6.1vw, 1.94rem);
+        max-width: 100%;
+        font-size: clamp(1.28rem, 5.5vw, 1.82rem);
         line-height: 1.06;
         letter-spacing: -0.018em;
+        text-wrap: pretty;
+      }
+
+      .services-copy h1.is-compact-title {
+        font-size: clamp(1.16rem, 4.9vw, 1.58rem);
+        line-height: 1.08;
       }
 
       .services-copy.is-overview h1 {
@@ -764,10 +770,16 @@
       }
 
       .services-copy h1 {
-        max-width: 5.8ch;
-        font-size: clamp(1.24rem, 5.6vw, 1.58rem);
+        max-width: 100%;
+        font-size: clamp(1.14rem, 5vw, 1.42rem);
         line-height: 1.08;
         letter-spacing: -0.014em;
+        text-wrap: pretty;
+      }
+
+      .services-copy h1.is-compact-title {
+        font-size: clamp(1.02rem, 4.4vw, 1.24rem);
+        line-height: 1.1;
       }
 
       .services-copy-body {

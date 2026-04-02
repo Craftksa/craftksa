@@ -2,25 +2,30 @@
 
 import { useEffect } from "react";
 import { useComponentLanguage } from "./useComponentLanguage";
-import PageMenuCard from "./PageMenuCard";
 import SiteLogo from "./SiteLogo";
-import { setupFloatingPageMenu } from "./pageMenuBehavior";
 
 const initialServicesContent = {
   en: {
-    title: "Comprehensive Construction Management",
+    title: "Project Planning & Management",
     description:
-      "We oversee the full construction process on behalf of the owner, from initial planning to final handover.",
+      "Leading the project from kickoff to handover through precise execution plans, schedule control, and coordination across all parties to achieve the owner's goals efficiently.",
   },
   ar: {
-    title: "الإدارة الشاملة للمشاريع الإنشائية",
-    description: "نشرف على كامل عملية التنفيذ نيابة عن المالك، من التخطيط الأولي وحتى التسليم النهائي.",
+    title: "إدارة وتخطيط المشروع",
+    description:
+      "قيادة المشروع من البداية حتى التسليم عبر إعداد خطط تنفيذ دقيقة، تنظيم الجدول الزمني، والتنسيق بين جميع الأطراف لضمان سير العمل بكفاءة وتحقيق أهداف المالك.",
   },
 };
+
+function isCompactServiceTitle(title, language) {
+  const compactThreshold = language === "ar" ? 18 : 24;
+  return title.length > compactThreshold;
+}
 
 export default function ServicesPageClient() {
   const { language, isArabic, toggleLanguage, direction } = useComponentLanguage();
   const initialContent = initialServicesContent[language];
+  const initialTitleIsCompact = isCompactServiceTitle(initialContent.title, language);
   const servicesUi = isArabic
     ? {
         previousService: "الخدمة السابقة",
@@ -64,9 +69,6 @@ export default function ServicesPageClient() {
     ) {
       return () => controller.abort();
     }
-
-    setupFloatingPageMenu({ signal });
-
     const columns = 2;
     const rows = 4;
     const fragment = document.createDocumentFragment();
@@ -74,179 +76,75 @@ export default function ServicesPageClient() {
       en: [
         {
           image: "/assets/images/services01.jpg",
-          title: "Comprehensive Construction Management",
+          title: "Project Planning & Management",
           bodyType: "paragraph",
           description:
-            "We oversee the full construction process on behalf of the owner, from initial planning to final handover.",
+            "Leading the project from kickoff to handover through precise execution plans, schedule control, and coordination across all parties to achieve the owner's goals efficiently.",
         },
         {
-          image: "/assets/images/services02.jpg",
-          title: "Construction Management",
-          bodyType: "list",
-          hideTitle: true,
-          listColumns: 2,
-          mobileColumns: 2,
-          items: [
-            {
-              index: "01",
-              title: "Pre-Construction Management",
-              description:
-                "Review documents, align budgets, support contractor selection, and set a controlled project start.",
-            },
-            {
-              index: "02",
-              title: "Construction Management",
-              description:
-                "Lead site coordination, quality control, cost tracking, and clear reporting.",
-            },
-            {
-              index: "03",
-              title: "Post-Construction Oversight",
-              description:
-                "Supervise inspections, testing, commissioning, and final documentation.",
-            },
-            {
-              index: "04",
-              title: "Project Close-Out & Owner Handover",
-              description:
-                "Finalize close-out items, complete the package, and deliver a smooth handover.",
-            },
-          ],
+          image: "/assets/images/services02.png",
+          title: "Site Supervision",
+          bodyType: "paragraph",
+          description:
+            "Continuous on-site presence to monitor progress against approved drawings and address remarks or delays immediately.",
         },
         {
-          image: "/assets/images/services03.jpg",
-          title: "Construction Management",
-          bodyType: "list",
-          hideTitle: true,
-          listColumns: 3,
-          mobileColumns: 2,
-          items: [
-            {
-              index: "01",
-              title: "Understanding the Client's Vision",
-              description:
-                "We begin by understanding the owner's goals, priorities, and desired project outcome.",
-            },
-            {
-              index: "02",
-              title: "Preparing the Project for Execution",
-              description:
-                "We review technical documents, identify gaps, and prepare schedules, scopes, and quality standards.",
-            },
-            {
-              index: "03",
-              title: "Coordinating All Project Parties",
-              description:
-                "We manage communication between designers, contractors, and suppliers to keep everyone aligned.",
-            },
-            {
-              index: "04",
-              title: "Daily Site Management & Quality Control",
-              description:
-                "We monitor site progress, solve issues quickly, and ensure the work matches approved standards.",
-            },
-            {
-              index: "05",
-              title: "Reporting & Transparency",
-              description:
-                "We provide progress reports, updates, and documentation that keep the owner informed at every stage.",
-            },
-            {
-              index: "06",
-              title: "Finalizing, Closing, and Handover",
-              description:
-                "We oversee final inspections, complete the close-out file, and guide a smooth handover.",
-            },
-          ],
+          image: "/assets/images/services03.png",
+          title: "Reporting & Communication Management",
+          bodyType: "paragraph",
+          description:
+            "Providing periodic reports that clearly show project progress, along with coordination meetings that support timely and informed decisions.",
+        },
+        {
+          image: "/assets/images/services04.png",
+          title: "Cost Control & Payment Certificates",
+          bodyType: "paragraph",
+          description:
+            "Reviewing contractor claims, verifying quantities, and linking payments to actual progress to maintain cost control and financial transparency.",
+        },
+        {
+          image: "/assets/images/services05.png",
+          title: "Quality Control & Documentation",
+          bodyType: "paragraph",
+          description:
+            "Monitoring execution quality and materials, documenting every project phase, and providing a digital follow-up system that gives the owner full visibility.",
         },
       ],
       ar: [
         {
           image: "/assets/images/services01.jpg",
-          title: "الإدارة الشاملة للمشاريع الإنشائية",
+          title: "إدارة وتخطيط المشروع",
           bodyType: "paragraph",
           description:
-            "نشرف على كامل عملية التنفيذ نيابة عن المالك، من التخطيط الأولي وحتى التسليم النهائي.",
+            "قيادة المشروع من البداية حتى التسليم عبر إعداد خطط تنفيذ دقيقة، تنظيم الجدول الزمني، والتنسيق بين جميع الأطراف لضمان سير العمل بكفاءة وتحقيق أهداف المالك.",
         },
         {
-          image: "/assets/images/services02.jpg",
-          title: "إدارة التنفيذ",
-          bodyType: "list",
-          hideTitle: true,
-          listColumns: 2,
-          mobileColumns: 2,
-          items: [
-            {
-              index: "01",
-              title: "إدارة ما قبل التنفيذ",
-              description:
-                "نراجع المستندات، ونضبط الميزانيات، وندعم اختيار المقاولين، ونضع بداية منظمة للمشروع.",
-            },
-            {
-              index: "02",
-              title: "إدارة التنفيذ",
-              description:
-                "نقود تنسيق الموقع، وضبط الجودة، ومتابعة التكلفة، والتقارير الواضحة.",
-            },
-            {
-              index: "03",
-              title: "الإشراف بعد التنفيذ",
-              description:
-                "نتابع الفحوصات، والاختبارات، والتشغيل، والتوثيق النهائي.",
-            },
-            {
-              index: "04",
-              title: "إقفال المشروع وتسليم المالك",
-              description:
-                "ننهي الملاحظات، ونستكمل ملف الإقفال، ونضمن تسليمًا سلسًا.",
-            },
-          ],
+          image: "/assets/images/services02.png",
+          title: "المتابعة الميدانية",
+          bodyType: "paragraph",
+          description:
+            "حضور مستمر في الموقع لمتابعة سير الأعمال وفقًا للمخططات المعتمدة، ومعالجة أي ملاحظات أو تأخيرات بشكل فوري.",
         },
         {
-          image: "/assets/images/services03.jpg",
-          title: "إدارة التنفيذ",
-          bodyType: "list",
-          hideTitle: true,
-          listColumns: 3,
-          mobileColumns: 2,
-          items: [
-            {
-              index: "01",
-              title: "فهم رؤية العميل",
-              description:
-                "نبدأ بفهم أهداف المالك وأولوياته والنتيجة المطلوبة للمشروع.",
-            },
-            {
-              index: "02",
-              title: "تهيئة المشروع للتنفيذ",
-              description:
-                "نراجع المستندات الفنية، ونحدد الفجوات، ونجهز الجداول والنطاق ومعايير الجودة.",
-            },
-            {
-              index: "03",
-              title: "تنسيق جميع أطراف المشروع",
-              description:
-                "ندير التواصل بين المصممين والمقاولين والموردين لضمان توافق الجميع.",
-            },
-            {
-              index: "04",
-              title: "إدارة الموقع وضبط الجودة",
-              description:
-                "نراقب تقدم الموقع، ونعالج التحديات سريعًا، ونتأكد من جودة التنفيذ.",
-            },
-            {
-              index: "05",
-              title: "التقارير والشفافية",
-              description:
-                "نقدم تقارير وتحديثات وتوثيقًا يُبقي المالك على اطلاع في كل مرحلة.",
-            },
-            {
-              index: "06",
-              title: "الإقفال والتسليم",
-              description:
-                "نشرف على الفحوصات النهائية، ونستكمل ملف الإقفال، ونقود تسليمًا سلسًا.",
-            },
-          ],
+          image: "/assets/images/services03.png",
+          title: "التقارير وإدارة التواصل",
+          bodyType: "paragraph",
+          description:
+            "تقديم تقارير دورية توضح تقدم المشروع، مع عقد اجتماعات تنظيمية تضمن وضوح الرؤية واتخاذ القرارات في الوقت المناسب.",
+        },
+        {
+          image: "/assets/images/services04.png",
+          title: "إدارة التكاليف والمستخلصات",
+          bodyType: "paragraph",
+          description:
+            "مراجعة مستحقات المقاولين، تدقيق الكميات، وربط الدفعات بنسبة الإنجاز الفعلي لضمان ضبط التكاليف وتحقيق الشفافية المالية.",
+        },
+        {
+          image: "/assets/images/services05.png",
+          title: "ضبط الجودة والتوثيق",
+          bodyType: "paragraph",
+          description:
+            "مراقبة جودة التنفيذ والمواد، توثيق جميع مراحل المشروع، وتوفير نظام متابعة رقمي يتيح للمالك الاطلاع الكامل على سير العمل.",
         },
       ],
     };
@@ -326,6 +224,10 @@ export default function ServicesPageClient() {
       serviceTitle.setAttribute("lang", currentContentLanguage);
       serviceContent.setAttribute("lang", currentContentLanguage);
       serviceTitle.textContent = currentItem.title;
+      serviceTitle.classList.toggle(
+        "is-compact-title",
+        isCompactServiceTitle(currentItem.title, currentContentLanguage)
+      );
       servicesLangToggle.textContent = currentContentLanguage === "en" ? "AR" : "EN";
       servicesCopy.classList.toggle("is-arabic", currentContentLanguage === "ar");
       servicesCopy.classList.toggle("is-overview", Boolean(currentItem.hideTitle));
@@ -853,7 +755,6 @@ export default function ServicesPageClient() {
   return (
     <section className="hero services-hero" id="hero" lang={language} dir={direction}>
       <SiteLogo />
-      <PageMenuCard />
 
       <button
         className="nav-arrow arrow-left"
@@ -878,7 +779,12 @@ export default function ServicesPageClient() {
             >
               {isArabic ? "EN" : "AR"}
             </button>
-            <h1 id="serviceTitle">{initialContent.title}</h1>
+            <h1
+              id="serviceTitle"
+              className={initialTitleIsCompact ? "is-compact-title" : undefined}
+            >
+              {initialContent.title}
+            </h1>
             <div className="services-copy-body" id="serviceContent" lang={language}>
               <p id="serviceDescription">
                 {initialContent.description}
