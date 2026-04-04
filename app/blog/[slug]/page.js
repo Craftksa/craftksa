@@ -136,6 +136,7 @@ export default function BlogArticlePage({ params }) {
                       priority
                       sizes="(max-width: 900px) 100vw, 52vw"
                       className="case-study-image"
+                      quality={90}
                     />
                   </div>
                 </div>

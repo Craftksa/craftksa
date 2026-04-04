@@ -480,7 +480,7 @@ export default function ProjectsPageClient() {
                       width={project.image.width}
                       height={project.image.height}
                       sizes="(max-width: 900px) 258px, 452px"
-                      quality={88}
+                      quality={86}
                       priority={index === 0}
                       loading={index === 0 ? "eager" : "lazy"}
                     />

@@ -1,9 +1,19 @@
+import Image from "next/image";
 import Link from "next/link";
+import logoImage from "../public/assets/images/logo.png";
 
 export default function SiteLogo() {
   return (
     <Link href="/" className="logo-frame" aria-label="Go to homepage">
-      <img src="/assets/images/logo.png" className="logo" alt="Craft logo" />
+      <Image
+        src={logoImage}
+        className="logo"
+        alt="Craft logo"
+        width={logoImage.width}
+        height={logoImage.height}
+        sizes="(max-width: 768px) 62px, 117px"
+        priority
+      />
     </Link>
   );
 }

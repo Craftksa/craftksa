@@ -41,7 +41,7 @@ export default function BlogPage() {
           ) : (
             <section className="blog-track-wrap" aria-label="Craft articles">
               <div className="blog-track">
-                {entries.map((entry) => {
+                {entries.map((entry, index) => {
                   const previewText = entry.summary ?? entry.content?.[1] ?? entry.content?.[0] ?? "";
 
                   const articleBody = (
@@ -54,6 +54,9 @@ export default function BlogPage() {
                             fill
                             sizes="(max-width: 900px) 100vw, 58vw"
                             className="blog-article-image"
+                            quality={86}
+                            priority={index === 0}
+                            loading={index === 0 ? "eager" : "lazy"}
                           />
                         </div>
                       ) : null}

@@ -129,6 +129,7 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
                   priority
                   sizes="(max-width: 900px) 100vw, 52vw"
                   className="case-study-image"
+                  quality={90}
                 />
               </div>
             </div>
@@ -149,6 +150,8 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
                 fill
                 sizes="(max-width: 900px) 100vw, 24vw"
                 className="case-study-image"
+                quality={86}
+                loading="lazy"
               />
             </div>
 
@@ -159,6 +162,8 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
                 fill
                 sizes="(max-width: 900px) 100vw, 38vw"
                 className="case-study-image"
+                quality={86}
+                loading="lazy"
               />
             </div>
           </section>
@@ -171,6 +176,8 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
                 fill
                 sizes="(max-width: 900px) 100vw, 42vw"
                 className="case-study-image"
+                quality={86}
+                loading="lazy"
               />
             </div>
 
@@ -194,6 +201,8 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
                     fill
                     sizes="(max-width: 900px) 100vw, 28vw"
                     className="case-study-image"
+                    quality={86}
+                    loading="lazy"
                   />
                 </div>
               ) : null}

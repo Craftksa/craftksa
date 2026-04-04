@@ -1,8 +1,23 @@
 "use client";
 
-import { useEffect } from "react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
 import { useComponentLanguage } from "./useComponentLanguage";
 import SiteLogo from "./SiteLogo";
+
+const serviceImageDimensions = {
+  "/assets/images/services01.jpg": { width: 736, height: 1104 },
+  "/assets/images/services02.png": { width: 1024, height: 1536 },
+  "/assets/images/services03.png": { width: 1024, height: 1536 },
+  "/assets/images/services04.png": { width: 1024, height: 1536 },
+  "/assets/images/services05.png": { width: 1024, height: 1536 },
+};
+
+const serviceTileSlots = Array.from({ length: 8 }, (_, index) => ({
+  index,
+  x: index % 2,
+  y: Math.floor(index / 2),
+}));
 
 const initialServicesContent = {
   en: {
@@ -26,6 +41,7 @@ export default function ServicesPageClient() {
   const { language, isArabic, toggleLanguage, direction } = useComponentLanguage();
   const initialContent = initialServicesContent[language];
   const initialTitleIsCompact = isCompactServiceTitle(initialContent.title, language);
+  const [currentServiceImage, setCurrentServiceImage] = useState("/assets/images/services01.jpg");
   const servicesUi = isArabic
     ? {
         previousService: "الخدمة السابقة",
@@ -69,9 +85,6 @@ export default function ServicesPageClient() {
     ) {
       return () => controller.abort();
     }
-    const columns = 2;
-    const rows = 4;
-    const fragment = document.createDocumentFragment();
     const servicePagesByLanguage = {
       en: [
         {
@@ -218,8 +231,6 @@ export default function ServicesPageClient() {
 
       const servicePages = servicePagesByLanguage[currentContentLanguage];
       const currentItem = servicePages[currentService];
-      const tileImages = mosaic.querySelectorAll(".tile-slice");
-
       servicesCopy.setAttribute("lang", currentContentLanguage);
       serviceTitle.setAttribute("lang", currentContentLanguage);
       serviceContent.setAttribute("lang", currentContentLanguage);
@@ -264,9 +275,7 @@ export default function ServicesPageClient() {
         serviceContent.innerHTML = `<p id="serviceDescription">${currentItem.description}</p>`;
       }
 
-      tileImages.forEach((image) => {
-        image.src = currentItem.image;
-      });
+      setCurrentServiceImage(currentItem.image);
 
       if (isScattered) {
         clearScatterLayout();
@@ -685,26 +694,6 @@ export default function ServicesPageClient() {
       };
     }
 
-    for (let y = 0; y < rows; y += 1) {
-      for (let x = 0; x < columns; x += 1) {
-        const tile = document.createElement("figure");
-        tile.className = "service-tile";
-        tile.style.setProperty("--x", x);
-        tile.style.setProperty("--y", y);
-
-        const image = document.createElement("img");
-        image.className = "tile-slice";
-        image.src = servicePagesByLanguage[currentContentLanguage][0].image;
-        image.alt = "";
-        image.decoding = "async";
-
-        tile.appendChild(image);
-        fragment.appendChild(tile);
-      }
-    }
-
-    mosaic.innerHTML = "";
-    mosaic.appendChild(fragment);
     clearScatterLayout();
     renderService();
     mosaic.addEventListener("click", toggleMosaic, { signal });
@@ -748,9 +737,10 @@ export default function ServicesPageClient() {
         activeStoryCleanup();
       }
       controller.abort();
-      mosaic.innerHTML = "";
     };
   }, [language]);
+
+  const currentServiceImageMetadata = serviceImageDimensions[currentServiceImage];
 
   return (
     <section className="hero services-hero" id="hero" lang={language} dir={direction}>
@@ -801,7 +791,28 @@ export default function ServicesPageClient() {
             tabIndex="0"
             aria-label={servicesUi.toggleMosaic}
             aria-pressed="false"
-          ></div>
+          >
+            {serviceTileSlots.map(({ index, x, y }) => (
+              <figure
+                key={index}
+                className="service-tile"
+                style={{ "--x": `${x}`, "--y": `${y}` }}
+              >
+                <Image
+                  className="tile-slice"
+                  src={currentServiceImage}
+                  alt=""
+                  width={currentServiceImageMetadata.width}
+                  height={currentServiceImageMetadata.height}
+                  sizes="(max-width: 900px) 44vw, 215px"
+                  quality={86}
+                  priority={index === 0}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  draggable={false}
+                />
+              </figure>
+            ))}
+          </div>
         </section>
       </div>
     </section>
