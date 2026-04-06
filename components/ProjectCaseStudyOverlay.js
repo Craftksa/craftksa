@@ -279,10 +279,6 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
     conceptSecondaryImage?.alt?.en ||
     "";
   const isProject02 = project.slug === "project-02";
-  const heroOverlayTitle =
-    detail.heroOverlay?.title?.[language] || detail.heroOverlay?.title?.en || "";
-  const heroOverlaySubtitle =
-    detail.heroOverlay?.subtitle?.[language] || detail.heroOverlay?.subtitle?.en || "";
   const locationLabel = detail.location?.label?.[language] || detail.location?.label?.en || "";
   const locationValue = detail.location?.value?.[language] || detail.location?.value?.en || "";
   const workScopeLabel = detail.workScope?.label?.[language] || detail.workScope?.label?.en || "";
@@ -509,18 +505,14 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
       >
         <div className="case-study-track" lang={language}>
           <section
-            className={`case-study-panel case-study-hero-panel${isProject02 ? " case-study-hero-panel-project-02" : ""}`}
+            className="case-study-panel case-study-hero-panel case-study-hero-panel-project-02"
             lang={language}
           >
             <div className="case-study-meta" dir={isArabic ? "rtl" : "ltr"} lang={language}>
               <h1 className="case-study-title" id="caseStudyTitle">
                 {detail.title[language]}
               </h1>
-              <p
-                className={`case-study-intro case-study-intro-primary${
-                  isProject02 ? " case-study-intro-project-02" : ""
-                }`}
-              >
+              <p className="case-study-intro case-study-intro-primary case-study-intro-project-02">
                 {detail.intro[language]}
               </p>
               {locationLabel ? (
@@ -602,57 +594,7 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
             </div>
 
             <div className="case-study-hero-media">
-              {isProject02 ? (
-                renderProject02Gallery()
-              ) : (
-                <div className="case-study-hero-frame">
-                  <Image
-                    src={detail.heroImage.src}
-                    alt={detail.heroImage.alt[language]}
-                    fill
-                    priority
-                    sizes="(max-width: 900px) 100vw, 52vw"
-                    className="case-study-image"
-                    quality={90}
-                  />
-                  {heroOverlayTitle || heroOverlaySubtitle ? (
-                    <div
-                      lang="en"
-                      dir="ltr"
-                      style={{
-                        position: "absolute",
-                        left: "clamp(20px, 3vw, 32px)",
-                        bottom: "clamp(20px, 3vw, 32px)",
-                        zIndex: 1,
-                        display: "grid",
-                        gap: "6px",
-                        textAlign: "left",
-                        pointerEvents: "none",
-                      }}
-                    >
-                      {heroOverlayTitle ? (
-                        <span
-                          className="case-study-section-label"
-                          style={{ color: "rgba(243, 238, 228, 0.9)" }}
-                        >
-                          {heroOverlayTitle}
-                        </span>
-                      ) : null}
-                      {heroOverlaySubtitle ? (
-                        <p
-                          className="case-study-intro"
-                          style={{
-                            maxWidth: "20rem",
-                            color: "rgba(243, 238, 228, 0.82)",
-                          }}
-                        >
-                          {heroOverlaySubtitle}
-                        </p>
-                      ) : null}
-                    </div>
-                  ) : null}
-                </div>
-              )}
+              {renderProject02Gallery()}
             </div>
           </section>
 
