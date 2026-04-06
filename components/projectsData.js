@@ -264,7 +264,7 @@ export const projects = [
       designers: {
         label: {
           en: "Designers",
-          ar: "المصمم الاساسي",
+          ar: "المصمم المعماري",
         },
         logos: [
           {

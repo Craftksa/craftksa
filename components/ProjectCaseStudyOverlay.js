@@ -379,7 +379,7 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
           "--project02-card-height": `${PROJECT02_CARD_HEIGHT}px`,
         }}
       >
-        <div className="case-study-project02-surface" dir="ltr">
+        <div className="case-study-project02-surface" dir="rtl">
           <div className="case-study-project02-matrix">
             {project02GalleryImages.map((image) => {
               return (
