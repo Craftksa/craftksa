@@ -1267,11 +1267,14 @@
         min-width: 100vw;
         flex: 0 0 auto;
         grid-template-columns: auto auto;
-        align-items: start;
+        min-height: calc(100svh - 18px);
+        align-items: center;
+        align-content: center;
         justify-content: start;
         column-gap: 12px;
         row-gap: 0;
-        padding: 74px 12px 20px;
+        padding: 74px 12px 56px;
+        transform: translateY(5mm);
         box-sizing: border-box;
       }
 
