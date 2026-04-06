@@ -380,6 +380,10 @@
       max-width: 48ch;
     }
 
+    .case-study-overlay.is-english .case-study-hero-panel-project-02 .case-study-intro-project-02 {
+      max-width: 64ch;
+    }
+
     .case-study-hero-panel-project-02 .case-study-info-copy {
       gap: 3mm;
     }
