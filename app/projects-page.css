@@ -1271,7 +1271,7 @@
         align-items: center;
         align-content: center;
         justify-content: start;
-        column-gap: 1cm;
+        column-gap: 7mm;
         row-gap: 0;
         padding: 74px 12px 56px;
         transform: translateY(5mm);
@@ -1280,6 +1280,11 @@
 
       .case-study-overlay.is-english .case-study-hero-panel-project-02 {
         transform: translateY(0);
+      }
+
+      .case-study-overlay.is-english .case-study-hero-panel-project-02 .case-study-meta {
+        width: min(58vw, 324px);
+        min-width: 214px;
       }
 
       .case-study-hero-panel-project-02 .case-study-meta {
@@ -1295,7 +1300,7 @@
         align-self: stretch;
         align-content: space-between;
         grid-auto-rows: min-content;
-        gap: 18px;
+        gap: 2mm;
       }
 
       .case-study-hero-panel-project-02 .case-study-copy-flow,
@@ -1306,11 +1311,11 @@
         padding: 0;
         display: grid;
         align-content: start;
-        gap: 10px;
+        gap: 2mm;
       }
 
       .case-study-hero-panel-project-02 .case-study-copy-flow-designers {
-        gap: calc(10px + 3mm);
+        gap: 5mm;
       }
 
       .case-study-hero-panel-project-02 .case-study-designers-row {
@@ -1334,6 +1339,14 @@
       .case-study-hero-panel-project-02 .case-study-info-copy p {
         font-size: 0.76rem;
         line-height: 1.62;
+      }
+
+      .case-study-overlay.is-english .case-study-hero-panel-project-02 .case-study-intro,
+      .case-study-overlay.is-english .case-study-hero-panel-project-02 .case-study-copy-flow p,
+      .case-study-overlay.is-english .case-study-hero-panel-project-02 .case-study-block-copy,
+      .case-study-overlay.is-english .case-study-hero-panel-project-02 .case-study-info-copy p {
+        font-size: 0.72rem;
+        line-height: 1.42;
       }
 
       .case-study-hero-panel-project-02 .case-study-section-label {
