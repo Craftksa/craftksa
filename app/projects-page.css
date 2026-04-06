@@ -351,15 +351,42 @@
     }
 
     .case-study-hero-panel-project-02 .case-study-meta {
-      max-width: none;
+      width: min(52vw, 680px);
+      max-width: 680px;
       min-width: 0;
-      align-content: start;
+      align-content: center;
       gap: 3mm;
     }
 
     .case-study-hero-panel-project-02 .case-study-copy-flow,
     .case-study-hero-panel-project-02 .case-study-copy-flow-designers {
       gap: 3mm;
+    }
+
+    .case-study-hero-panel-project-02 .case-study-title {
+      font-size: clamp(1.9rem, 3.3vw, 3.55rem);
+      line-height: 0.98;
+    }
+
+    .case-study-hero-panel-project-02 .case-study-intro,
+    .case-study-hero-panel-project-02 .case-study-copy-flow p,
+    .case-study-hero-panel-project-02 .case-study-block-copy,
+    .case-study-hero-panel-project-02 .case-study-info-copy p {
+      font-size: clamp(0.92rem, 1.05vw, 1rem);
+      line-height: 1.62;
+    }
+
+    .case-study-hero-panel-project-02 .case-study-intro-project-02 {
+      max-width: 48ch;
+    }
+
+    .case-study-hero-panel-project-02 .case-study-info-copy {
+      gap: 3mm;
+    }
+
+    .case-study-hero-panel-project-02 .case-study-info-copy h2,
+    .case-study-hero-panel-project-02 .case-study-info-copy p {
+      font-size: 0.9rem;
     }
 
     .case-study-hero-panel-project-02 .case-study-hero-media {
