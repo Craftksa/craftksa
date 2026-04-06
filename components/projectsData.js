@@ -134,72 +134,74 @@ export const projects = [
     slug: "project-02",
     title: {
       en: "Luxury Residential Villa",
-      ar: "فيلا سكنية فاخرة",
+      ar: "قصر الملقا الخاص",
     },
     image: {
-      src: "/assets/images/project02.jpg",
+      src: "/assets/images/project02.png",
       width: 7680,
       height: 5114,
     },
     detail: {
       title: {
         en: "Luxury Residential Villa",
-        ar: "فيلا سكنية فاخرة",
+        ar: "قصر الملقا الخاص",
       },
       intro: {
-        en: "An upscale residential villa executed by Craft with precise delivery, refined finishes, and an exceptional living experience defined by quality and elegance.",
-        ar: "فيلا سكنية فاخرة من تنفيذ كرافت، تجمع بين دقة التنفيذ والتشطيبات الراقية لتقديم تجربة سكنية استثنائية تعكس الجودة والأناقة في كل تفصيلة.",
+        en: "A luxury residential palace in Al Malqa district, Riyadh, combining modern architectural design with the highest standards of quality and execution to deliver an elevated residential experience defined by luxury and precision in every detail.",
+        ar: "قصر سكني فاخر في حي الملقا بمدينة الرياض، يجمع بين التصميم المعماري الحديث وأعلى معايير الجودة والتنفيذ، ليقدم تجربة سكنية راقية تعكس الفخامة والدقة في كل تفصيلة.",
+      },
+      location: {
+        label: {
+          en: "Location",
+          ar: "الموقع",
+        },
+        value: {
+          en: "Riyadh, Saudi Arabia - Al Malqa District",
+          ar: "المملكة العربية السعودية، الرياض - حي الملقا",
+        },
       },
       heroImage: {
-        src: "/assets/images/project02_01.png",
+        src: "/assets/images/project02.png",
         alt: {
-          en: "Main hero image of Craft's luxury residential villa project",
-          ar: "الصورة الرئيسية لمشروع فيلا سكنية فاخرة من تنفيذ كرافت",
+          en: "Main hero image of Al Malqa Private Estate",
+          ar: "الصورة الرئيسية لمشروع فيلا سكنية فاخرة في حي الملقا",
         },
+      },
+      heroOverlay: {
+        title: {
+          en: "Al Malqa Private Estate",
+          ar: "Al Malqa Private Estate",
+        },
+        subtitle: {
+          en: "Riyadh, Saudi Arabia",
+          ar: "Riyadh, Saudi Arabia",
+        },
+      },
+      infoHeading: {
+        en: "Areas",
+        ar: "المساحات",
       },
       infoItems: [
         {
-          icon: "schedule",
+          icon: "area",
           label: {
-            en: "Project Duration",
-            ar: "مدة المشروع",
+            en: "Land Area",
+            ar: "مساحة الأرض",
           },
           value: {
-            en: "Delivered according to the defined schedule to ensure on-time completion.",
-            ar: "وفق الجدول الزمني المحدد لضمان التسليم في الوقت المحدد",
-          },
-        },
-        {
-          icon: "quality",
-          label: {
-            en: "Quality Standards",
-            ar: "معايير الجودة",
-          },
-          value: {
-            en: "Luxury finishes, premium materials, and meticulous attention to the finest details.",
-            ar: "تشطيبات فاخرة، مواد عالية الجودة، واهتمام دقيق بأدق التفاصيل",
-          },
-        },
-        {
-          icon: "target",
-          label: {
-            en: "Project Goal",
-            ar: "هدف المشروع",
-          },
-          value: {
-            en: "To execute an elegant luxury villa at the highest quality standards, ensuring precision in delivery and an exceptional residential experience.",
-            ar: "تنفيذ فيلا فاخرة وأنيقة بأعلى معايير الجودة، مع ضمان الدقة في التنفيذ وتقديم تجربة سكنية استثنائية",
+            en: "2,827.5 m²",
+            ar: "2,827.5 م²",
           },
         },
         {
           icon: "area",
           label: {
-            en: "Total Area",
-            ar: "المساحة الإجمالية",
+            en: "Built-up Area",
+            ar: "مساحة البناء",
           },
           value: {
-            en: "960 m²",
-            ar: "960 م²",
+            en: "4,962.65 m²",
+            ar: "4,962.65 م²",
           },
         },
       ],
@@ -207,12 +209,12 @@ export const projects = [
         {
           id: "inspiration",
           label: {
-            en: "Inspiration",
-            ar: "الإلهام",
+            en: "",
+            ar: "",
           },
           text: {
-            en: "This project reflects Craft's commitment to excellence, where every element, from the structure to the finest finishes, is executed with the highest levels of craftsmanship and luxury.",
-            ar: "يعكس هذا المشروع التزام كرافت بالتميز، حيث يتم تنفيذ كل عنصر، من الهيكل إلى أدق التشطيبات، بأعلى مستويات الحرفية والفخامة.",
+            en: "",
+            ar: "",
           },
           images: [
             {
@@ -234,12 +236,12 @@ export const projects = [
         {
           id: "concept",
           label: {
-            en: "Concept",
-            ar: "المفهوم",
+            en: "",
+            ar: "",
           },
           text: {
-            en: "A contemporary architectural masterpiece executed by Craft, blending luxury with functionality while maintaining the highest standards of quality and precision. The villa reflects a refined modern lifestyle through contemporary design and premium finishes. With skilled craftsmanship and close attention to every detail, Craft delivers a distinctive residential experience that reflects its professionalism and excellence in execution.",
-            ar: "تحفة معمارية حديثة من تنفيذ كرافت، تجمع بين الفخامة والعملية، مع أعلى معايير الجودة والدقة في التنفيذ. تعكس الفيلا أسلوب حياة عصريًا راقيًا، يجمع بين التصميم الحديث والتشطيبات الفاخرة. بفضل الحرفية العالية والاهتمام بأدق التفاصيل، تقدم كرافت تجربة سكنية فريدة تعكس احترافيتها وتميزها في التنفيذ.",
+            en: "",
+            ar: "",
           },
           images: [
             {
@@ -259,6 +261,21 @@ export const projects = [
           ],
         },
       ],
+      designers: {
+        label: {
+          en: "Designers",
+          ar: "المصمم الاساسي",
+        },
+        logos: [
+          {
+            src: "/assets/images/malqa_logo.jpg",
+            alt: {
+              en: "Malqa logo",
+              ar: "شعار الملقا",
+            },
+          },
+        ],
+      },
     },
   },
   {

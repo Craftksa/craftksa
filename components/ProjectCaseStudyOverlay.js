@@ -1,9 +1,94 @@
-"use client";
+﻿"use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useComponentLanguage } from "./useComponentLanguage";
 
+const PROJECT02_OVERVIEW_ROWS = 3;
+const PROJECT02_CARD_WIDTH = 220;
+const PROJECT02_CARD_HEIGHT = 186;
+const project02MosaicImages = [
+  {
+    src: "/assets/images/malqa01.jpeg",
+    alt: { en: "Al Malqa project image 01", ar: "صورة من مشروع الملقا 01" },
+  },
+  {
+    src: "/assets/images/malqa02.jpeg",
+    alt: { en: "Al Malqa project image 02", ar: "صورة من مشروع الملقا 02" },
+  },
+  {
+    src: "/assets/images/malqa03.jpeg",
+    alt: { en: "Al Malqa project image 03", ar: "صورة من مشروع الملقا 03" },
+  },
+  {
+    src: "/assets/images/malqa04.jpeg",
+    alt: { en: "Al Malqa project image 04", ar: "صورة من مشروع الملقا 04" },
+  },
+  {
+    src: "/assets/images/malqa05.jpg",
+    alt: { en: "Al Malqa project image 05", ar: "صورة من مشروع الملقا 05" },
+  },
+  {
+    src: "/assets/images/malqa06.jpg",
+    alt: { en: "Al Malqa project image 06", ar: "صورة من مشروع الملقا 06" },
+  },
+  {
+    src: "/assets/images/malqa07.jpg",
+    alt: { en: "Al Malqa project image 07", ar: "صورة من مشروع الملقا 07" },
+  },
+  {
+    src: "/assets/images/malqa08.png",
+    alt: { en: "Al Malqa project image 08", ar: "صورة من مشروع الملقا 08" },
+  },
+  {
+    src: "/assets/images/malqa09.png",
+    alt: { en: "Al Malqa project image 09", ar: "صورة من مشروع الملقا 09" },
+  },
+  {
+    src: "/assets/images/malqa010.png",
+    alt: { en: "Al Malqa project image 010", ar: "صورة من مشروع الملقا 010" },
+  },
+  {
+    src: "/assets/images/malqa011.png",
+    alt: { en: "Al Malqa project image 011", ar: "صورة من مشروع الملقا 011" },
+  },
+  {
+    src: "/assets/images/malqa012.png",
+    alt: { en: "Al Malqa project image 012", ar: "صورة من مشروع الملقا 012" },
+  },
+  {
+    src: "/assets/images/malqa013.png",
+    alt: { en: "Al Malqa project image 013", ar: "صورة من مشروع الملقا 013" },
+  },
+  {
+    src: "/assets/images/malqa014.png",
+    alt: { en: "Al Malqa project image 014", ar: "صورة من مشروع الملقا 014" },
+  },
+  {
+    src: "/assets/images/malqa017.png",
+    alt: { en: "Al Malqa project image 017", ar: "صورة من مشروع الملقا 017" },
+  },
+  {
+    src: "/assets/images/malqa015.png",
+    alt: { en: "Al Malqa project image 015", ar: "صورة من مشروع الملقا 015" },
+  },
+  {
+    src: "/assets/images/malqa016.png",
+    alt: { en: "Al Malqa project image 016", ar: "صورة من مشروع الملقا 016" },
+  },
+  {
+    src: "/assets/images/malqa018.png",
+    alt: { en: "Al Malqa project image 018", ar: "صورة من مشروع الملقا 018" },
+  },
+  {
+    src: "/assets/images/malqa019.png",
+    alt: { en: "Al Malqa project image 019", ar: "صورة من مشروع الملقا 019" },
+  },
+  {
+    src: "/assets/images/malqa020.png",
+    alt: { en: "Al Malqa project image 020", ar: "صورة من مشروع الملقا 020" },
+  },
+];
 function DetailIcon({ icon }) {
   if (icon === "schedule") {
     return (
@@ -49,10 +134,137 @@ function DetailIcon({ icon }) {
 
 export default function ProjectCaseStudyOverlay({ project, onClose }) {
   const closeButtonRef = useRef(null);
+  const scrollRef = useRef(null);
   const { language, isArabic, toggleLanguage } = useComponentLanguage();
+  const [activeImageId, setActiveImageId] = useState(null);
 
   useEffect(() => {
     closeButtonRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    const scrollElement = scrollRef.current;
+
+    if (!scrollElement) {
+      return undefined;
+    }
+
+    let pointerId = null;
+    let startX = 0;
+    let startScrollLeft = 0;
+    let isDragging = false;
+    let hasDragged = false;
+    let suppressClick = false;
+
+    function endDrag() {
+      if (pointerId !== null && scrollElement.hasPointerCapture(pointerId)) {
+        scrollElement.releasePointerCapture(pointerId);
+      }
+
+      pointerId = null;
+      isDragging = false;
+      scrollElement.classList.remove("is-dragging");
+    }
+
+    function onPointerDown(event) {
+      if (event.pointerType === "mouse" && event.button !== 0) {
+        return;
+      }
+
+      if (
+        event.target instanceof Element &&
+        event.target.closest(
+          ".case-study-project02-card, .case-study-project02-viewer, .case-study-project02-viewer-close, .case-study-project02-viewer-arrow"
+        )
+      ) {
+        return;
+      }
+
+      if (scrollElement.scrollWidth <= scrollElement.clientWidth) {
+        return;
+      }
+
+      pointerId = event.pointerId;
+      startX = event.clientX;
+      startScrollLeft = scrollElement.scrollLeft;
+      isDragging = true;
+      hasDragged = false;
+      scrollElement.classList.add("is-dragging");
+      scrollElement.setPointerCapture(pointerId);
+    }
+
+    function onPointerMove(event) {
+      if (!isDragging || event.pointerId !== pointerId) {
+        return;
+      }
+
+      const deltaX = event.clientX - startX;
+
+      if (Math.abs(deltaX) > 6) {
+        hasDragged = true;
+        suppressClick = true;
+      }
+
+      scrollElement.scrollLeft = startScrollLeft - deltaX;
+
+      if (hasDragged) {
+        event.preventDefault();
+      }
+    }
+
+    function onPointerUp(event) {
+      if (event.pointerId !== pointerId) {
+        return;
+      }
+
+      endDrag();
+
+      if (hasDragged) {
+        window.setTimeout(() => {
+          suppressClick = false;
+        }, 0);
+      }
+    }
+
+    function onWheel(event) {
+      if (scrollElement.scrollWidth <= scrollElement.clientWidth) {
+        return;
+      }
+
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) {
+        return;
+      }
+
+      event.preventDefault();
+      scrollElement.scrollLeft += event.deltaY;
+    }
+
+    function onClickCapture(event) {
+      if (!suppressClick) {
+        return;
+      }
+
+      event.preventDefault();
+      event.stopPropagation();
+      suppressClick = false;
+    }
+
+    scrollElement.addEventListener("pointerdown", onPointerDown);
+    scrollElement.addEventListener("pointermove", onPointerMove);
+    scrollElement.addEventListener("pointerup", onPointerUp);
+    scrollElement.addEventListener("pointercancel", onPointerUp);
+    scrollElement.addEventListener("wheel", onWheel, { passive: false });
+    scrollElement.addEventListener("click", onClickCapture, true);
+
+    return () => {
+      endDrag();
+      scrollElement.removeEventListener("pointerdown", onPointerDown);
+      scrollElement.removeEventListener("pointermove", onPointerMove);
+      scrollElement.removeEventListener("pointerup", onPointerUp);
+      scrollElement.removeEventListener("pointercancel", onPointerUp);
+      scrollElement.removeEventListener("wheel", onWheel);
+      scrollElement.removeEventListener("click", onClickCapture, true);
+    };
   }, []);
 
   if (!project?.detail) {
@@ -66,6 +278,136 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
     conceptSecondaryImage?.alt?.[language] ||
     conceptSecondaryImage?.alt?.en ||
     "";
+  const isProject02 = project.slug === "project-02";
+  const heroOverlayTitle =
+    detail.heroOverlay?.title?.[language] || detail.heroOverlay?.title?.en || "";
+  const heroOverlaySubtitle =
+    detail.heroOverlay?.subtitle?.[language] || detail.heroOverlay?.subtitle?.en || "";
+  const locationLabel = detail.location?.label?.[language] || detail.location?.label?.en || "";
+  const locationValue = detail.location?.value?.[language] || detail.location?.value?.en || "";
+  const infoHeading = detail.infoHeading?.[language] || detail.infoHeading?.en || "";
+  const designersLabel = detail.designers?.label?.[language] || detail.designers?.label?.en || "";
+  const projectGridImages = Array.from(
+    new Map(
+      [
+        detail.heroImage,
+        ...(inspirationSection?.images || []),
+        ...(conceptSection?.images || []),
+      ]
+        .filter(Boolean)
+        .map((image) => [image.src, image])
+    ).values()
+  );
+  const projectMosaicSource = isProject02 ? project02MosaicImages : projectGridImages;
+  const project02GalleryImages = projectMosaicSource.map((image, index) => ({
+    ...image,
+    key: `${index}-${image.src}`,
+  }));
+  const activeProject02ImageIndex = project02GalleryImages.findIndex(
+    (image) => image.key === activeImageId
+  );
+  const activeProject02Image =
+    activeProject02ImageIndex >= 0 ? project02GalleryImages[activeProject02ImageIndex] : null;
+
+  function showPreviousProject02Image() {
+    if (!project02GalleryImages.length || activeProject02ImageIndex < 0) {
+      return;
+    }
+
+    const nextIndex =
+      (activeProject02ImageIndex - 1 + project02GalleryImages.length) % project02GalleryImages.length;
+    setActiveImageId(project02GalleryImages[nextIndex].key);
+  }
+
+  function showNextProject02Image() {
+    if (!project02GalleryImages.length || activeProject02ImageIndex < 0) {
+      return;
+    }
+
+    const nextIndex = (activeProject02ImageIndex + 1) % project02GalleryImages.length;
+    setActiveImageId(project02GalleryImages[nextIndex].key);
+  }
+
+  const handleProject02ArrowLeft = isArabic
+    ? showNextProject02Image
+    : showPreviousProject02Image;
+  const handleProject02ArrowRight = isArabic
+    ? showPreviousProject02Image
+    : showNextProject02Image;
+  const project02LeftArrowLabel = isArabic ? "الصورة التالية" : "Previous image";
+  const project02RightArrowLabel = isArabic ? "الصورة السابقة" : "Next image";
+
+  useEffect(() => {
+    if (!activeImageId) {
+      return undefined;
+    }
+
+    function onKeyDown(event) {
+      if (event.key === "Escape") {
+        setActiveImageId(null);
+        return;
+      }
+
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        handleProject02ArrowLeft();
+        return;
+      }
+
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        handleProject02ArrowRight();
+      }
+    }
+
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [activeImageId, handleProject02ArrowLeft, handleProject02ArrowRight]);
+
+  function renderProject02Gallery() {
+    return (
+      <div
+        className={`case-study-project02-gallery${activeImageId ? " has-active-image" : ""}`}
+        style={{
+          "--project02-overview-rows": PROJECT02_OVERVIEW_ROWS,
+          "--project02-card-width-ratio": PROJECT02_CARD_WIDTH,
+          "--project02-card-height-ratio": PROJECT02_CARD_HEIGHT,
+          "--project02-card-width": `${PROJECT02_CARD_WIDTH}px`,
+          "--project02-card-height": `${PROJECT02_CARD_HEIGHT}px`,
+        }}
+      >
+        <div className="case-study-project02-surface" dir="ltr">
+          <div className="case-study-project02-matrix">
+            {project02GalleryImages.map((image) => {
+              return (
+                <div key={image.key} className="case-study-project02-card-shell">
+                  <figure
+                    className="case-study-project-grid-tile case-study-project02-card"
+                    onPointerDown={(event) => event.stopPropagation()}
+                    onClick={() => setActiveImageId(image.key)}
+                  >
+                    <Image
+                      src={image.src}
+                      alt={image.alt?.[language] || image.alt?.en || ""}
+                      fill
+                      sizes={`${PROJECT02_CARD_WIDTH}px`}
+                      className="case-study-project-grid-image"
+                      quality={88}
+                      loading="lazy"
+                      draggable={false}
+                    />
+                  </figure>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -80,7 +422,7 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
         type="button"
         className="case-study-close"
         onClick={onClose}
-        aria-label={isArabic ? "إغلاق تفاصيل المشروع" : "Close project details"}
+        aria-label={isArabic ? "Ø¥ØºÙ„Ø§Ù‚ ØªÙØ§ØµÙŠÙ„ Ø§Ù„Ù…Ø´Ø±ÙˆØ¹" : "Close project details"}
       >
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d={isArabic ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"} />
@@ -96,18 +438,105 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
         {isArabic ? "EN" : "AR"}
       </button>
 
-      <div className="case-study-scroll" dir={isArabic ? "rtl" : "ltr"} lang={language}>
+      <div
+        className={`case-study-project02-viewer${activeProject02Image ? " is-visible" : ""}`}
+        aria-hidden={activeProject02Image ? "false" : "true"}
+        onClick={() => setActiveImageId(null)}
+      >
+        <button
+          type="button"
+          className="case-study-project02-viewer-close"
+          aria-label={isArabic ? "إغلاق الصورة" : "Close image"}
+          onClick={(event) => {
+            event.stopPropagation();
+            setActiveImageId(null);
+          }}
+        >
+          ×
+        </button>
+
+        <button
+          type="button"
+          className="case-study-project02-viewer-arrow is-prev"
+          aria-label={project02LeftArrowLabel}
+          onClick={(event) => {
+            event.stopPropagation();
+            handleProject02ArrowLeft();
+          }}
+        >
+          ›
+        </button>
+
+        {activeProject02Image ? (
+          <figure
+            className="case-study-project-grid-tile case-study-project02-card case-study-project02-viewer-card"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <Image
+              src={activeProject02Image.src}
+              alt={activeProject02Image.alt?.[language] || activeProject02Image.alt?.en || ""}
+              width={1320}
+              height={1116}
+              sizes="90vw"
+              className="case-study-project-grid-image"
+              quality={92}
+              priority
+              draggable={false}
+            />
+          </figure>
+        ) : null}
+
+        <button
+          type="button"
+          className="case-study-project02-viewer-arrow is-next"
+          aria-label={project02RightArrowLabel}
+          onClick={(event) => {
+            event.stopPropagation();
+            handleProject02ArrowRight();
+          }}
+        >
+          ‹
+        </button>
+      </div>
+
+      <div
+        ref={scrollRef}
+        className="case-study-scroll"
+        dir={isArabic ? "rtl" : "ltr"}
+        lang={language}
+      >
         <div className="case-study-track" lang={language}>
-          <section className="case-study-panel case-study-hero-panel" lang={language}>
+          <section
+            className={`case-study-panel case-study-hero-panel${isProject02 ? " case-study-hero-panel-project-02" : ""}`}
+            lang={language}
+          >
             <div className="case-study-meta" dir={isArabic ? "rtl" : "ltr"} lang={language}>
               <h1 className="case-study-title" id="caseStudyTitle">
                 {detail.title[language]}
               </h1>
-              <p className="case-study-intro">{detail.intro[language]}</p>
+              <p
+                className={`case-study-intro case-study-intro-primary${
+                  isProject02 ? " case-study-intro-project-02" : ""
+                }`}
+              >
+                {detail.intro[language]}
+              </p>
+              {locationLabel ? (
+                <span className="case-study-section-label case-study-block-label">{locationLabel}</span>
+              ) : null}
+              {locationValue ? (
+                <p className="case-study-intro case-study-block-copy">{locationValue}</p>
+              ) : null}
 
+              {infoHeading ? (
+                <span className="case-study-section-label case-study-block-label">{infoHeading}</span>
+              ) : null}
               <div className="case-study-info-grid">
                 {detail.infoItems.map((item) => (
-                  <article className="case-study-info-item" key={item.icon}>
+                  <article
+                    className="case-study-info-item"
+                    key={`${item.icon}-${item.label.en}-${item.value.en}`}
+                  >
                     <div className="case-study-info-icon">
                       <DetailIcon icon={item.icon} />
                     </div>
@@ -118,98 +547,186 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
                   </article>
                 ))}
               </div>
-            </div>
 
-            <div className="case-study-hero-media">
-              <div className="case-study-hero-frame">
-                <Image
-                  src={detail.heroImage.src}
-                  alt={detail.heroImage.alt[language]}
-                  fill
-                  priority
-                  sizes="(max-width: 900px) 100vw, 52vw"
-                  className="case-study-image"
-                  quality={90}
-                />
-              </div>
-            </div>
-          </section>
-
-          <section className="case-study-panel case-study-editorial-panel" lang={language}>
-            <div className="case-study-copy-flow" dir={isArabic ? "rtl" : "ltr"} lang={language}>
-              <span className="case-study-section-label">
-                {inspirationSection.label[language]}
-              </span>
-              <p>{inspirationSection.text[language]}</p>
-            </div>
-
-            <div className="case-study-media-card case-study-media-card-tall">
-              <Image
-                src={inspirationSection.images[0].src}
-                alt={inspirationSection.images[0].alt[language]}
-                fill
-                sizes="(max-width: 900px) 100vw, 24vw"
-                className="case-study-image"
-                quality={86}
-                loading="lazy"
-              />
-            </div>
-
-            <div className="case-study-media-card case-study-media-card-wide">
-              <Image
-                src={inspirationSection.images[1].src}
-                alt={inspirationSection.images[1].alt[language]}
-                fill
-                sizes="(max-width: 900px) 100vw, 38vw"
-                className="case-study-image"
-                quality={86}
-                loading="lazy"
-              />
-            </div>
-          </section>
-
-          <section className="case-study-panel case-study-gallery-panel" lang={language}>
-            <div className="case-study-media-card case-study-media-card-large">
-              <Image
-                src={conceptSection.images[0].src}
-                alt={conceptSection.images[0].alt[language]}
-                fill
-                sizes="(max-width: 900px) 100vw, 42vw"
-                className="case-study-image"
-                quality={86}
-                loading="lazy"
-              />
-            </div>
-
-            <div className="case-study-gallery-stack">
-              <div
-                className="case-study-copy-flow case-study-copy-flow-strong"
-                dir={isArabic ? "rtl" : "ltr"}
-                lang={language}
-              >
-                <span className="case-study-section-label">
-                  {conceptSection.label[language]}
-                </span>
-                <p>{conceptSection.text[language]}</p>
-              </div>
-
-              {conceptSecondaryImage?.src ? (
-                <div className="case-study-media-card case-study-media-card-compact">
-                  <Image
-                    src={conceptSecondaryImage.src}
-                    alt={conceptSecondaryImageAlt}
-                    fill
-                    sizes="(max-width: 900px) 100vw, 28vw"
-                    className="case-study-image"
-                    quality={86}
-                    loading="lazy"
-                  />
+              {detail.designers?.logos?.length ? (
+                <div
+                  className="case-study-copy-flow case-study-copy-flow-designers"
+                  dir={isArabic ? "rtl" : "ltr"}
+                  lang={language}
+                >
+                  <span className="case-study-section-label case-study-block-label">
+                    {designersLabel}
+                  </span>
+                  <div
+                    className="case-study-designers-row"
+                    style={{
+                      display: "flex",
+                      flexWrap: "nowrap",
+                      alignItems: "center",
+                      gap: "16px",
+                    }}
+                  >
+                    {detail.designers.logos.map((logo) => (
+                      <span
+                        key={logo.src}
+                        style={{
+                          position: "relative",
+                          width: "92px",
+                          height: "92px",
+                          flex: "0 0 92px",
+                        }}
+                      >
+                        <Image
+                          src={logo.src}
+                          alt={logo.alt[language] || logo.alt.en}
+                          fill
+                          sizes="92px"
+                          style={{ objectFit: "contain" }}
+                          quality={90}
+                          loading="lazy"
+                        />
+                      </span>
+                    ))}
+                  </div>
                 </div>
               ) : null}
             </div>
+
+            <div className="case-study-hero-media">
+              {isProject02 ? (
+                renderProject02Gallery()
+              ) : (
+                <div className="case-study-hero-frame">
+                  <Image
+                    src={detail.heroImage.src}
+                    alt={detail.heroImage.alt[language]}
+                    fill
+                    priority
+                    sizes="(max-width: 900px) 100vw, 52vw"
+                    className="case-study-image"
+                    quality={90}
+                  />
+                  {heroOverlayTitle || heroOverlaySubtitle ? (
+                    <div
+                      lang="en"
+                      dir="ltr"
+                      style={{
+                        position: "absolute",
+                        left: "clamp(20px, 3vw, 32px)",
+                        bottom: "clamp(20px, 3vw, 32px)",
+                        zIndex: 1,
+                        display: "grid",
+                        gap: "6px",
+                        textAlign: "left",
+                        pointerEvents: "none",
+                      }}
+                    >
+                      {heroOverlayTitle ? (
+                        <span
+                          className="case-study-section-label"
+                          style={{ color: "rgba(243, 238, 228, 0.9)" }}
+                        >
+                          {heroOverlayTitle}
+                        </span>
+                      ) : null}
+                      {heroOverlaySubtitle ? (
+                        <p
+                          className="case-study-intro"
+                          style={{
+                            maxWidth: "20rem",
+                            color: "rgba(243, 238, 228, 0.82)",
+                          }}
+                        >
+                          {heroOverlaySubtitle}
+                        </p>
+                      ) : null}
+                    </div>
+                  ) : null}
+                </div>
+              )}
+            </div>
           </section>
+
+          {isProject02 ? null : (
+            <>
+            <section className="case-study-panel case-study-editorial-panel" lang={language}>
+              <div className="case-study-copy-flow" dir={isArabic ? "rtl" : "ltr"} lang={language}>
+                <span className="case-study-section-label">
+                  {inspirationSection.label[language]}
+                </span>
+                <p>{inspirationSection.text[language]}</p>
+              </div>
+
+              <div className="case-study-media-card case-study-media-card-tall">
+                <Image
+                  src={inspirationSection.images[0].src}
+                  alt={inspirationSection.images[0].alt[language]}
+                  fill
+                  sizes="(max-width: 900px) 100vw, 24vw"
+                  className="case-study-image"
+                  quality={86}
+                  loading="lazy"
+                />
+              </div>
+
+              <div className="case-study-media-card case-study-media-card-wide">
+                <Image
+                  src={inspirationSection.images[1].src}
+                  alt={inspirationSection.images[1].alt[language]}
+                  fill
+                  sizes="(max-width: 900px) 100vw, 38vw"
+                  className="case-study-image"
+                  quality={86}
+                  loading="lazy"
+                />
+              </div>
+            </section>
+
+            <section className="case-study-panel case-study-gallery-panel" lang={language}>
+              <div className="case-study-media-card case-study-media-card-large">
+                <Image
+                  src={conceptSection.images[0].src}
+                  alt={conceptSection.images[0].alt[language]}
+                  fill
+                  sizes="(max-width: 900px) 100vw, 42vw"
+                  className="case-study-image"
+                  quality={86}
+                  loading="lazy"
+                />
+              </div>
+
+              <div className="case-study-gallery-stack">
+                <div
+                  className="case-study-copy-flow case-study-copy-flow-strong"
+                  dir={isArabic ? "rtl" : "ltr"}
+                  lang={language}
+                >
+                  <span className="case-study-section-label">
+                    {conceptSection.label[language]}
+                  </span>
+                  <p>{conceptSection.text[language]}</p>
+                </div>
+
+                {conceptSecondaryImage?.src ? (
+                  <div className="case-study-media-card case-study-media-card-compact">
+                    <Image
+                      src={conceptSecondaryImage.src}
+                      alt={conceptSecondaryImageAlt}
+                      fill
+                      sizes="(max-width: 900px) 100vw, 28vw"
+                      className="case-study-image"
+                      quality={86}
+                      loading="lazy"
+                    />
+                  </div>
+                ) : null}
+              </div>
+            </section>
+            </>
+          )}
         </div>
       </div>
     </div>
   );
 }
+

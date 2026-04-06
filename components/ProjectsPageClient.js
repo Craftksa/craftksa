@@ -439,11 +439,19 @@ export default function ProjectsPageClient() {
             <div className="projects-viewport" id="projectsViewport" lang={language}>
               {projects.map((project, index) => {
                 const localizedTitle = project.title[language];
+                const projectCardCaption =
+                  project.slug === "project-02"
+                    ? {
+                        title: project.detail?.heroOverlay?.title?.en || "Al Malqa Private Estate",
+                        subtitle:
+                          project.detail?.heroOverlay?.subtitle?.en || "Riyadh, Saudi Arabia",
+                      }
+                    : null;
 
                 return (
                   <article
                     key={project.image.src}
-                    className="project-card"
+                    className={`project-card ${projectCardCaption ? "project-card-project-02" : ""}`}
                     lang={language}
                     data-index={index}
                     tabIndex={0}
@@ -484,6 +492,14 @@ export default function ProjectsPageClient() {
                       priority={index === 0}
                       loading={index === 0 ? "eager" : "lazy"}
                     />
+                    {projectCardCaption ? (
+                      <span className="project-card-caption" lang="en" dir="ltr">
+                        <span className="project-card-caption-title">{projectCardCaption.title}</span>
+                        <span className="project-card-caption-subtitle">
+                          {projectCardCaption.subtitle}
+                        </span>
+                      </span>
+                    ) : null}
                   </article>
                 );
               })}

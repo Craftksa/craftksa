@@ -91,7 +91,10 @@
       margin: 0;
       border: 1px solid var(--projects-border);
       background: #151515;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
+      border-radius: 18px;
+      box-shadow:
+        0 24px 56px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
       overflow: hidden;
       cursor: pointer;
       transform: translate(-50%, -50%);
@@ -105,6 +108,70 @@
       user-select: none;
       touch-action: none;
       -webkit-user-drag: none;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 28%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent 38%);
+      opacity: 0.65;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .project-card-caption {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      display: grid;
+      gap: 2px;
+      color: var(--projects-accent);
+      font-family: var(--font-en-stack);
+      font-size: 0.9rem;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 240ms ease;
+      z-index: 2;
+      text-align: left;
+      text-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.42),
+        0 0 18px rgba(216, 118, 44, 0.16);
+    }
+
+    .project-card.is-active .project-card-caption {
+      opacity: 1;
+    }
+
+    .project-card-caption-title,
+    .project-card-caption-subtitle {
+      display: block;
+    }
+
+    .project-card-caption-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: transparent;
+      background:
+        linear-gradient(180deg, rgba(255, 238, 222, 0.96) 0%, rgba(216, 118, 44, 0.92) 54%, rgba(175, 84, 20, 0.94) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      text-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.16),
+        0 8px 22px rgba(0, 0, 0, 0.32);
+    }
+
+    .project-card-caption-subtitle {
+      font-size: 0.78rem;
+      color: rgba(255, 222, 195, 0.92);
+      text-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.12),
+        0 6px 18px rgba(0, 0, 0, 0.28);
     }
 
     .project-card img,
@@ -233,6 +300,12 @@
       overscroll-behavior-y: none;
       scrollbar-width: thin;
       scrollbar-color: rgba(216, 118, 44, 0.35) rgba(255, 255, 255, 0.05);
+      cursor: grab;
+    }
+
+    .case-study-scroll.is-dragging {
+      cursor: grabbing;
+      user-select: none;
     }
 
     .case-study-track {
@@ -270,10 +343,29 @@
         radial-gradient(circle at right center, rgba(216, 118, 44, 0.08), transparent 30%);
     }
 
+    .case-study-hero-panel-project-02 {
+      grid-template-columns: auto auto;
+      align-items: start;
+      justify-content: start;
+      column-gap: 1cm;
+    }
+
+    .case-study-hero-panel-project-02 .case-study-meta {
+      max-width: none;
+      min-width: 0;
+    }
+
+    .case-study-hero-panel-project-02 .case-study-hero-media {
+      justify-items: start;
+      align-self: start;
+      min-width: 0;
+      padding-inline: 0;
+    }
+
     .case-study-meta {
       max-width: 560px;
       display: grid;
-      gap: 18px;
+      gap: 16px;
       align-content: center;
     }
 
@@ -282,11 +374,12 @@
       font-size: 0.82rem;
       letter-spacing: 0.18em;
       text-transform: uppercase;
+      font-weight: 800;
     }
 
     .case-study-title {
       margin: 0;
-      font-size: clamp(2.4rem, 4.6vw, 5.2rem);
+      font-size: clamp(2.1rem, 4.05vw, 4.45rem);
       line-height: 0.98;
       color: #f3eee4;
       letter-spacing: -0.03em;
@@ -300,11 +393,30 @@
       color: rgba(233, 227, 216, 0.82);
     }
 
+    .case-study-intro-primary {
+      margin-bottom: 4px;
+    }
+
+    .case-study-intro-project-02 {
+      max-width: 36ch;
+      text-wrap: pretty;
+    }
+
+    .case-study-block-label {
+      margin-top: 6px;
+    }
+
+    .case-study-block-copy {
+      margin-top: -6px;
+      margin-bottom: 4px;
+    }
+
     .case-study-info-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px 26px;
-      margin-top: 10px;
+      gap: 18px 32px;
+      margin-top: 4px;
+      align-items: start;
     }
 
     .case-study-info-item {
@@ -349,9 +461,19 @@
 
     .case-study-info-copy p {
       margin: 0;
-      color: rgba(227, 220, 210, 0.74);
+      color: rgba(233, 227, 216, 0.82);
       line-height: 1.75;
       font-size: 0.95rem;
+    }
+
+    .case-study-copy-flow-designers {
+      margin-top: 8px;
+      gap: 14px;
+      justify-items: start;
+    }
+
+    .case-study-designers-row {
+      justify-content: flex-start;
     }
 
     .case-study-hero-media {
@@ -449,6 +571,274 @@
       min-height: clamp(280px, 34vh, 380px);
     }
 
+    .case-study-project-grid {
+      position: relative;
+      width: auto;
+      height: 92%;
+      max-width: none;
+      max-height: min(720px, 76vh);
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      gap: 2px;
+      aspect-ratio: 3003 / 3840;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .case-study-project-grid-strip {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 1.5cm;
+      height: 100%;
+      overflow-x: auto;
+      overflow-y: visible;
+      min-width: 0;
+      padding: 40px 36px;
+      margin: -40px -36px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .case-study-project-grid-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .case-study-project02-gallery {
+      position: relative;
+      width: max-content;
+      min-width: max-content;
+      height: 100%;
+      min-height: 0;
+      isolation: isolate;
+      z-index: 0;
+    }
+
+    .case-study-project02-surface {
+      position: relative;
+      width: max-content;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+      isolation: isolate;
+      z-index: 1;
+    }
+
+    .case-study-project02-matrix {
+      display: grid;
+      grid-template-rows: repeat(var(--project02-overview-rows), var(--project02-card-height));
+      grid-auto-flow: column;
+      grid-auto-columns: var(--project02-card-width);
+      gap: 24px;
+      width: max-content;
+      min-width: max-content;
+      max-width: none;
+      height: 100%;
+      align-content: start;
+      justify-content: start;
+      padding: 0;
+    }
+
+    .case-study-project02-card-shell {
+      position: relative;
+      margin: 0;
+      width: var(--project02-card-width);
+      height: var(--project02-card-height);
+    }
+
+    .case-study-project02-card {
+      position: relative;
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.22),
+        0 2px 8px rgba(255, 255, 255, 0.04) inset;
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      will-change: opacity, box-shadow;
+      transition:
+        opacity 0.28s ease,
+        box-shadow 0.28s ease,
+        border-color 0.28s ease,
+        border-radius 0.28s ease,
+        background-color 0.28s ease;
+    }
+
+    .case-study-project02-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.04) 22%, rgba(255, 255, 255, 0) 48%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent 42%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .case-study-project02-card .case-study-project-grid-image {
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .case-study-project02-viewer-card .case-study-project-grid-image {
+      filter: brightness(1.08) contrast(1.1) saturate(1.15);
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .case-study-project02-viewer-card::before,
+    .case-study-project02-viewer-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.1) 18%, rgba(255, 255, 255, 0.03) 34%, rgba(255, 255, 255, 0) 54%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .case-study-project02-viewer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 99999;
+      transition: opacity 0.25s ease;
+    }
+
+    .case-study-project02-viewer.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .case-study-project02-viewer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      z-index: 0;
+    }
+
+    .case-study-project02-viewer-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      height: auto;
+      max-width: 90%;
+      max-height: 90%;
+      transform: none;
+      overflow: hidden;
+      border-radius: 20px;
+      z-index: 2;
+    }
+
+    .case-study-project02-viewer-close,
+    .case-study-project02-viewer-arrow {
+      position: absolute;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 15, 15, 0.42);
+      color: rgba(243, 238, 228, 0.95);
+      cursor: pointer;
+      z-index: 3;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+
+    .case-study-project02-viewer-close {
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    .case-study-project02-viewer-arrow {
+      top: 50%;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      transform: translateY(-50%);
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+
+    .case-study-project02-viewer-arrow.is-prev {
+      left: 16px;
+    }
+
+    .case-study-project02-viewer-arrow.is-next {
+      right: 16px;
+    }
+
+    .case-study-project-grid-project-02 {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .case-study-project-grid-project-02.is-scattered {
+      overflow: visible;
+    }
+
+    .case-study-project-grid-tile {
+      position: relative;
+      margin: 0;
+      overflow: hidden;
+      background: #111;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transform: translate3d(var(--project-grid-x, 0px), var(--project-grid-y, 0px), 0);
+      z-index: var(--project-grid-z, 1);
+      transition:
+        transform var(--project-grid-duration, 420ms) cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 420ms ease,
+        border-color 420ms ease;
+      transition-delay: var(--project-grid-delay, 0ms);
+    }
+
+    .case-study-project-grid-tile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.04) 0%,
+        rgba(0, 0, 0, 0.12) 100%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .case-study-project-grid-image {
+      object-fit: cover;
+      filter: none;
+    }
+
+    .case-study-project-grid-project-02.is-scattered .case-study-project-grid-tile {
+      box-shadow: 0 20px 34px rgba(0, 0, 0, 0.3);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
     @keyframes case-study-reveal {
       from {
         opacity: 0;
@@ -531,6 +921,19 @@
         width: clamp(188px, 62vw, 258px);
       }
 
+      .project-card-caption {
+        left: 12px;
+        bottom: 12px;
+      }
+
+      .project-card-caption-title {
+        font-size: 0.76rem;
+      }
+
+      .project-card-caption-subtitle {
+        font-size: 0.66rem;
+      }
+
       .projects-stage .nav-arrow {
         width: 44px;
         height: 44px;
@@ -594,7 +997,7 @@
       }
 
       .case-study-title {
-        font-size: clamp(1.55rem, 7vw, 2.1rem);
+        font-size: clamp(1.35rem, 6.1vw, 1.8rem);
         line-height: 1.02;
       }
 
@@ -623,6 +1026,11 @@
         max-width: none;
         gap: 10px;
         align-self: stretch;
+      }
+
+      .case-study-copy-flow-designers {
+        margin-top: 6px;
+        gap: 12px;
       }
 
       .case-study-meta,
@@ -717,6 +1125,16 @@
         display: contents;
         min-height: 0;
         gap: 0;
+      }
+
+      .case-study-project-grid {
+        width: min(100%, 238px);
+        min-width: 0;
+        height: auto;
+        max-height: none;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        aspect-ratio: 3003 / 3840;
       }
 
       .case-study-hero-media,
