@@ -148,7 +148,7 @@ export const projects = [
       },
       intro: {
         en: "A luxury residential palace in Al Malqa district, Riyadh, combining modern architectural design with the highest standards of quality and execution to deliver an elevated residential experience defined by luxury and precision in every detail.",
-        ar: "قصر سكني فاخر في حي الملقا بمدينة الرياض، يجمع بين التصميم المعماري الحديث وأعلى معايير الجودة والتنفيذ، ليقدم تجربة سكنية راقية تعكس الفخامة والدقة في كل تفصيلة.",
+        ar: "مشروع قصر خاص تم إدارته بالكامل من قبل كرافت، شمل تنسيق جميع الأطراف، وضبط الجودة، ومتابعة التنفيذ يوميًا لضمان تحقيق أعلى معايير الدقة في كل مرحلة.",
       },
       location: {
         label: {
@@ -158,6 +158,16 @@ export const projects = [
         value: {
           en: "Riyadh, Saudi Arabia - Al Malqa District",
           ar: "المملكة العربية السعودية، الرياض - حي الملقا",
+        },
+      },
+      workScope: {
+        label: {
+          en: "Scope of Work",
+          ar: "نطاق العمل",
+        },
+        value: {
+          en: "Project Management",
+          ar: "إدارة مشاريع",
         },
       },
       heroImage: {

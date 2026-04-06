@@ -1278,6 +1278,10 @@
         box-sizing: border-box;
       }
 
+      .case-study-overlay.is-english .case-study-hero-panel-project-02 {
+        transform: translateY(0);
+      }
+
       .case-study-hero-panel-project-02 .case-study-meta {
         width: min(52vw, 292px);
         min-width: 188px;
@@ -1376,6 +1380,7 @@
         padding: 0;
         margin: 0;
         display: grid;
+        align-self: start;
         align-content: start;
         justify-items: start;
       }

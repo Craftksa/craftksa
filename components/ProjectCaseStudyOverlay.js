@@ -285,6 +285,8 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
     detail.heroOverlay?.subtitle?.[language] || detail.heroOverlay?.subtitle?.en || "";
   const locationLabel = detail.location?.label?.[language] || detail.location?.label?.en || "";
   const locationValue = detail.location?.value?.[language] || detail.location?.value?.en || "";
+  const workScopeLabel = detail.workScope?.label?.[language] || detail.workScope?.label?.en || "";
+  const workScopeValue = detail.workScope?.value?.[language] || detail.workScope?.value?.en || "";
   const infoHeading = detail.infoHeading?.[language] || detail.infoHeading?.en || "";
   const designersLabel = detail.designers?.label?.[language] || detail.designers?.label?.en || "";
   const projectGridImages = Array.from(
@@ -379,7 +381,7 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
           "--project02-card-height": `${PROJECT02_CARD_HEIGHT}px`,
         }}
       >
-        <div className="case-study-project02-surface" dir="rtl">
+        <div className="case-study-project02-surface" dir={isArabic ? "ltr" : "rtl"}>
           <div className="case-study-project02-matrix">
             {project02GalleryImages.map((image) => {
               return (
@@ -526,6 +528,13 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
               ) : null}
               {locationValue ? (
                 <p className="case-study-intro case-study-block-copy">{locationValue}</p>
+              ) : null}
+
+              {workScopeLabel ? (
+                <span className="case-study-section-label case-study-block-label">{workScopeLabel}</span>
+              ) : null}
+              {workScopeValue ? (
+                <p className="case-study-intro case-study-block-copy">{workScopeValue}</p>
               ) : null}
 
               {infoHeading ? (
