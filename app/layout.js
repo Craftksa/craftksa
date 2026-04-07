@@ -20,6 +20,9 @@ const craftArabic = Almarai({
 export const metadata = {
   title: "Craft",
   description: "Craft website",
+  icons: {
+    icon: [{ url: "/favicon.png?v=20260408", type: "image/png" }],
+  },
 };
 
 export default function RootLayout({ children }) {
@@ -29,9 +32,6 @@ export default function RootLayout({ children }) {
       dir="rtl"
       className={`${craftEnglish.variable} ${craftArabic.variable}`}
     >
-      <head>
-        <link rel="icon" type="image/png" href="/favicon.png?v=3" />
-      </head>
       <body>{children}</body>
     </html>
   );
