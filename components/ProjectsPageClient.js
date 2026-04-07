@@ -451,6 +451,11 @@ export default function ProjectsPageClient() {
                         subtitle:
                           project.detail?.heroOverlay?.subtitle?.en || "Riyadh, Saudi Arabia",
                       }
+                    : project.slug === "project-03"
+                      ? {
+                          title: "The Guest Residence",
+                          subtitle: "",
+                        }
                     : project.slug === "project-04"
                       ? {
                           title: "Hittin Residence",

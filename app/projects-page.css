@@ -937,21 +937,31 @@
         content: none;
       }
 
-      .case-study-hero-panel-project-04 {
-        column-gap: clamp(18px, 1.4vw, 26px);
+      .case-study-hero-panel-project-02 {
+        grid-template-columns: auto auto;
+        column-gap: 56px;
+        justify-content: start;
       }
 
-      .case-study-hero-panel-project-04 .case-study-meta {
-        width: min(32vw, 460px);
-        max-width: 460px;
+      .case-study-hero-panel-project-02 .case-study-meta {
+        width: 520px;
+        max-width: 520px;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        justify-self: start;
       }
 
-      .case-study-hero-panel-project-04 .case-study-intro-project-02 {
-        max-width: 42ch;
+      .case-study-hero-panel-project-02 .case-study-hero-media {
+        width: auto;
+        min-width: max-content;
+        margin: 0;
+        padding: 0;
+        justify-self: start;
       }
 
-      .case-study-overlay.is-arabic .case-study-hero-panel-project-04 .case-study-hero-media {
-        transform: translateX(clamp(72px, 7vw, 132px));
+      .case-study-hero-panel-project-02 .case-study-intro-project-02 {
+        max-width: 100%;
       }
     }
 

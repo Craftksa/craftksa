@@ -244,132 +244,85 @@ export const projects = [
   {
     slug: "project-03",
     title: {
-      en: "Luxury Palace",
-      ar: "قصر فاخر",
+      en: "The Guest Residence",
+      ar: "ذا جيست ريزيدنس",
     },
     image: {
-      src: "/assets/images/project03.jpg",
-      width: 7680,
-      height: 5120,
+      src: "/assets/images/project03.png",
+      width: 1024,
+      height: 1024,
     },
     detail: {
       title: {
-        en: "Luxury Palace",
-        ar: "قصر فاخر",
+        en: "The Guest Residence",
+        ar: "ذا جيست ريزيدنس",
       },
       intro: {
         en: "A modern luxury palace delivered by Craft with exceptional precision, premium materials, and a refined residential experience that reflects elegance and distinction.",
         ar: "قصر عصري فاخر من تنفيذ كرافت، يجمع بين دقة التنفيذ والمواد الفاخرة والتشطيبات الراقية ليقدم تجربة سكنية استثنائية تعكس الأناقة والتميز.",
       },
       heroImage: {
-        src: "/assets/images/project03_01.jpg",
+        src: "/assets/images/project03.png",
         alt: {
-          en: "Main hero image of Craft's luxury palace project",
-          ar: "الصورة الرئيسية لمشروع قصر فاخر من تنفيذ كرافت",
+          en: "Main hero image of The Guest Residence",
+          ar: "الصورة الرئيسية لمشروع ذا جيست ريزيدنس",
         },
+      },
+      location: {
+        label: {
+          en: "Location",
+          ar: "الموقع",
+        },
+        value: {
+          en: "Riyadh, Saudi Arabia",
+          ar: "المملكة العربية السعودية، الرياض",
+        },
+      },
+      workScope: {
+        label: {
+          en: "Scope of Work",
+          ar: "نطاق العمل",
+        },
+        value: {
+          en: "Project Management",
+          ar: "إدارة المشاريع",
+        },
+      },
+      infoHeading: {
+        en: "Areas",
+        ar: "المساحات",
       },
       infoItems: [
         {
-          icon: "schedule",
+          icon: "area",
           label: {
-            en: "Project Duration",
-            ar: "مدة المشروع",
+            en: "Land Area",
+            ar: "مساحة الأرض",
           },
           value: {
-            en: "Delivered according to the defined schedule to ensure on-time completion.",
-            ar: "وفق الجدول الزمني المحدد لضمان التسليم في الوقت المحدد",
-          },
-        },
-        {
-          icon: "quality",
-          label: {
-            en: "Quality Standards",
-            ar: "معايير الجودة",
-          },
-          value: {
-            en: "Luxury finishes, premium materials, and meticulous attention to the finest details.",
-            ar: "تشطيبات فاخرة، مواد عالية الجودة، واهتمام دقيق بأدق التفاصيل",
-          },
-        },
-        {
-          icon: "target",
-          label: {
-            en: "Project Goal",
-            ar: "هدف المشروع",
-          },
-          value: {
-            en: "To deliver a modern luxury palace with top quality, elegance, and precise execution to the finest engineering standards.",
-            ar: "تقديم قصر عصري فاخر بأعلى معايير الجودة، يجمع بين الأناقة والتميز، مع الحرص على التنفيذ الدقيق وفقاً لأرقى المعايير الهندسية",
+            en: "1,500 m²",
+            ar: "1,500 م²",
           },
         },
         {
           icon: "area",
           label: {
-            en: "Total Area",
-            ar: "المساحة الإجمالية",
+            en: "Built-up Area",
+            ar: "مساحة البناء",
           },
           value: {
-            en: "2,827 m²",
-            ar: "2,827 م²",
+            en: "340 m²",
+            ar: "340 م²",
           },
         },
       ],
-      sections: [
-        {
-          id: "inspiration",
-          label: {
-            en: "Inspiration",
-            ar: "الإلهام",
-          },
-          text: {
-            en: "This project reflects Craft's commitment to professionalism, where every stage, from structural work to final finishes, is executed with the highest levels of quality and mastery.",
-            ar: "هذا المشروع يعكس التزام كرافت بالاحترافية، حيث يتم تنفيذ كل مرحلة، من الأعمال الإنشائية حتى التشطيبات النهائية، بأعلى مستويات الجودة والإتقان.",
-          },
-          images: [
-            {
-              src: "/assets/images/project03_02.jpg",
-              alt: {
-                en: "Architectural detail from the luxury palace project",
-                ar: "تفصيل معماري من مشروع القصر الفاخر",
-              },
-            },
-            {
-              src: "/assets/images/project03_03.jpg",
-              alt: {
-                en: "Wide view from the luxury palace project",
-                ar: "لقطة واسعة من مشروع القصر الفاخر",
-              },
-            },
-          ],
+      designers: {
+        label: {
+          en: "Architecture",
+          ar: "المصمم المعماري",
         },
-        {
-          id: "concept",
-          label: {
-            en: "Concept",
-            ar: "المفهوم",
-          },
-          text: {
-            en: "This luxury palace was executed by Craft to high-quality specifications, reflecting our construction expertise and professionalism in the finest details throughout every stage, from excavation to final delivery. Premium materials and refined finishes were used to create an exceptional residential experience. The project embodies Craft's commitment to quality and mastery, making it a model of luxury and distinction.",
-            ar: "تم تنفيذ هذا القصر الفاخر بمواصفات عالية الجودة من قبل كرافت، حيث عكست خبرتنا في البناء واحترافيتنا في أدق التفاصيل خلال جميع مراحل التنفيذ، من الحفر حتى التسليم النهائي. تم استخدام مواد فاخرة وتشطيبات راقية لتقديم تجربة سكنية استثنائية. يجسد هذا المشروع التزام كرافت بالجودة والإتقان، مما جعله نموذجاً للفخامة والتميز.",
-          },
-          images: [
-            {
-              src: "/assets/images/project03_04.jpg",
-              alt: {
-                en: "Interior execution image from the luxury palace project",
-                ar: "صورة تنفيذية داخلية من مشروع القصر الفاخر",
-              },
-            },
-            {
-              src: "/assets/images/project03_05.jpg",
-              alt: {
-                en: "Closing image from the luxury palace project",
-                ar: "صورة ختامية من مشروع القصر الفاخر",
-              },
-            },
-          ],
-        },
-      ],
+        logos: [],
+      },
     },
   },
   {

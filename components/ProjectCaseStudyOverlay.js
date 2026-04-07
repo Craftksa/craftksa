@@ -123,6 +123,48 @@ const project02MosaicImages = [
     alt: { en: "Al Malqa project image 020", ar: "صورة من مشروع الملقا 020" },
   },
 ];
+const project03MosaicImages = [
+  {
+    src: "/assets/images/Guest01.png",
+    alt: { en: "The Guest Residence image 01", ar: "صورة من ذا جيست ريزيدنس 01" },
+  },
+  {
+    src: "/assets/images/Guest02.png",
+    alt: { en: "The Guest Residence image 02", ar: "صورة من ذا جيست ريزيدنس 02" },
+  },
+  {
+    src: "/assets/images/Guest03.png",
+    alt: { en: "The Guest Residence image 03", ar: "صورة من ذا جيست ريزيدنس 03" },
+  },
+  {
+    src: "/assets/images/Guest04.png",
+    alt: { en: "The Guest Residence image 04", ar: "صورة من ذا جيست ريزيدنس 04" },
+  },
+  {
+    src: "/assets/images/Guest05.png",
+    alt: { en: "The Guest Residence image 05", ar: "صورة من ذا جيست ريزيدنس 05" },
+  },
+  {
+    src: "/assets/images/Guest06.png",
+    alt: { en: "The Guest Residence image 06", ar: "صورة من ذا جيست ريزيدنس 06" },
+  },
+  {
+    src: "/assets/images/Guest07.png",
+    alt: { en: "The Guest Residence image 07", ar: "صورة من ذا جيست ريزيدنس 07" },
+  },
+  {
+    src: "/assets/images/Guest08.png",
+    alt: { en: "The Guest Residence image 08", ar: "صورة من ذا جيست ريزيدنس 08" },
+  },
+  {
+    src: "/assets/images/Guest09.png",
+    alt: { en: "The Guest Residence image 09", ar: "صورة من ذا جيست ريزيدنس 09" },
+  },
+  {
+    src: "/assets/images/Guest010.png",
+    alt: { en: "The Guest Residence image 010", ar: "صورة من ذا جيست ريزيدنس 010" },
+  },
+];
 const project04MosaicImages = [
   {
     src: "/assets/images/hitten01.png",
@@ -372,6 +414,7 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
     "";
   const isProject02 = project.slug === "project-02";
   const isProject01 = project.slug === "project-01";
+  const isProject03 = project.slug === "project-03";
   const isProject04 = project.slug === "project-04";
   const hasEditorialSections = Boolean(
     inspirationSection?.images?.[0] &&
@@ -399,9 +442,11 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
     ? project01MosaicImages
     : isProject02
       ? project02MosaicImages
-      : isProject04
-        ? project04MosaicImages
-        : projectGridImages;
+      : isProject03
+        ? project03MosaicImages
+        : isProject04
+          ? project04MosaicImages
+          : projectGridImages;
   const project02GalleryImages = projectMosaicSource.map((image, index) => ({
     ...image,
     key: `${index}-${image.src}`,
