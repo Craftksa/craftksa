@@ -89,6 +89,64 @@ const project02MosaicImages = [
     alt: { en: "Al Malqa project image 020", ar: "صورة من مشروع الملقا 020" },
   },
 ];
+const project04MosaicImages = [
+  {
+    src: "/assets/images/hitten01.png",
+    alt: { en: "Hittin project image 01", ar: "صورة من مشروع حطين 01" },
+  },
+  {
+    src: "/assets/images/hitten02.png",
+    alt: { en: "Hittin project image 02", ar: "صورة من مشروع حطين 02" },
+  },
+  {
+    src: "/assets/images/hitten03.png",
+    alt: { en: "Hittin project image 03", ar: "صورة من مشروع حطين 03" },
+  },
+  {
+    src: "/assets/images/hitten04.png",
+    alt: { en: "Hittin project image 04", ar: "صورة من مشروع حطين 04" },
+  },
+  {
+    src: "/assets/images/hitten05.png",
+    alt: { en: "Hittin project image 05", ar: "صورة من مشروع حطين 05" },
+  },
+  {
+    src: "/assets/images/hitten06.png",
+    alt: { en: "Hittin project image 06", ar: "صورة من مشروع حطين 06" },
+  },
+  {
+    src: "/assets/images/hitten07.png",
+    alt: { en: "Hittin project image 07", ar: "صورة من مشروع حطين 07" },
+  },
+  {
+    src: "/assets/images/hitten08.png",
+    alt: { en: "Hittin project image 08", ar: "صورة من مشروع حطين 08" },
+  },
+  {
+    src: "/assets/images/hitten09.png",
+    alt: { en: "Hittin project image 09", ar: "صورة من مشروع حطين 09" },
+  },
+  {
+    src: "/assets/images/hitten010.png",
+    alt: { en: "Hittin project image 010", ar: "صورة من مشروع حطين 010" },
+  },
+  {
+    src: "/assets/images/hitten011.png",
+    alt: { en: "Hittin project image 011", ar: "صورة من مشروع حطين 011" },
+  },
+  {
+    src: "/assets/images/hitten012.png",
+    alt: { en: "Hittin project image 012", ar: "صورة من مشروع حطين 012" },
+  },
+  {
+    src: "/assets/images/hitten013.png",
+    alt: { en: "Hittin project image 013", ar: "صورة من مشروع حطين 013" },
+  },
+  {
+    src: "/assets/images/hitten014.png",
+    alt: { en: "Hittin project image 014", ar: "صورة من مشروع حطين 014" },
+  },
+];
 function DetailIcon({ icon }) {
   if (icon === "schedule") {
     return (
@@ -272,13 +330,19 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
   }
 
   const { detail } = project;
-  const [inspirationSection, conceptSection] = detail.sections;
+  const [inspirationSection, conceptSection] = detail.sections || [];
   const conceptSecondaryImage = conceptSection?.images?.[1];
   const conceptSecondaryImageAlt =
     conceptSecondaryImage?.alt?.[language] ||
     conceptSecondaryImage?.alt?.en ||
     "";
   const isProject02 = project.slug === "project-02";
+  const isProject04 = project.slug === "project-04";
+  const hasEditorialSections = Boolean(
+    inspirationSection?.images?.[0] &&
+      inspirationSection?.images?.[1] &&
+      conceptSection?.images?.[0]
+  );
   const locationLabel = detail.location?.label?.[language] || detail.location?.label?.en || "";
   const locationValue = detail.location?.value?.[language] || detail.location?.value?.en || "";
   const workScopeLabel = detail.workScope?.label?.[language] || detail.workScope?.label?.en || "";
@@ -296,7 +360,11 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
         .map((image) => [image.src, image])
     ).values()
   );
-  const projectMosaicSource = isProject02 ? project02MosaicImages : projectGridImages;
+  const projectMosaicSource = isProject02
+    ? project02MosaicImages
+    : isProject04
+      ? project04MosaicImages
+      : projectGridImages;
   const project02GalleryImages = projectMosaicSource.map((image, index) => ({
     ...image,
     key: `${index}-${image.src}`,
@@ -598,7 +666,7 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
             </div>
           </section>
 
-          {isProject02 ? null : (
+          {hasEditorialSections ? (
             <>
             <section className="case-study-panel case-study-editorial-panel" lang={language}>
               <div className="case-study-copy-flow" dir={isArabic ? "rtl" : "ltr"} lang={language}>
@@ -674,7 +742,7 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
               </div>
             </section>
             </>
-          )}
+          ) : null}
         </div>
       </div>
     </div>
