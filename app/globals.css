@@ -318,6 +318,20 @@ html[dir="ltr"] {
     url("/assets/images/hero07.png");
 }
 
+.theme-7 {
+  --hero-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)),
+    url("/assets/images/hero08.png");
+  background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)),
+    url("/assets/images/hero08.png");
+}
+
+.theme-8 {
+  --hero-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)),
+    url("/assets/images/hero09.png");
+  background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)),
+    url("/assets/images/hero09.png");
+}
+
 /* ===== NOTE CARD BASE ===== */
 .note-card {
   position: absolute;
@@ -1168,7 +1182,14 @@ html[dir="ltr"] {
 
   .theme-6 {
     background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)),
-      url("/assets/images/hero07m.png");
+      url("/assets/images/hero08m.png");
+    background-size: auto 100%;
+    background-position: 50% 50%;
+  }
+
+  .theme-7 {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)),
+      url("/assets/images/hero09m.png");
     background-size: auto 100%;
     background-position: 50% 50%;
   }
