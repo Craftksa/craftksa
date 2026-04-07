@@ -1194,6 +1194,13 @@ html[dir="ltr"] {
     background-position: 50% 50%;
   }
 
+  .theme-8 {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)),
+      url("/assets/images/hero09m.png");
+    background-size: auto 100%;
+    background-position: 50% 50%;
+  }
+
   .hero-content {
     position: absolute;
     left: 50%;
@@ -1494,5 +1501,48 @@ html[dir="ltr"] {
   .expand-corner {
     width: 6px;
     height: 6px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 900px) {
+  .theme-0 {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)),
+      url("/assets/images/hero01M.png");
+  }
+
+  .theme-1 {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)),
+      url("/assets/images/hero02m.png");
+  }
+
+  .theme-2 {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)),
+      url("/assets/images/hero03m.png");
+  }
+
+  .theme-3 {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)),
+      url("/assets/images/hero04m.png");
+  }
+
+  .theme-4 {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)),
+      url("/assets/images/hero05m.png");
+  }
+
+  .theme-5 {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)),
+      url("/assets/images/hero06m.png");
+  }
+
+  .theme-6 {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)),
+      url("/assets/images/hero08m.png");
+  }
+
+  .theme-7,
+  .theme-8 {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)),
+      url("/assets/images/hero09m.png");
   }
 }
