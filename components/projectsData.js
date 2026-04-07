@@ -426,9 +426,9 @@ export const projects = [
       ar: "حطين ريزيدنس",
     },
     image: {
-      src: "/assets/images/project04.jpg",
-      width: 7680,
-      height: 5090,
+      src: "/assets/images/project04.png",
+      width: 1024,
+      height: 1536,
     },
     detail: {
       title: {
@@ -440,7 +440,7 @@ export const projects = [
         ar: "مشروع قصر خاص تم إدارته بالكامل من قبل كرافت، شمل تنسيق جميع الأطراف، وضبط الجودة، ومتابعة التنفيذ يوميًا لضمان تحقيق أعلى معايير الدقة في كل مرحلة.",
       },
       heroImage: {
-        src: "/assets/images/project04_01.jpg",
+        src: "/assets/images/project04.png",
         alt: {
           en: "Main hero image of Craft's luxury residential palace project",
           ar: "الصورة الرئيسية لمشروع القصر السكني الفاخر من تنفيذ كرافت",
