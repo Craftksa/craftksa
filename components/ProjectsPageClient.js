@@ -440,7 +440,12 @@ export default function ProjectsPageClient() {
               {projects.map((project, index) => {
                 const localizedTitle = project.title[language];
                 const projectCardCaption =
-                  project.slug === "project-02"
+                  project.slug === "project-01"
+                    ? {
+                        title: "Al Arid Private Palace",
+                        subtitle: "",
+                      }
+                    : project.slug === "project-02"
                     ? {
                         title: project.detail?.heroOverlay?.title?.en || "Al Malqa Private Estate",
                         subtitle:

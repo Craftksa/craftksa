@@ -7,6 +7,40 @@ import { useComponentLanguage } from "./useComponentLanguage";
 const PROJECT02_OVERVIEW_ROWS = 3;
 const PROJECT02_CARD_WIDTH = 220;
 const PROJECT02_CARD_HEIGHT = 186;
+const project01MosaicImages = [
+  {
+    src: "/assets/images/al arid01.png",
+    alt: { en: "Al Arid project image 01", ar: "صورة من مشروع العارض 01" },
+  },
+  {
+    src: "/assets/images/al arid02.png",
+    alt: { en: "Al Arid project image 02", ar: "صورة من مشروع العارض 02" },
+  },
+  {
+    src: "/assets/images/al arid03.png",
+    alt: { en: "Al Arid project image 03", ar: "صورة من مشروع العارض 03" },
+  },
+  {
+    src: "/assets/images/al arid04.png",
+    alt: { en: "Al Arid project image 04", ar: "صورة من مشروع العارض 04" },
+  },
+  {
+    src: "/assets/images/al arid05.png",
+    alt: { en: "Al Arid project image 05", ar: "صورة من مشروع العارض 05" },
+  },
+  {
+    src: "/assets/images/al arid06.png",
+    alt: { en: "Al Arid project image 06", ar: "صورة من مشروع العارض 06" },
+  },
+  {
+    src: "/assets/images/al arid07.png",
+    alt: { en: "Al Arid project image 07", ar: "صورة من مشروع العارض 07" },
+  },
+  {
+    src: "/assets/images/al arid08.png",
+    alt: { en: "Al Arid project image 08", ar: "صورة من مشروع العارض 08" },
+  },
+];
 const project02MosaicImages = [
   {
     src: "/assets/images/malqa01.jpeg",
@@ -337,6 +371,7 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
     conceptSecondaryImage?.alt?.en ||
     "";
   const isProject02 = project.slug === "project-02";
+  const isProject01 = project.slug === "project-01";
   const isProject04 = project.slug === "project-04";
   const hasEditorialSections = Boolean(
     inspirationSection?.images?.[0] &&
@@ -360,11 +395,13 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
         .map((image) => [image.src, image])
     ).values()
   );
-  const projectMosaicSource = isProject02
-    ? project02MosaicImages
-    : isProject04
-      ? project04MosaicImages
-      : projectGridImages;
+  const projectMosaicSource = isProject01
+    ? project01MosaicImages
+    : isProject02
+      ? project02MosaicImages
+      : isProject04
+        ? project04MosaicImages
+        : projectGridImages;
   const project02GalleryImages = projectMosaicSource.map((image, index) => ({
     ...image,
     key: `${index}-${image.src}`,
@@ -582,9 +619,11 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
               <h1 className="case-study-title" id="caseStudyTitle">
                 {detail.title[language]}
               </h1>
-              <p className="case-study-intro case-study-intro-primary case-study-intro-project-02">
-                {detail.intro[language]}
-              </p>
+              {detail.intro?.[language] ? (
+                <p className="case-study-intro case-study-intro-primary case-study-intro-project-02">
+                  {detail.intro[language]}
+                </p>
+              ) : null}
               {locationLabel ? (
                 <span className="case-study-section-label case-study-block-label">{locationLabel}</span>
               ) : null}
@@ -619,7 +658,7 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
                 ))}
               </div>
 
-              {detail.designers?.logos?.length ? (
+              {detail.designers ? (
                 <div
                   className="case-study-copy-flow case-study-copy-flow-designers"
                   dir={isArabic ? "rtl" : "ltr"}
@@ -628,37 +667,39 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
                   <span className="case-study-section-label case-study-block-label">
                     {designersLabel}
                   </span>
-                  <div
-                    className="case-study-designers-row"
-                    style={{
-                      display: "flex",
-                      flexWrap: "nowrap",
-                      alignItems: "center",
-                      gap: "16px",
-                    }}
-                  >
-                    {detail.designers.logos.map((logo) => (
-                      <span
-                        key={logo.src}
-                        style={{
-                          position: "relative",
-                          width: "92px",
-                          height: "92px",
-                          flex: "0 0 92px",
-                        }}
-                      >
-                        <Image
-                          src={logo.src}
-                          alt={logo.alt[language] || logo.alt.en}
-                          fill
-                          sizes="92px"
-                          style={{ objectFit: "contain" }}
-                          quality={90}
-                          loading="lazy"
-                        />
-                      </span>
-                    ))}
-                  </div>
+                  {detail.designers.logos?.length ? (
+                    <div
+                      className="case-study-designers-row"
+                      style={{
+                        display: "flex",
+                        flexWrap: "nowrap",
+                        alignItems: "center",
+                        gap: "16px",
+                      }}
+                    >
+                      {detail.designers.logos.map((logo) => (
+                        <span
+                          key={logo.src}
+                          style={{
+                            position: "relative",
+                            width: "92px",
+                            height: "92px",
+                            flex: "0 0 92px",
+                          }}
+                        >
+                          <Image
+                            src={logo.src}
+                            alt={logo.alt[language] || logo.alt.en}
+                            fill
+                            sizes="92px"
+                            style={{ objectFit: "contain" }}
+                            quality={90}
+                            loading="lazy"
+                          />
+                        </span>
+                      ))}
+                    </div>
+                  ) : null}
                 </div>
               ) : null}
             </div>

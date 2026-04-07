@@ -2,132 +2,85 @@ export const projects = [
   {
     slug: "project-01",
     title: {
-      en: "Luxury Villa",
-      ar: "فيلا فاخرة",
+      en: "Al Arid Private Palace",
+      ar: "قصر العارض الخاص",
     },
     image: {
-      src: "/assets/images/project01.jpg",
-      width: 7680,
-      height: 4785,
+      src: "/assets/images/project01.png",
+      width: 1024,
+      height: 1536,
     },
     detail: {
       title: {
-        en: "Luxury Villa",
-        ar: "فيلا فاخرة",
+        en: "Al Arid Private Palace",
+        ar: "قصر العارض الخاص",
       },
       intro: {
-        en: "A fully executed luxury residential villa that reflects Craft's precision in planning, supervision, and refined finishing within a calm architectural experience.",
-        ar: "تنفيذ متكامل لفيلا سكنية فاخرة يعكس دقة كرافت في التخطيط، الإشراف، والتشطيبات الراقية ضمن تجربة معمارية هادئة ومترفة.",
+        en: "",
+        ar: "مشروع قصر خاص تم إدارته بالكامل من قبل كرافت، شمل تنسيق جميع الأطراف، وضبط الجودة، ومتابعة التنفيذ يوميًا لضمان تحقيق أعلى معايير الدقة في كل مرحلة.",
       },
       heroImage: {
-        src: "/assets/images/project01_01.jpg",
+        src: "/assets/images/project01.png",
         alt: {
-          en: "Main hero image of Craft's luxury villa project",
-          ar: "الصورة الرئيسية لمشروع فيلا فاخرة من كرافت",
+          en: "Main hero image of Al Arid Private Palace",
+          ar: "الصورة الرئيسية لمشروع قصر العارض الخاص",
         },
+      },
+      location: {
+        label: {
+          en: "Location",
+          ar: "الموقع",
+        },
+        value: {
+          en: "Riyadh, Saudi Arabia - Al Arid",
+          ar: "المملكة العربية السعودية، الرياض - العارض",
+        },
+      },
+      workScope: {
+        label: {
+          en: "Scope of Work",
+          ar: "نطاق العمل",
+        },
+        value: {
+          en: "Project Management",
+          ar: "إدارة مشاريع",
+        },
+      },
+      infoHeading: {
+        en: "Areas",
+        ar: "المساحات",
       },
       infoItems: [
         {
-          icon: "schedule",
+          icon: "area",
           label: {
-            en: "Project Duration",
-            ar: "مدة المشروع",
+            en: "Land Area",
+            ar: "مساحة الأرض",
           },
           value: {
-            en: "Delivered according to the agreed schedule to ensure on-time completion.",
-            ar: "وفق الجدول الزمني المحدد لضمان التسليم في الوقت المحدد",
-          },
-        },
-        {
-          icon: "quality",
-          label: {
-            en: "Quality Standards",
-            ar: "معايير الجودة",
-          },
-          value: {
-            en: "Luxury finishes, premium materials, and meticulous attention to every detail.",
-            ar: "تشطيبات فاخرة، مواد عالية الجودة، واهتمام دقيق بأدق التفاصيل",
-          },
-        },
-        {
-          icon: "target",
-          label: {
-            en: "Project Goal",
-            ar: "هدف المشروع",
-          },
-          value: {
-            en: "To deliver an elegant luxury villa at the highest standards of quality, precision, and exceptional residential experience.",
-            ar: "تنفيذ فيلا فاخرة وأنيقة بأعلى معايير الجودة، مع ضمان الدقة في التنفيذ وتقديم تجربة سكنية استثنائية",
+            en: "1,500 m²",
+            ar: "1,500 م²",
           },
         },
         {
           icon: "area",
           label: {
-            en: "Total Area",
-            ar: "المساحة الإجمالية",
+            en: "Built-up Area",
+            ar: "مساحة البناء",
           },
           value: {
-            en: "704 m²",
-            ar: "704 م²",
+            en: "340 m²",
+            ar: "340 م²",
           },
         },
       ],
-      sections: [
-        {
-          id: "inspiration",
-          label: {
-            en: "Inspiration",
-            ar: "الإلهام",
-          },
-          text: {
-            en: "This project reflects Craft's commitment to excellence, where every element, from the structure to the finest finishes, is executed with the highest level of craftsmanship and luxury.",
-            ar: "يعكس هذا المشروع التزام كرافت بالتميز، حيث يتم تنفيذ كل عنصر، من الهيكل إلى أدق التشطيبات، بأعلى مستويات الحرفية والفخامة.",
-          },
-          images: [
-            {
-              src: "/assets/images/project01_02.jpg",
-              alt: {
-                en: "Architectural detail inside the luxury villa project",
-                ar: "تفاصيل معمارية داخل مشروع الفيلا الفاخرة",
-              },
-            },
-            {
-              src: "/assets/images/project01_03.jpg",
-              alt: {
-                en: "Wide execution shot of the luxury villa project",
-                ar: "لقطة واسعة لتفاصيل تنفيذ مشروع الفيلا الفاخرة",
-              },
-            },
-          ],
+      designers: {
+        label: {
+          en: "Architecture",
+          ar: "المصمم المعماري",
         },
-        {
-          id: "concept",
-          label: {
-            en: "Concept",
-            ar: "المفهوم",
-          },
-          text: {
-            en: "A contemporary residential masterpiece delivered by Craft, combining luxury and elegance with close attention to every detail. The villa balances modern design with refined finishes to create a complete living experience that brings together beauty and comfort. Through contemporary planning and practical spaces, Craft presents a residential experience that reflects our passion for excellence, precision, and high quality.",
-            ar: "تحفة سكنية حديثة من تنفيذ كرافت، تمثل مزيجًا من الفخامة والأناقة، مع اهتمام دقيق بكل التفاصيل. تجمع الفيلا بين التصميم العصري والتشطيبات الراقية، لتوفر تجربة معيشية متكاملة تجمع بين الجمال والراحة. من خلال تصميم عصري ومساحات عملية، تقدم كرافت تجربة سكنية تعكس شغفنا بالتميز، الدقة، والجودة العالية.",
-          },
-          images: [
-            {
-              src: "/assets/images/project01_04.png",
-              alt: {
-                en: "Interior execution image from the villa project",
-                ar: "صورة تنفيذية لمشهد داخلي من مشروع الفيلا",
-              },
-            },
-            {
-              src: "/assets/images/project01_05.png",
-              alt: {
-                en: "Closing image of the luxury villa project",
-                ar: "صورة ختامية لمشروع الفيلا الفاخرة",
-              },
-            },
-          ],
-        },
-      ],
+        logos: [],
+      },
     },
   },
   {
