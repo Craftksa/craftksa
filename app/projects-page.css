@@ -936,6 +936,19 @@
       .case-study-panel + .case-study-panel::before {
         content: none;
       }
+
+      .case-study-hero-panel-project-04 {
+        column-gap: clamp(18px, 1.4vw, 26px);
+      }
+
+      .case-study-hero-panel-project-04 .case-study-meta {
+        width: min(32vw, 460px);
+        max-width: 460px;
+      }
+
+      .case-study-hero-panel-project-04 .case-study-intro-project-02 {
+        max-width: 42ch;
+      }
     }
 
     @media (max-width: 900px) {

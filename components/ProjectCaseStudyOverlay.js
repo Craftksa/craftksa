@@ -573,7 +573,9 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
       >
         <div className="case-study-track" lang={language}>
           <section
-            className="case-study-panel case-study-hero-panel case-study-hero-panel-project-02"
+            className={`case-study-panel case-study-hero-panel case-study-hero-panel-project-02${
+              isProject04 ? " case-study-hero-panel-project-04" : ""
+            }`}
             lang={language}
           >
             <div className="case-study-meta" dir={isArabic ? "rtl" : "ltr"} lang={language}>
@@ -666,7 +668,7 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
             </div>
           </section>
 
-          {hasEditorialSections ? (
+          {hasEditorialSections && !isProject02 ? (
             <>
             <section className="case-study-panel case-study-editorial-panel" lang={language}>
               <div className="case-study-copy-flow" dir={isArabic ? "rtl" : "ltr"} lang={language}>
