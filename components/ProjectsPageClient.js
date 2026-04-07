@@ -446,12 +446,19 @@ export default function ProjectsPageClient() {
                         subtitle:
                           project.detail?.heroOverlay?.subtitle?.en || "Riyadh, Saudi Arabia",
                       }
+                    : project.slug === "project-04"
+                      ? {
+                          title: "hitten palace",
+                          subtitle: "",
+                        }
                     : null;
 
                 return (
                   <article
                     key={project.image.src}
-                    className={`project-card ${projectCardCaption ? "project-card-project-02" : ""}`}
+                    className={`project-card ${
+                      project.slug === "project-02" ? "project-card-project-02" : ""
+                    }`}
                     lang={language}
                     data-index={index}
                     tabIndex={0}
@@ -495,9 +502,11 @@ export default function ProjectsPageClient() {
                     {projectCardCaption ? (
                       <span className="project-card-caption" lang="en" dir="ltr">
                         <span className="project-card-caption-title">{projectCardCaption.title}</span>
-                        <span className="project-card-caption-subtitle">
-                          {projectCardCaption.subtitle}
-                        </span>
+                        {projectCardCaption.subtitle ? (
+                          <span className="project-card-caption-subtitle">
+                            {projectCardCaption.subtitle}
+                          </span>
+                        ) : null}
                       </span>
                     ) : null}
                   </article>

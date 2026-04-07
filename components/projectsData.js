@@ -422,8 +422,8 @@ export const projects = [
   {
     slug: "project-04",
     title: {
-      en: "Luxury Residential Palace",
-      ar: "قصر سكني فاخر",
+      en: "Hitten Palace",
+      ar: "قصر حطين",
     },
     image: {
       src: "/assets/images/project04.jpg",
@@ -432,12 +432,12 @@ export const projects = [
     },
     detail: {
       title: {
-        en: "Luxury Residential Palace",
-        ar: "قصر سكني فاخر",
+        en: "Hitten Palace",
+        ar: "قصر حطين",
       },
       intro: {
         en: "A luxurious and elegant residential palace executed by Craft with premium finishes, precise delivery, and an exceptional living experience defined by quality and distinction.",
-        ar: "قصر سكني فاخر وأنيق من تنفيذ كرافت، يجمع بين التشطيبات الراقية ودقة التنفيذ لتقديم تجربة سكنية استثنائية تعكس الجودة والتميز.",
+        ar: "مشروع قصر خاص تم إدارته بالكامل من قبل كرافت، شمل تنسيق جميع الأطراف، وضبط الجودة، ومتابعة التنفيذ يوميًا لضمان تحقيق أعلى معايير الدقة في كل مرحلة.",
       },
       heroImage: {
         src: "/assets/images/project04_01.jpg",

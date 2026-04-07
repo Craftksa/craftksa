@@ -949,6 +949,10 @@
       .case-study-hero-panel-project-04 .case-study-intro-project-02 {
         max-width: 42ch;
       }
+
+      .case-study-overlay.is-arabic .case-study-hero-panel-project-04 .case-study-hero-media {
+        transform: translateX(clamp(72px, 7vw, 132px));
+      }
     }
 
     @media (max-width: 900px) {
