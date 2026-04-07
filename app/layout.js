@@ -22,7 +22,6 @@ export const metadata = {
   description: "Craft website",
   icons: {
     icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
   },
 };
 
