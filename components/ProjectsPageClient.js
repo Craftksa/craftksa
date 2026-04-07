@@ -448,7 +448,7 @@ export default function ProjectsPageClient() {
                       }
                     : project.slug === "project-04"
                       ? {
-                          title: "hitten palace",
+                          title: "Hittin Residence",
                           subtitle: "",
                         }
                     : null;

@@ -422,8 +422,8 @@ export const projects = [
   {
     slug: "project-04",
     title: {
-      en: "Hitten Palace",
-      ar: "قصر حطين",
+      en: "Hittin Residence",
+      ar: "حطين ريزيدنس",
     },
     image: {
       src: "/assets/images/project04.jpg",
@@ -432,8 +432,8 @@ export const projects = [
     },
     detail: {
       title: {
-        en: "Hitten Palace",
-        ar: "قصر حطين",
+        en: "Hittin Residence",
+        ar: "حطين ريزيدنس",
       },
       intro: {
         en: "A luxurious and elegant residential palace executed by Craft with premium finishes, precise delivery, and an exceptional living experience defined by quality and distinction.",
