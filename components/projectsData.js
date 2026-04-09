@@ -152,8 +152,8 @@ export const projects = [
             ar: "مساحة الأرض",
           },
           value: {
-            en: "2,827.5 m²",
-            ar: "2,827.5 م²",
+            en: "1,050 m²",
+            ar: "1,050 م²",
           },
         },
         {
@@ -163,8 +163,8 @@ export const projects = [
             ar: "مساحة البناء",
           },
           value: {
-            en: "4,962.65 m²",
-            ar: "4,962.65 م²",
+            en: "2,350 m²",
+            ar: "2,350 م²",
           },
         },
       ],
@@ -399,6 +399,80 @@ export const projects = [
             },
           },
         ],
+      },
+    },
+  },
+  {
+    slug: "project-05",
+    title: {
+      en: "Private villa",
+      ar: "فيلا خاصة",
+    },
+    image: {
+      src: "/assets/images/project05.png",
+      width: 1024,
+      height: 1536,
+    },
+    detail: {
+      title: {
+        en: "Private villa",
+        ar: "فيلا خاصة",
+      },
+      intro: {
+        en: "",
+        ar: "",
+      },
+      preserveIntroSpace: true,
+      heroImage: {
+        src: "/assets/images/project05.png",
+        alt: {
+          en: "Main hero image of Private villa",
+          ar: "الصورة الرئيسية لمشروع فيلا خاصة",
+        },
+      },
+      location: {
+        label: {
+          en: "Location",
+          ar: "الموقع",
+        },
+        value: {
+          en: "Al Qassim - Buraidah",
+          ar: "القصيم - بريدة",
+        },
+      },
+      workScope: {
+        label: {
+          en: "Scope of Work",
+          ar: "نطاق العمل",
+        },
+        value: {
+          en: "Project Management",
+          ar: "إدارة المشاريع",
+        },
+      },
+      infoHeading: {
+        en: "Areas",
+        ar: "المساحات",
+      },
+      infoItems: [
+        {
+          icon: "area",
+          label: {
+            en: "Area",
+            ar: "المساحة",
+          },
+          value: {
+            en: "930 m²",
+            ar: "930 م²",
+          },
+        },
+      ],
+      designers: {
+        label: {
+          en: "Architecture",
+          ar: "المصمم المعماري",
+        },
+        logos: [],
       },
     },
   },

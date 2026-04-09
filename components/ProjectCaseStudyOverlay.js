@@ -223,6 +223,48 @@ const project04MosaicImages = [
     alt: { en: "Hittin project image 014", ar: "صورة من مشروع حطين 014" },
   },
 ];
+const project05MosaicImages = [
+  {
+    src: "/assets/images/VP01.png",
+    alt: { en: "Private villa image 01", ar: "صورة من مشروع الفيلا الخاصة 01" },
+  },
+  {
+    src: "/assets/images/VP02.png",
+    alt: { en: "Private villa image 02", ar: "صورة من مشروع الفيلا الخاصة 02" },
+  },
+  {
+    src: "/assets/images/PV03.png",
+    alt: { en: "Private villa image 03", ar: "صورة من مشروع الفيلا الخاصة 03" },
+  },
+  {
+    src: "/assets/images/PV04.png",
+    alt: { en: "Private villa image 04", ar: "صورة من مشروع الفيلا الخاصة 04" },
+  },
+  {
+    src: "/assets/images/PV05.png",
+    alt: { en: "Private villa image 05", ar: "صورة من مشروع الفيلا الخاصة 05" },
+  },
+  {
+    src: "/assets/images/PV06.png",
+    alt: { en: "Private villa image 06", ar: "صورة من مشروع الفيلا الخاصة 06" },
+  },
+  {
+    src: "/assets/images/PV07.png",
+    alt: { en: "Private villa image 07", ar: "صورة من مشروع الفيلا الخاصة 07" },
+  },
+  {
+    src: "/assets/images/PV8.png",
+    alt: { en: "Private villa image 08", ar: "صورة من مشروع الفيلا الخاصة 08" },
+  },
+  {
+    src: "/assets/images/PV09.jpg",
+    alt: { en: "Private villa image 09", ar: "صورة من مشروع الفيلا الخاصة 09" },
+  },
+  {
+    src: "/assets/images/PV010.png",
+    alt: { en: "Private villa image 010", ar: "صورة من مشروع الفيلا الخاصة 010" },
+  },
+];
 function DetailIcon({ icon }) {
   if (icon === "schedule") {
     return (
@@ -416,6 +458,7 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
   const isProject01 = project.slug === "project-01";
   const isProject03 = project.slug === "project-03";
   const isProject04 = project.slug === "project-04";
+  const isProject05 = project.slug === "project-05";
   const hasEditorialSections = Boolean(
     inspirationSection?.images?.[0] &&
       inspirationSection?.images?.[1] &&
@@ -446,6 +489,8 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
         ? project03MosaicImages
         : isProject04
           ? project04MosaicImages
+          : isProject05
+            ? project05MosaicImages
           : projectGridImages;
   const project02GalleryImages = projectMosaicSource.map((image, index) => ({
     ...image,
@@ -668,6 +713,11 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
                 <p className="case-study-intro case-study-intro-primary case-study-intro-project-02">
                   {detail.intro[language]}
                 </p>
+              ) : detail.preserveIntroSpace ? (
+                <div
+                  className="case-study-intro case-study-intro-primary case-study-intro-project-02 case-study-intro-spacer"
+                  aria-hidden="true"
+                />
               ) : null}
               {locationLabel ? (
                 <span className="case-study-section-label case-study-block-label">{locationLabel}</span>

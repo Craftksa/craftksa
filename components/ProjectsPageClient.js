@@ -461,6 +461,11 @@ export default function ProjectsPageClient() {
                           title: "Hittin Residence",
                           subtitle: "",
                         }
+                    : project.slug === "project-05"
+                      ? {
+                          title: "Private villa",
+                          subtitle: "",
+                        }
                     : null;
 
                 return (

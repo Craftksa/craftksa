@@ -570,6 +570,7 @@ html[dir="ltr"] {
   line-height: 1.68;
   font-weight: 400;
   letter-spacing: 0;
+  white-space: pre-line;
   opacity: 0.92;
 }
 

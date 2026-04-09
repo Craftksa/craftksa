@@ -380,6 +380,13 @@
       max-width: 48ch;
     }
 
+    .case-study-intro-spacer {
+      min-height: calc(1.62em * 2);
+      visibility: hidden;
+      pointer-events: none;
+      margin: 0;
+    }
+
     .case-study-overlay.is-english .case-study-hero-panel-project-02 .case-study-intro-project-02 {
       max-width: 64ch;
     }
