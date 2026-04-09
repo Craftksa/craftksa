@@ -238,7 +238,7 @@
 
     .case-study-close {
       position: fixed;
-      top: clamp(16px, 2vw, 28px);
+      bottom: clamp(16px, 2vw, 28px);
       left: clamp(16px, 2vw, 28px);
       width: 48px;
       height: 48px;
@@ -1038,7 +1038,7 @@
       }
 
       .case-study-close {
-        top: 14px;
+        bottom: 14px;
         left: 14px;
         width: 44px;
         height: 44px;
