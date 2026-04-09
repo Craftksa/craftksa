@@ -238,23 +238,21 @@
 
     .case-study-close {
       position: fixed;
-      bottom: clamp(16px, 2vw, 28px);
+      top: clamp(16px, 2vw, 28px);
       left: clamp(16px, 2vw, 28px);
-      width: 48px;
-      height: 48px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.025);
+      width: auto;
+      height: auto;
+      padding: 0;
+      border: none;
+      border-radius: 0;
+      background: transparent;
       color: rgba(242, 237, 228, 0.88);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       z-index: 5;
-      backdrop-filter: blur(10px);
       transition:
-        background 180ms ease,
-        border-color 180ms ease,
         color 180ms ease,
         transform 180ms ease;
     }
@@ -271,8 +269,6 @@
 
     .case-study-close:hover,
     .case-study-close:focus-visible {
-      background: rgba(255, 255, 255, 0.05);
-      border-color: rgba(255, 255, 255, 0.14);
       color: #f2ede4;
       transform: translateX(-1px);
       outline: none;
@@ -1038,10 +1034,10 @@
       }
 
       .case-study-close {
-        bottom: 14px;
+        top: 14px;
         left: 14px;
-        width: 44px;
-        height: 44px;
+        width: auto;
+        height: auto;
       }
 
       .case-study-lang-toggle {
