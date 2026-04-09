@@ -6,7 +6,7 @@ export const projects = [
       ar: "قصر العارض الخاص",
     },
     image: {
-      src: "/assets/images/project01.png",
+      src: "/assets/images/project01.webp",
       width: 1024,
       height: 1536,
     },
@@ -20,7 +20,7 @@ export const projects = [
         ar: "مشروع قصر خاص تم إدارته بالكامل من قبل كرافت، شمل تنسيق جميع الأطراف، وضبط الجودة، ومتابعة التنفيذ يوميًا لضمان تحقيق أعلى معايير الدقة في كل مرحلة.",
       },
       heroImage: {
-        src: "/assets/images/project01.png",
+        src: "/assets/images/project01.webp",
         alt: {
           en: "Main hero image of AL Aarid Private Palace",
           ar: "الصورة الرئيسية لمشروع قصر العارض الخاص",
@@ -90,7 +90,7 @@ export const projects = [
       ar: "قصر الملقا الخاص",
     },
     image: {
-      src: "/assets/images/project02.png",
+      src: "/assets/images/project02.webp",
       width: 7680,
       height: 5114,
     },
@@ -124,7 +124,7 @@ export const projects = [
         },
       },
       heroImage: {
-        src: "/assets/images/project02.png",
+        src: "/assets/images/project02.webp",
         alt: {
           en: "Main hero image of Al Malqa Private Estate",
           ar: "الصورة الرئيسية لمشروع فيلا سكنية فاخرة في حي الملقا",
@@ -181,14 +181,14 @@ export const projects = [
           },
           images: [
             {
-              src: "/assets/images/project02_02.png",
+              src: "/assets/images/project02_02.webp",
               alt: {
                 en: "Architectural view from the luxury residential villa project",
                 ar: "مشهد معماري من مشروع الفيلا السكنية الفاخرة",
               },
             },
             {
-              src: "/assets/images/project02_03.png",
+              src: "/assets/images/project02_03.webp",
               alt: {
                 en: "Execution detail from the luxury residential villa project",
                 ar: "تفصيل تنفيذي من مشروع الفيلا السكنية الفاخرة",
@@ -208,14 +208,14 @@ export const projects = [
           },
           images: [
             {
-              src: "/assets/images/project02_01.png",
+              src: "/assets/images/project02_01.webp",
               alt: {
                 en: "Interior view from the luxury residential villa project",
                 ar: "مشهد داخلي من مشروع الفيلا السكنية الفاخرة",
               },
             },
             {
-              src: "/assets/images/project02_02.png",
+              src: "/assets/images/project02_02.webp",
               alt: {
                 en: "Closing visual from the luxury residential villa project",
                 ar: "صورة ختامية من مشروع الفيلا السكنية الفاخرة",
@@ -248,7 +248,7 @@ export const projects = [
       ar: "ذا جيست ريزيدنس",
     },
     image: {
-      src: "/assets/images/project03.png",
+      src: "/assets/images/project03.webp",
       width: 1024,
       height: 1024,
     },
@@ -262,7 +262,7 @@ export const projects = [
         ar: "قصر عصري فاخر من تنفيذ كرافت، يجمع بين دقة التنفيذ والمواد الفاخرة والتشطيبات الراقية ليقدم تجربة سكنية استثنائية تعكس الأناقة والتميز.",
       },
       heroImage: {
-        src: "/assets/images/project03.png",
+        src: "/assets/images/project03.webp",
         alt: {
           en: "Main hero image of The Guest Residence",
           ar: "الصورة الرئيسية لمشروع ذا جيست ريزيدنس",
@@ -332,7 +332,7 @@ export const projects = [
       ar: "حطين ريزيدنس",
     },
     image: {
-      src: "/assets/images/project04.png",
+      src: "/assets/images/project04.webp",
       width: 1024,
       height: 1536,
     },
@@ -346,7 +346,7 @@ export const projects = [
         ar: "مشروع قصر خاص تم إدارته بالكامل من قبل كرافت، شمل تنسيق جميع الأطراف، وضبط الجودة، ومتابعة التنفيذ يوميًا لضمان تحقيق أعلى معايير الدقة في كل مرحلة.",
       },
       heroImage: {
-        src: "/assets/images/project04.png",
+        src: "/assets/images/project04.webp",
         alt: {
           en: "Main hero image of Craft's luxury residential palace project",
           ar: "الصورة الرئيسية لمشروع القصر السكني الفاخر من تنفيذ كرافت",
@@ -409,7 +409,7 @@ export const projects = [
       ar: "فيلا خاصة",
     },
     image: {
-      src: "/assets/images/project05.png",
+      src: "/assets/images/project05.webp",
       width: 1024,
       height: 1536,
     },
@@ -424,7 +424,7 @@ export const projects = [
       },
       preserveIntroSpace: true,
       heroImage: {
-        src: "/assets/images/project05.png",
+        src: "/assets/images/project05.webp",
         alt: {
           en: "Main hero image of Private villa",
           ar: "الصورة الرئيسية لمشروع فيلا خاصة",

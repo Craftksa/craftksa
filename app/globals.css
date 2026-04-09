@@ -800,16 +800,10 @@ html[dir="ltr"] {
 /* ===== LOGO ===== */
 .logo-frame {
   position: absolute;
-  top: var(--logo-edge-gap);
-  left: var(--logo-edge-gap);
-  width: calc(var(--logo-size) * 0.402);
-  height: calc(var(--logo-size) * 0.245);
-  overflow: hidden;
-  z-index: 10;
-  pointer-events: auto;
-  display: block;
-  cursor: pointer;
-  text-decoration: none;
+  top: 24px;
+  left: 24px;
+  z-index: 100;
+  width: 180px;
 }
 
 .logo-frame:focus-visible {
@@ -818,13 +812,9 @@ html[dir="ltr"] {
 }
 
 .logo {
-  position: absolute;
-  top: calc(var(--logo-size) * -0.315);
-  left: calc(var(--logo-size) * -0.299);
-  width: var(--logo-size);
-  max-width: none;
+  width: 100%;
   height: auto;
-  display: block;
+  object-fit: contain;
 }
 
 
