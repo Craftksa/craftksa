@@ -800,8 +800,8 @@ html[dir="ltr"] {
 /* ===== LOGO ===== */
 .logo-frame {
   position: absolute;
-  top: 8px;
-  left: 8px;
+  top: 6px;
+  left: 6px;
   z-index: 120;
   width: 115px;
 }
@@ -1077,8 +1077,8 @@ html[dir="ltr"] {
 /* ===== MOBILE ===== */
 @media (max-width: 768px) {
   .logo-frame {
-    top: 10px;
-    left: 10px;
+    top: 6px;
+    left: 6px;
     width: 90px;
   }
 
