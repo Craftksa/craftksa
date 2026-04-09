@@ -476,6 +476,8 @@ html[dir="ltr"] {
 .about-card {
   top: 110px;
   left: 324px;
+  height: auto;
+  min-height: 0;
 }
 
 .about-card.is-expanded {
