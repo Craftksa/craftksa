@@ -800,11 +800,11 @@ html[dir="ltr"] {
 /* ===== LOGO ===== */
 .logo-frame {
   position: absolute;
-  top: 0.5cm;
-  left: 0.5cm;
+  top: 2mm;
+  left: 2mm;
   z-index: 100;
-  width: 117px;
-  height: 71px;
+  width: 150px;
+  height: 91px;
   display: block;
   text-decoration: none;
 }
