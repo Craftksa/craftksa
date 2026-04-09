@@ -9,9 +9,9 @@ export default function SiteLogo() {
         src={logoImage}
         className="logo"
         alt="Craft logo"
-        width={logoImage.width}
-        height={logoImage.height}
-        sizes="(max-width: 768px) 150px, 220px"
+        width={220}
+        height={110}
+        sizes="(max-width: 768px) 90px, 115px"
         priority
       />
     </Link>
