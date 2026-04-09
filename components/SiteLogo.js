@@ -11,7 +11,7 @@ export default function SiteLogo() {
         alt="Craft logo"
         width={logoImage.width}
         height={logoImage.height}
-        sizes="(max-width: 768px) 62px, 117px"
+        sizes="180px"
         priority
       />
     </Link>
