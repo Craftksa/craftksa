@@ -1392,8 +1392,11 @@ html[dir="ltr"] {
   }
 
   .about-card .note-body.expanded {
-    max-height: 27svh;
+    max-height: 40svh;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    overscroll-behavior: contain;
   }
 
   .blog-card .note-body.collapsed {
