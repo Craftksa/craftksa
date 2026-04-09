@@ -800,13 +800,10 @@ html[dir="ltr"] {
 /* ===== LOGO ===== */
 .logo-frame {
   position: absolute;
-  top: 2mm;
-  left: 2mm;
-  z-index: 100;
-  width: 150px;
-  height: 91px;
-  display: block;
-  text-decoration: none;
+  top: 16px;
+  left: 16px;
+  z-index: 999;
+  width: 220px;
 }
 
 .logo-frame:focus-visible {
@@ -816,9 +813,10 @@ html[dir="ltr"] {
 
 .logo {
   width: 100%;
-  height: 100%;
+  height: auto;
   object-fit: contain;
-  display: block;
+  filter: drop-shadow(0 6px 18px rgba(0,0,0,0.45))
+          drop-shadow(0 0 12px rgba(255,255,255,0.15));
 }
 
 
