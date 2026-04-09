@@ -800,10 +800,10 @@ html[dir="ltr"] {
 /* ===== LOGO ===== */
 .logo-frame {
   position: absolute;
-  top: 2mm;
-  left: 2mm;
-  z-index: 999;
-  width: 220px;
+  top: 24px;
+  left: 24px;
+  z-index: 120;
+  width: 115px;
 }
 
 .logo-frame:focus-visible {
@@ -815,8 +815,7 @@ html[dir="ltr"] {
   width: 100%;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 6px 18px rgba(0,0,0,0.45))
-          drop-shadow(0 0 12px rgba(255,255,255,0.15));
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.25));
 }
 
 
@@ -1077,6 +1076,12 @@ html[dir="ltr"] {
 
 /* ===== MOBILE ===== */
 @media (max-width: 768px) {
+  .logo-frame {
+    top: 18px;
+    left: 18px;
+    width: 90px;
+  }
+
   :root {
     --logo-edge-gap: 0.5cm;
     --logo-size: 155px;
