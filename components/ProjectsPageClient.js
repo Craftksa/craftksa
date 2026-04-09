@@ -442,7 +442,7 @@ export default function ProjectsPageClient() {
                 const projectCardCaption =
                   project.slug === "project-01"
                     ? {
-                        title: "Al Arid Private Palace",
+                        title: "AL Aarid Private Palace",
                         subtitle: "",
                       }
                     : project.slug === "project-02"
@@ -509,9 +509,10 @@ export default function ProjectsPageClient() {
                       alt={localizedTitle}
                       width={project.image.width}
                       height={project.image.height}
-                      sizes="(max-width: 900px) 258px, 452px"
-                      quality={86}
+                      sizes="(max-width: 900px) 60vw, 452px"
+                      quality={75}
                       priority={index === 0}
+                      fetchPriority={index === 0 ? "high" : "auto"}
                       loading={index === 0 ? "eager" : "lazy"}
                     />
                     {projectCardCaption ? (

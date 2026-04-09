@@ -2,7 +2,7 @@ export const projects = [
   {
     slug: "project-01",
     title: {
-      en: "Al Arid Private Palace",
+      en: "AL Aarid Private Palace",
       ar: "قصر العارض الخاص",
     },
     image: {
@@ -12,7 +12,7 @@ export const projects = [
     },
     detail: {
       title: {
-        en: "Al Arid Private Palace",
+        en: "AL Aarid Private Palace",
         ar: "قصر العارض الخاص",
       },
       intro: {
@@ -22,7 +22,7 @@ export const projects = [
       heroImage: {
         src: "/assets/images/project01.png",
         alt: {
-          en: "Main hero image of Al Arid Private Palace",
+          en: "Main hero image of AL Aarid Private Palace",
           ar: "الصورة الرئيسية لمشروع قصر العارض الخاص",
         },
       },
@@ -32,7 +32,7 @@ export const projects = [
           ar: "الموقع",
         },
         value: {
-          en: "Riyadh, Saudi Arabia - Al Arid",
+          en: "Riyadh, Saudi Arabia - AL Aarid",
           ar: "المملكة العربية السعودية، الرياض - العارض",
         },
       },

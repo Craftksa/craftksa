@@ -10,35 +10,35 @@ const PROJECT02_CARD_HEIGHT = 186;
 const project01MosaicImages = [
   {
     src: "/assets/images/al arid01.png",
-    alt: { en: "Al Arid project image 01", ar: "صورة من مشروع العارض 01" },
+    alt: { en: "AL Aarid project image 01", ar: "صورة من مشروع العارض 01" },
   },
   {
     src: "/assets/images/al arid02.png",
-    alt: { en: "Al Arid project image 02", ar: "صورة من مشروع العارض 02" },
+    alt: { en: "AL Aarid project image 02", ar: "صورة من مشروع العارض 02" },
   },
   {
     src: "/assets/images/al arid03.png",
-    alt: { en: "Al Arid project image 03", ar: "صورة من مشروع العارض 03" },
+    alt: { en: "AL Aarid project image 03", ar: "صورة من مشروع العارض 03" },
   },
   {
     src: "/assets/images/al arid04.png",
-    alt: { en: "Al Arid project image 04", ar: "صورة من مشروع العارض 04" },
+    alt: { en: "AL Aarid project image 04", ar: "صورة من مشروع العارض 04" },
   },
   {
     src: "/assets/images/al arid05.png",
-    alt: { en: "Al Arid project image 05", ar: "صورة من مشروع العارض 05" },
+    alt: { en: "AL Aarid project image 05", ar: "صورة من مشروع العارض 05" },
   },
   {
     src: "/assets/images/al arid06.png",
-    alt: { en: "Al Arid project image 06", ar: "صورة من مشروع العارض 06" },
+    alt: { en: "AL Aarid project image 06", ar: "صورة من مشروع العارض 06" },
   },
   {
     src: "/assets/images/al arid07.png",
-    alt: { en: "Al Arid project image 07", ar: "صورة من مشروع العارض 07" },
+    alt: { en: "AL Aarid project image 07", ar: "صورة من مشروع العارض 07" },
   },
   {
     src: "/assets/images/al arid08.png",
-    alt: { en: "Al Arid project image 08", ar: "صورة من مشروع العارض 08" },
+    alt: { en: "AL Aarid project image 08", ar: "صورة من مشروع العارض 08" },
   },
 ];
 const project02MosaicImages = [
@@ -173,10 +173,6 @@ const project04MosaicImages = [
   {
     src: "/assets/images/hitten02.png",
     alt: { en: "Hittin project image 02", ar: "صورة من مشروع حطين 02" },
-  },
-  {
-    src: "/assets/images/hitten03.png",
-    alt: { en: "Hittin project image 03", ar: "صورة من مشروع حطين 03" },
   },
   {
     src: "/assets/images/hitten04.png",
