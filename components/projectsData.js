@@ -476,4 +476,89 @@ export const projects = [
       },
     },
   },
+  {
+    slug: "project-06",
+    title: {
+      en: "Qassim Private Residence",
+      ar: "سكن القصيم الخاص",
+    },
+    image: {
+      src: "/assets/images/project06.png",
+      width: 1024,
+      height: 1536,
+    },
+    detail: {
+      title: {
+        en: "Qassim Private Residence",
+        ar: "سكن القصيم الخاص",
+      },
+      intro: {
+        en: "",
+        ar: "",
+      },
+      preserveIntroSpace: true,
+      heroImage: {
+        src: "/assets/images/project06.png",
+        alt: {
+          en: "Main hero image of Qassim Private Residence",
+          ar: "الصورة الرئيسية لمشروع سكن القصيم الخاص",
+        },
+      },
+      location: {
+        label: {
+          en: "Location",
+          ar: "الموقع",
+        },
+        value: {
+          en: "Al Qassim - Buraidah",
+          ar: "القصيم - بريدة",
+        },
+      },
+      workScope: {
+        label: {
+          en: "Scope of Work",
+          ar: "نطاق العمل",
+        },
+        value: {
+          en: "Project Management",
+          ar: "إدارة المشاريع",
+        },
+      },
+      infoHeading: {
+        en: "Areas",
+        ar: "المساحات",
+      },
+      infoItems: [
+        {
+          icon: "area",
+          label: {
+            en: "Land Area",
+            ar: "مساحة الأرض",
+          },
+          value: {
+            en: "23,000 m²",
+            ar: "23,000 م²",
+          },
+        },
+        {
+          icon: "area",
+          label: {
+            en: "Built-up Area",
+            ar: "مساحة البناء",
+          },
+          value: {
+            en: "8,480 m²",
+            ar: "8,480 م²",
+          },
+        },
+      ],
+      designers: {
+        label: {
+          en: "Architecture",
+          ar: "المصمم المعماري",
+        },
+        logos: [],
+      },
+    },
+  },
 ];

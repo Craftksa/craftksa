@@ -466,6 +466,11 @@ export default function ProjectsPageClient() {
                           title: "Private villa",
                           subtitle: "",
                         }
+                    : project.slug === "project-06"
+                      ? {
+                          title: "Qassim Private Residence",
+                          subtitle: "",
+                        }
                     : null;
 
                 return (

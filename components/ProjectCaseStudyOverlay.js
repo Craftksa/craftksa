@@ -261,6 +261,36 @@ const project05MosaicImages = [
     alt: { en: "Private villa image 010", ar: "صورة من مشروع الفيلا الخاصة 010" },
   },
 ];
+const project06MosaicImages = [
+  {
+    src: "/assets/images/p0601.png",
+    alt: { en: "Qassim Private Residence image 01", ar: "صورة من مشروع سكن القصيم الخاص 01" },
+  },
+  {
+    src: "/assets/images/p0602.png",
+    alt: { en: "Qassim Private Residence image 02", ar: "صورة من مشروع سكن القصيم الخاص 02" },
+  },
+  {
+    src: "/assets/images/p0603.png",
+    alt: { en: "Qassim Private Residence image 03", ar: "صورة من مشروع سكن القصيم الخاص 03" },
+  },
+  {
+    src: "/assets/images/p0604.png",
+    alt: { en: "Qassim Private Residence image 04", ar: "صورة من مشروع سكن القصيم الخاص 04" },
+  },
+  {
+    src: "/assets/images/p0605.png",
+    alt: { en: "Qassim Private Residence image 05", ar: "صورة من مشروع سكن القصيم الخاص 05" },
+  },
+  {
+    src: "/assets/images/p0606.png",
+    alt: { en: "Qassim Private Residence image 06", ar: "صورة من مشروع سكن القصيم الخاص 06" },
+  },
+  {
+    src: "/assets/images/p0607.png",
+    alt: { en: "Qassim Private Residence image 07", ar: "صورة من مشروع سكن القصيم الخاص 07" },
+  },
+];
 function DetailIcon({ icon }) {
   if (icon === "schedule") {
     return (
@@ -455,6 +485,7 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
   const isProject03 = project.slug === "project-03";
   const isProject04 = project.slug === "project-04";
   const isProject05 = project.slug === "project-05";
+  const isProject06 = project.slug === "project-06";
   const hasEditorialSections = Boolean(
     inspirationSection?.images?.[0] &&
       inspirationSection?.images?.[1] &&
@@ -487,6 +518,8 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
           ? project04MosaicImages
           : isProject05
             ? project05MosaicImages
+            : isProject06
+              ? project06MosaicImages
           : projectGridImages;
   const project02GalleryImages = projectMosaicSource.map((image, index) => ({
     ...image,
