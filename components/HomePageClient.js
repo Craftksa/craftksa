@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { getBlogEntries } from "../lib/blogEntries";
 import { useComponentLanguage } from "./useComponentLanguage";
 import PremiumIntroCta from "./PremiumIntroCta";
@@ -9,9 +9,6 @@ import SiteLogo from "./SiteLogo";
 import { homeContent } from "../lib/siteTranslations";
 
 const HERO_CARDS_REVEAL_DELAY_MS = 3000;
-const CONTROL_TOOLTIP_DISPLAY_MS = 8000;
-const CONTROL_TOOLTIP_SESSION_KEY = "craft-home-control-tooltips-shown";
-
 function setCardPosition(hero, card, left, top) {
   if (!hero || !card || card.offsetParent === null) return;
 
@@ -234,9 +231,7 @@ export default function HomePageClient() {
   const [areHeroCardsVisible, setAreHeroCardsVisible] = useState(false);
   const [isAboutExpanded, setIsAboutExpanded] = useState(false);
   const [hasActivatedReorderIcon, setHasActivatedReorderIcon] = useState(false);
-  const [activeControlTooltip, setActiveControlTooltip] = useState(null);
   const isReorderIconSpread = hasActivatedReorderIcon;
-  const controlTooltipRef = useRef(null);
 
   const heroCardsRevealStyle = useMemo(
     () => ({
@@ -328,12 +323,8 @@ export default function HomePageClient() {
       "theme-7",
       "theme-8",
     ];
-    const fixedFirstTheme = shouldUseMobileThemeSet ? "theme-6" : "theme-0";
     const availableThemes = shouldUseMobileThemeSet ? mobileThemes : desktopThemes;
-    const themes = [
-      fixedFirstTheme,
-      ...shuffleArray(availableThemes.filter((themeName) => themeName !== fixedFirstTheme)),
-    ];
+    const themes = shuffleArray(availableThemes);
     let currentTheme = 0;
     let isDraggingCard = false;
     let isTouchInsideCardBody = false;
@@ -719,7 +710,7 @@ export default function HomePageClient() {
         menuCard.style.display = displayValue;
 
         if (cardsVisible) {
-          if (hasSpreadCards) {
+          if (hasSpreadCards || isMobileViewport()) {
             applyCardOrderLayout();
             return;
           }
@@ -756,15 +747,7 @@ export default function HomePageClient() {
     window.addEventListener(
       "load",
       () => {
-        keepAllCardsInBounds();
-      },
-      { signal }
-    );
-
-    window.addEventListener(
-      "resize",
-      () => {
-        if (hasSpreadCards) {
+        if (isMobileViewport()) {
           applyCardOrderLayout();
           return;
         }
@@ -774,7 +757,24 @@ export default function HomePageClient() {
       { signal }
     );
 
-    keepAllCardsInBounds();
+    window.addEventListener(
+      "resize",
+      () => {
+        if (hasSpreadCards || isMobileViewport()) {
+          applyCardOrderLayout();
+          return;
+        }
+
+        keepAllCardsInBounds();
+      },
+      { signal }
+    );
+
+    if (isMobileViewport()) {
+      applyCardOrderLayout();
+    } else {
+      keepAllCardsInBounds();
+    }
 
     return () => {
       controller.abort();
@@ -790,63 +790,6 @@ export default function HomePageClient() {
       window.clearTimeout(revealTimer);
     };
   }, []);
-
-  useEffect(() => {
-    if (!areHeroCardsVisible) {
-      return undefined;
-    }
-
-    if (window.sessionStorage.getItem(CONTROL_TOOLTIP_SESSION_KEY) === "1") {
-      return undefined;
-    }
-
-    window.sessionStorage.setItem(CONTROL_TOOLTIP_SESSION_KEY, "1");
-    setActiveControlTooltip("reorder");
-
-    const toggleTimer = window.setTimeout(() => {
-      setActiveControlTooltip("toggle");
-    }, CONTROL_TOOLTIP_DISPLAY_MS);
-    const clearTimer = window.setTimeout(() => {
-      setActiveControlTooltip(null);
-    }, CONTROL_TOOLTIP_DISPLAY_MS * 2);
-
-    return () => {
-      window.clearTimeout(toggleTimer);
-      window.clearTimeout(clearTimer);
-    };
-  }, [areHeroCardsVisible]);
-
-  useEffect(() => {
-    if (!activeControlTooltip) {
-      return undefined;
-    }
-
-    let frameId = 0;
-
-    const syncTooltipPosition = () => {
-      const tooltipNode = controlTooltipRef.current;
-      const hero = document.getElementById("hero");
-      const targetButton = document.getElementById(
-        activeControlTooltip === "reorder" ? "reorderCardsBtn" : "toggleCardsBtn"
-      );
-
-      if (tooltipNode && hero && targetButton) {
-        const heroRect = hero.getBoundingClientRect();
-        const targetRect = targetButton.getBoundingClientRect();
-
-        tooltipNode.style.left = `${targetRect.left - heroRect.left + targetRect.width / 2}px`;
-        tooltipNode.style.top = `${targetRect.top - heroRect.top}px`;
-      }
-
-      frameId = window.requestAnimationFrame(syncTooltipPosition);
-    };
-
-    syncTooltipPosition();
-
-    return () => {
-      window.cancelAnimationFrame(frameId);
-    };
-  }, [activeControlTooltip]);
 
   useEffect(() => {
     const hero = document.getElementById("hero");
@@ -1156,22 +1099,6 @@ export default function HomePageClient() {
         </div>
       </div>
 
-      {activeControlTooltip ? (
-        <div className="control-tooltip-layer" aria-hidden="true">
-          <div
-            key={activeControlTooltip}
-            ref={controlTooltipRef}
-            className="control-tooltip-anchor"
-          >
-            <span className="control-tooltip-label">
-              <span className="control-tooltip-text">
-                {activeControlTooltip === "reorder" ? "رتب العناصر" : "اخفاء العناصر"}
-              </span>
-              <span className="control-tooltip-line"></span>
-            </span>
-          </div>
-        </div>
-      ) : null}
     </section>
   );
 }
