@@ -337,6 +337,40 @@ const project07MosaicImages = [
     alt: { en: "Qassim palace image 11", ar: "صورة من مشروع قصر القصيم 11" },
   },
 ];
+const project08MosaicImages = [
+  {
+    src: "/assets/images/p0801.png",
+    alt: { en: "Private villa image 01", ar: "صورة من مشروع الفيلا الخاصة 01" },
+  },
+  {
+    src: "/assets/images/p0802.png",
+    alt: { en: "Private villa image 02", ar: "صورة من مشروع الفيلا الخاصة 02" },
+  },
+  {
+    src: "/assets/images/p0803.png",
+    alt: { en: "Private villa image 03", ar: "صورة من مشروع الفيلا الخاصة 03" },
+  },
+  {
+    src: "/assets/images/p0804.png",
+    alt: { en: "Private villa image 04", ar: "صورة من مشروع الفيلا الخاصة 04" },
+  },
+  {
+    src: "/assets/images/p0805.png",
+    alt: { en: "Private villa image 05", ar: "صورة من مشروع الفيلا الخاصة 05" },
+  },
+  {
+    src: "/assets/images/p0806.png",
+    alt: { en: "Private villa image 06", ar: "صورة من مشروع الفيلا الخاصة 06" },
+  },
+  {
+    src: "/assets/images/p0807.png",
+    alt: { en: "Private villa image 07", ar: "صورة من مشروع الفيلا الخاصة 07" },
+  },
+  {
+    src: "/assets/images/p0808.png",
+    alt: { en: "Private villa image 08", ar: "صورة من مشروع الفيلا الخاصة 08" },
+  },
+];
 function DetailIcon({ icon }) {
   if (icon === "schedule") {
     return (
@@ -533,6 +567,7 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
   const isProject05 = project.slug === "project-05";
   const isProject06 = project.slug === "project-06";
   const isProject07 = project.slug === "project-07";
+  const isProject08 = project.slug === "project-08";
   const hasEditorialSections = Boolean(
     inspirationSection?.images?.[0] &&
       inspirationSection?.images?.[1] &&
@@ -569,6 +604,8 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
               ? project06MosaicImages
               : isProject07
                 ? project07MosaicImages
+                : isProject08
+                  ? project08MosaicImages
                 : projectGridImages;
   const project02GalleryImages = projectMosaicSource.map((image, index) => ({
     ...image,
