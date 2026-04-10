@@ -561,4 +561,78 @@ export const projects = [
       },
     },
   },
+  {
+    slug: "project-07",
+    title: {
+      en: "Qassim palace",
+      ar: "قصر القصيم",
+    },
+    image: {
+      src: "/assets/images/project07.png",
+      width: 1024,
+      height: 1536,
+    },
+    detail: {
+      title: {
+        en: "Qassim palace",
+        ar: "قصر القصيم",
+      },
+      intro: {
+        en: "",
+        ar: "",
+      },
+      preserveIntroSpace: true,
+      heroImage: {
+        src: "/assets/images/project07.png",
+        alt: {
+          en: "Main hero image of Qassim palace",
+          ar: "الصورة الرئيسية لمشروع قصر القصيم",
+        },
+      },
+      location: {
+        label: {
+          en: "Location",
+          ar: "الموقع",
+        },
+        value: {
+          en: "Al Qassim",
+          ar: "القصيم",
+        },
+      },
+      workScope: {
+        label: {
+          en: "Scope of Work",
+          ar: "نطاق العمل",
+        },
+        value: {
+          en: "Project Management",
+          ar: "إدارة المشاريع",
+        },
+      },
+      infoHeading: {
+        en: "Areas",
+        ar: "المساحات",
+      },
+      infoItems: [
+        {
+          icon: "area",
+          label: {
+            en: "Area",
+            ar: "المساحة",
+          },
+          value: {
+            en: "1,180 m²",
+            ar: "1,180 م²",
+          },
+        },
+      ],
+      designers: {
+        label: {
+          en: "Architecture",
+          ar: "المصمم المعماري",
+        },
+        logos: [],
+      },
+    },
+  },
 ];

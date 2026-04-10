@@ -471,6 +471,11 @@ export default function ProjectsPageClient() {
                           title: "Qassim Private Residence",
                           subtitle: "",
                         }
+                    : project.slug === "project-07"
+                      ? {
+                          title: "Qassim palace",
+                          subtitle: "",
+                        }
                     : null;
 
                 return (

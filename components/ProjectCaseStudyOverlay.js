@@ -291,6 +291,52 @@ const project06MosaicImages = [
     alt: { en: "Qassim Private Residence image 07", ar: "صورة من مشروع سكن القصيم الخاص 07" },
   },
 ];
+const project07MosaicImages = [
+  {
+    src: "/assets/images/p0701.png",
+    alt: { en: "Qassim palace image 01", ar: "صورة من مشروع قصر القصيم 01" },
+  },
+  {
+    src: "/assets/images/P0702.png",
+    alt: { en: "Qassim palace image 02", ar: "صورة من مشروع قصر القصيم 02" },
+  },
+  {
+    src: "/assets/images/P0703.png",
+    alt: { en: "Qassim palace image 03", ar: "صورة من مشروع قصر القصيم 03" },
+  },
+  {
+    src: "/assets/images/P0704.png",
+    alt: { en: "Qassim palace image 04", ar: "صورة من مشروع قصر القصيم 04" },
+  },
+  {
+    src: "/assets/images/P0705.png",
+    alt: { en: "Qassim palace image 05", ar: "صورة من مشروع قصر القصيم 05" },
+  },
+  {
+    src: "/assets/images/P0706.png",
+    alt: { en: "Qassim palace image 06", ar: "صورة من مشروع قصر القصيم 06" },
+  },
+  {
+    src: "/assets/images/P0707.png",
+    alt: { en: "Qassim palace image 07", ar: "صورة من مشروع قصر القصيم 07" },
+  },
+  {
+    src: "/assets/images/P0708.png",
+    alt: { en: "Qassim palace image 08", ar: "صورة من مشروع قصر القصيم 08" },
+  },
+  {
+    src: "/assets/images/P0709.png",
+    alt: { en: "Qassim palace image 09", ar: "صورة من مشروع قصر القصيم 09" },
+  },
+  {
+    src: "/assets/images/P0710.png",
+    alt: { en: "Qassim palace image 10", ar: "صورة من مشروع قصر القصيم 10" },
+  },
+  {
+    src: "/assets/images/P0711.png",
+    alt: { en: "Qassim palace image 11", ar: "صورة من مشروع قصر القصيم 11" },
+  },
+];
 function DetailIcon({ icon }) {
   if (icon === "schedule") {
     return (
@@ -486,6 +532,7 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
   const isProject04 = project.slug === "project-04";
   const isProject05 = project.slug === "project-05";
   const isProject06 = project.slug === "project-06";
+  const isProject07 = project.slug === "project-07";
   const hasEditorialSections = Boolean(
     inspirationSection?.images?.[0] &&
       inspirationSection?.images?.[1] &&
@@ -520,7 +567,9 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
             ? project05MosaicImages
             : isProject06
               ? project06MosaicImages
-          : projectGridImages;
+              : isProject07
+                ? project07MosaicImages
+                : projectGridImages;
   const project02GalleryImages = projectMosaicSource.map((image, index) => ({
     ...image,
     key: `${index}-${image.src}`,
@@ -558,6 +607,13 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
     : showNextProject02Image;
   const project02LeftArrowLabel = isArabic ? "الصورة التالية" : "Previous image";
   const project02RightArrowLabel = isArabic ? "الصورة السابقة" : "Next image";
+  const heroPanelClassName = `case-study-panel case-study-hero-panel${
+    isProject02 ? " case-study-hero-panel-project-02" : ""
+  }${isProject04 ? " case-study-hero-panel-project-04" : ""}`;
+  const introClassName = `case-study-intro case-study-intro-primary${
+    isProject02 ? " case-study-intro-project-02" : ""
+  }`;
+  const introSpacerClassName = `${introClassName} case-study-intro-spacer`;
 
   useEffect(() => {
     if (!activeImageId) {
@@ -728,25 +784,17 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
         lang={language}
       >
         <div className="case-study-track" lang={language}>
-          <section
-            className={`case-study-panel case-study-hero-panel case-study-hero-panel-project-02${
-              isProject04 ? " case-study-hero-panel-project-04" : ""
-            }`}
-            lang={language}
-          >
+          <section className={heroPanelClassName} lang={language}>
             <div className="case-study-meta" dir={isArabic ? "rtl" : "ltr"} lang={language}>
               <h1 className="case-study-title" id="caseStudyTitle">
                 {detail.title[language]}
               </h1>
               {detail.intro?.[language] ? (
-                <p className="case-study-intro case-study-intro-primary case-study-intro-project-02">
+                <p className={introClassName}>
                   {detail.intro[language]}
                 </p>
               ) : detail.preserveIntroSpace ? (
-                <div
-                  className="case-study-intro case-study-intro-primary case-study-intro-project-02 case-study-intro-spacer"
-                  aria-hidden="true"
-                />
+                <div className={introSpacerClassName} aria-hidden="true" />
               ) : null}
               {locationLabel ? (
                 <span className="case-study-section-label case-study-block-label">{locationLabel}</span>
