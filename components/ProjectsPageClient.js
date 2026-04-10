@@ -481,11 +481,16 @@ export default function ProjectsPageClient() {
                           title: "Private villa",
                           subtitle: "",
                         }
+                    : project.slug === "project-09"
+                      ? {
+                          title: "Private villa",
+                          subtitle: "",
+                        }
                     : null;
 
                 return (
                   <article
-                    key={project.image.src}
+                    key={project.slug}
                     className={`project-card ${
                       project.slug === "project-02" ? "project-card-project-02" : ""
                     }`}
@@ -518,18 +523,20 @@ export default function ProjectsPageClient() {
                       }
                     }}
                   >
-                    <Image
-                      className="project-card-image"
-                      src={project.image}
-                      alt={localizedTitle}
-                      width={project.image.width}
-                      height={project.image.height}
-                      sizes="(max-width: 900px) 60vw, 452px"
-                      quality={75}
-                      priority={index === 0}
-                      fetchPriority={index === 0 ? "high" : "auto"}
-                      loading={index === 0 ? "eager" : "lazy"}
-                    />
+                    {project.image?.src ? (
+                      <Image
+                        className="project-card-image"
+                        src={project.image}
+                        alt={localizedTitle}
+                        width={project.image.width}
+                        height={project.image.height}
+                        sizes="(max-width: 900px) 60vw, 452px"
+                        quality={75}
+                        priority={index === 0}
+                        fetchPriority={index === 0 ? "high" : "auto"}
+                        loading={index === 0 ? "eager" : "lazy"}
+                      />
+                    ) : null}
                     {projectCardCaption ? (
                       <span className="project-card-caption" lang="en" dir="ltr">
                         <span className="project-card-caption-title">{projectCardCaption.title}</span>

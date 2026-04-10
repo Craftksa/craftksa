@@ -568,6 +568,7 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
   const isProject06 = project.slug === "project-06";
   const isProject07 = project.slug === "project-07";
   const isProject08 = project.slug === "project-08";
+  const isProject09 = project.slug === "project-09";
   const hasEditorialSections = Boolean(
     inspirationSection?.images?.[0] &&
       inspirationSection?.images?.[1] &&
@@ -586,7 +587,7 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
         ...(inspirationSection?.images || []),
         ...(conceptSection?.images || []),
       ]
-        .filter(Boolean)
+        .filter((image) => Boolean(image?.src))
         .map((image) => [image.src, image])
     ).values()
   );
@@ -606,6 +607,8 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
                 ? project07MosaicImages
                 : isProject08
                   ? project08MosaicImages
+                : isProject09
+                  ? projectGridImages
                 : projectGridImages;
   const project02GalleryImages = projectMosaicSource.map((image, index) => ({
     ...image,
