@@ -184,7 +184,7 @@ function getDesktopSpreadLayout(cards, heroRect, logoRect, topPadding, layoutVar
 }
 
 function getDockedControlBarPosition(heroRect, controlBarRect, isMobile) {
-  const topMargin = isMobile ? 38 : 22;
+  const topMargin = isMobile ? 38 : 54;
   const sideMargin = isMobile ? 12 : clampValue(heroRect.width * 0.04, 20, 38);
 
   return {

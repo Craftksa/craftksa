@@ -825,9 +825,10 @@ html[dir="ltr"] {
 /* ===== CONTROL BAR - DESKTOP ===== */
 .control-bar {
   position: absolute;
-  top: 108px;
-  left: 50%;
-  transform: translateX(-50%);
+  top: 54px;
+  right: clamp(20px, 4vw, 38px);
+  left: auto;
+  transform: none;
   width: var(--desktop-control-width);
   background: rgba(245, 238, 220, 0.68);
   color: #111;
