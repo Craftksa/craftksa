@@ -607,12 +607,10 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
     : showNextProject02Image;
   const project02LeftArrowLabel = isArabic ? "الصورة التالية" : "Previous image";
   const project02RightArrowLabel = isArabic ? "الصورة السابقة" : "Next image";
-  const heroPanelClassName = `case-study-panel case-study-hero-panel${
-    isProject02 ? " case-study-hero-panel-project-02" : ""
-  }${isProject04 ? " case-study-hero-panel-project-04" : ""}`;
-  const introClassName = `case-study-intro case-study-intro-primary${
-    isProject02 ? " case-study-intro-project-02" : ""
+  const heroPanelClassName = `case-study-panel case-study-hero-panel case-study-hero-panel-project-02${
+    isProject04 ? " case-study-hero-panel-project-04" : ""
   }`;
+  const introClassName = "case-study-intro case-study-intro-primary case-study-intro-project-02";
   const introSpacerClassName = `${introClassName} case-study-intro-spacer`;
 
   useEffect(() => {
