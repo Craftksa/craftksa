@@ -9,7 +9,7 @@ import SiteLogo from "./SiteLogo";
 import { homeContent } from "../lib/siteTranslations";
 
 const HERO_CARDS_REVEAL_DELAY_MS = 3000;
-const CONTROL_TOOLTIP_DISPLAY_MS = 4000;
+const CONTROL_TOOLTIP_DISPLAY_MS = 8000;
 const CONTROL_TOOLTIP_SESSION_KEY = "craft-home-control-tooltips-shown";
 
 function setCardPosition(hero, card, left, top) {
