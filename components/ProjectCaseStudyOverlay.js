@@ -279,16 +279,8 @@ const project06MosaicImages = [
     alt: { en: "Qassim Private Residence image 04", ar: "صورة من مشروع سكن القصيم الخاص 04" },
   },
   {
-    src: "/assets/images/p0605.webp",
-    alt: { en: "Qassim Private Residence image 05", ar: "صورة من مشروع سكن القصيم الخاص 05" },
-  },
-  {
     src: "/assets/images/p0606.webp",
     alt: { en: "Qassim Private Residence image 06", ar: "صورة من مشروع سكن القصيم الخاص 06" },
-  },
-  {
-    src: "/assets/images/p0607.webp",
-    alt: { en: "Qassim Private Residence image 07", ar: "صورة من مشروع سكن القصيم الخاص 07" },
   },
 ];
 const project07MosaicImages = [
@@ -353,14 +345,6 @@ const project08MosaicImages = [
   {
     src: "/assets/images/p0804.webp",
     alt: { en: "Private villa image 04", ar: "صورة من مشروع الفيلا الخاصة 04" },
-  },
-  {
-    src: "/assets/images/p0805.webp",
-    alt: { en: "Private villa image 05", ar: "صورة من مشروع الفيلا الخاصة 05" },
-  },
-  {
-    src: "/assets/images/p0806.webp",
-    alt: { en: "Private villa image 06", ar: "صورة من مشروع الفيلا الخاصة 06" },
   },
   {
     src: "/assets/images/p0807.webp",

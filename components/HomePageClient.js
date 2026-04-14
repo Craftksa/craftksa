@@ -10,6 +10,20 @@ import SiteLogo from "./SiteLogo";
 import { homeContent } from "../lib/siteTranslations";
 
 const HERO_CARDS_REVEAL_DELAY_MS = 3000;
+
+function CardToggleIcon() {
+  return (
+    <svg
+      className="card-toggle-icon"
+      viewBox="0 0 20 20"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M5 8l5 5 5-5" />
+    </svg>
+  );
+}
+
 function setCardPosition(hero, card, left, top) {
   if (!hero || !card || card.offsetParent === null) return;
 
@@ -232,8 +246,12 @@ export default function HomePageClient() {
       };
   const [areHeroCardsVisible, setAreHeroCardsVisible] = useState(false);
   const [isAboutExpanded, setIsAboutExpanded] = useState(false);
-  const [hasActivatedReorderIcon, setHasActivatedReorderIcon] = useState(false);
-  const isReorderIconSpread = hasActivatedReorderIcon;
+  const [openCards, setOpenCards] = useState({
+    contact: false,
+    about: false,
+    menu: false,
+    blog: false,
+  });
 
   const heroCardsRevealStyle = useMemo(
     () => ({
@@ -258,6 +276,17 @@ export default function HomePageClient() {
       router.prefetch(href);
     });
   }, [router]);
+
+  function toggleCard(cardKey) {
+    setOpenCards((current) => ({
+      ...current,
+      [cardKey]: !current[cardKey],
+    }));
+  }
+
+  function stopHeaderActionPropagation(event) {
+    event.stopPropagation();
+  }
 
   useEffect(() => {
     const controller = new AbortController();
@@ -806,7 +835,6 @@ export default function HomePageClient() {
       "click",
       (event) => {
         event.stopPropagation();
-        setHasActivatedReorderIcon(true);
         hasSpreadCards = true;
         cardOrderState = (cardOrderState + 1) % 4;
         applyCardOrderLayout();
@@ -888,6 +916,10 @@ export default function HomePageClient() {
     menuLanguage.language,
     blogLanguage.language,
     isAboutExpanded,
+    openCards.contact,
+    openCards.about,
+    openCards.menu,
+    openCards.blog,
   ]);
 
   return (
@@ -916,7 +948,11 @@ export default function HomePageClient() {
         aria-label={defaultContent.arrows.previous}
       ></button>
 
-      <div className="note-card" id="noteCard" style={heroCardsRevealStyle}>
+      <div
+        className={`note-card${openCards.contact ? "" : " is-collapsed"}`}
+        id="noteCard"
+        style={heroCardsRevealStyle}
+      >
         <div className="note-header" id="noteHeader">
           <div className="note-header-left">
             <span className="note-dot"></span>
@@ -925,75 +961,97 @@ export default function HomePageClient() {
             </span>
           </div>
 
-          <button
-            className="lang-toggle"
-            id="langToggle"
-            lang="en"
-            type="button"
-            onClick={contactLanguage.toggleLanguage}
-          >
-            {contactLanguage.isArabic ? "EN" : "AR"}
-          </button>
+          <div className="card-header-actions">
+            <button
+              type="button"
+              className="card-toggle-btn"
+              aria-expanded={openCards.contact}
+              aria-label={contactLanguage.isArabic ? "فتح البطاقة" : "Expand card"}
+              onMouseDown={stopHeaderActionPropagation}
+              onTouchStart={stopHeaderActionPropagation}
+              onClick={(event) => {
+                event.stopPropagation();
+                toggleCard("contact");
+              }}
+            >
+              <CardToggleIcon />
+            </button>
+            <button
+              className="lang-toggle"
+              id="langToggle"
+              lang="en"
+              type="button"
+              onMouseDown={stopHeaderActionPropagation}
+              onTouchStart={stopHeaderActionPropagation}
+              onClick={contactLanguage.toggleLanguage}
+            >
+              {contactLanguage.isArabic ? "EN" : "AR"}
+            </button>
+          </div>
         </div>
 
-        <div
-          className={`note-body${contactLanguage.isArabic ? " rtl" : ""}`}
-          id="noteBody"
-          lang={contactLanguage.language}
-          dir={contactLanguage.direction}
-        >
-          <p>
-            <a
-              className="note-link"
-              href="https://wa.me/966555364848"
-              target="_blank"
-              lang={contactLanguage.language}
-              dir={contactLanguage.direction}
-            >
-              {contactContent.phone}
-            </a>
-          </p>
+        <div className="card-content-shell">
+          <div
+            className={`note-body${contactLanguage.isArabic ? " rtl" : ""}`}
+            id="noteBody"
+            lang={contactLanguage.language}
+            dir={contactLanguage.direction}
+          >
+            <p>
+              <a
+                className="note-link"
+                href="https://wa.me/966555364848"
+                target="_blank"
+                lang={contactLanguage.language}
+                dir={contactLanguage.direction}
+              >
+                {contactContent.phone}
+              </a>
+            </p>
 
-          <p>
-            <a
-              className="note-link"
-              href="mailto:info@craftksa.com"
-              lang={contactLanguage.language}
-              dir={contactLanguage.direction}
-            >
-              {contactContent.email}
-            </a>
-          </p>
+            <p>
+              <a
+                className="note-link"
+                href="mailto:info@craftksa.com"
+                lang={contactLanguage.language}
+                dir={contactLanguage.direction}
+              >
+                {contactContent.email}
+              </a>
+            </p>
 
-          <br />
+            <br />
 
-          <p>
-            <a
-              className="note-link"
-              href="https://craftksa.com"
-              target="_blank"
-              lang={contactLanguage.language}
-              dir={contactLanguage.direction}
-            >
-              {contactContent.website}
-            </a>
-          </p>
+            <p>
+              <a
+                className="note-link"
+                href="https://craftksa.com"
+                target="_blank"
+                lang={contactLanguage.language}
+                dir={contactLanguage.direction}
+              >
+                {contactContent.website}
+              </a>
+            </p>
 
-          <br />
+            <br />
 
-          <div className="note-socials">
-            <a href="https://www.linkedin.com/company/craftksa/" target="_blank" lang="en">
-              in
-            </a>
-            <a href="https://www.instagram.com/craftksa_/" target="_blank" lang="en">
-              ig
-            </a>
+            <div className="note-socials">
+              <a href="https://www.linkedin.com/company/craftksa/" target="_blank" lang="en">
+                in
+              </a>
+              <a href="https://www.instagram.com/craftksa_/" target="_blank" lang="en">
+                ig
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
       <div
-        className={`note-card about-card${isAboutExpanded ? " is-expanded" : ""}`}
+        className={`note-card about-card${isAboutExpanded ? " is-expanded" : ""}${
+          openCards.about ? "" : " is-collapsed"
+        }`}
         id="aboutCard"
         style={heroCardsRevealStyle}
       >
@@ -1005,53 +1063,77 @@ export default function HomePageClient() {
             </span>
           </div>
 
-          <button
-            className="lang-toggle"
-            id="aboutLangToggle"
-            lang="en"
-            type="button"
-            onClick={aboutLanguage.toggleLanguage}
-          >
-            {aboutLanguage.isArabic ? "EN" : "AR"}
-          </button>
+          <div className="card-header-actions">
+            <button
+              type="button"
+              className="card-toggle-btn"
+              aria-expanded={openCards.about}
+              aria-label={aboutLanguage.isArabic ? "فتح البطاقة" : "Expand card"}
+              onMouseDown={stopHeaderActionPropagation}
+              onTouchStart={stopHeaderActionPropagation}
+              onClick={(event) => {
+                event.stopPropagation();
+                toggleCard("about");
+              }}
+            >
+              <CardToggleIcon />
+            </button>
+            <button
+              className="lang-toggle"
+              id="aboutLangToggle"
+              lang="en"
+              type="button"
+              onMouseDown={stopHeaderActionPropagation}
+              onTouchStart={stopHeaderActionPropagation}
+              onClick={aboutLanguage.toggleLanguage}
+            >
+              {aboutLanguage.isArabic ? "EN" : "AR"}
+            </button>
+          </div>
         </div>
 
-        <div className="about-inner">
-          <div
-            className={`note-body ${isAboutExpanded ? "expanded" : "collapsed"}${
-              aboutLanguage.isArabic ? " rtl" : ""
-            }`}
-            id="aboutBody"
-            lang={aboutLanguage.language}
-            dir={aboutLanguage.direction}
-          >
-            <p id="aboutHeading" lang={aboutLanguage.language} dir={aboutLanguage.direction}>
-              {aboutContent.heading}
-            </p>
+        <div className="card-content-shell">
+          <div className="about-inner">
+            <div
+              className={`note-body ${isAboutExpanded ? "expanded" : "collapsed"}${
+                aboutLanguage.isArabic ? " rtl" : ""
+              }`}
+              id="aboutBody"
+              lang={aboutLanguage.language}
+              dir={aboutLanguage.direction}
+            >
+              <p id="aboutHeading" lang={aboutLanguage.language} dir={aboutLanguage.direction}>
+                {aboutContent.heading}
+              </p>
 
-            <br />
+              <br />
 
-            <p id="aboutText" lang={aboutLanguage.language} dir={aboutLanguage.direction}>
-              {aboutContent.body}
-            </p>
+              <p id="aboutText" lang={aboutLanguage.language} dir={aboutLanguage.direction}>
+                {aboutContent.body}
+              </p>
+            </div>
+
+            <a
+              href="#"
+              className="note-link about-more"
+              id="aboutMore"
+              lang={aboutLanguage.language}
+              onClick={(event) => {
+                event.preventDefault();
+                setIsAboutExpanded((current) => !current);
+              }}
+            >
+              {isAboutExpanded ? aboutContent.less : aboutContent.more}
+            </a>
           </div>
-
-          <a
-            href="#"
-            className="note-link about-more"
-            id="aboutMore"
-            lang={aboutLanguage.language}
-            onClick={(event) => {
-              event.preventDefault();
-              setIsAboutExpanded((current) => !current);
-            }}
-          >
-            {isAboutExpanded ? aboutContent.less : aboutContent.more}
-          </a>
         </div>
       </div>
 
-      <div className="menu-card" id="menuCard" style={heroCardsRevealStyle}>
+      <div
+        className={`menu-card${openCards.menu ? "" : " is-collapsed"}`}
+        id="menuCard"
+        style={heroCardsRevealStyle}
+      >
         <div className="menu-header" id="menuHeader">
           <div className="menu-header-left">
             <span className="menu-dot"></span>
@@ -1060,32 +1142,56 @@ export default function HomePageClient() {
             </span>
           </div>
 
-          <button
-            className="lang-toggle"
-            id="menuLangToggle"
-            lang="en"
-            type="button"
-            onClick={menuLanguage.toggleLanguage}
-          >
-            {menuLanguage.isArabic ? "EN" : "AR"}
-          </button>
+          <div className="card-header-actions">
+            <button
+              type="button"
+              className="card-toggle-btn"
+              aria-expanded={openCards.menu}
+              aria-label={menuLanguage.isArabic ? "فتح البطاقة" : "Expand card"}
+              onMouseDown={stopHeaderActionPropagation}
+              onTouchStart={stopHeaderActionPropagation}
+              onClick={(event) => {
+                event.stopPropagation();
+                toggleCard("menu");
+              }}
+            >
+              <CardToggleIcon />
+            </button>
+            <button
+              className="lang-toggle"
+              id="menuLangToggle"
+              lang="en"
+              type="button"
+              onMouseDown={stopHeaderActionPropagation}
+              onTouchStart={stopHeaderActionPropagation}
+              onClick={menuLanguage.toggleLanguage}
+            >
+              {menuLanguage.isArabic ? "EN" : "AR"}
+            </button>
+          </div>
         </div>
 
-        <div
-          className={`menu-links${menuLanguage.isArabic ? " rtl" : ""}`}
-          id="menuLinks"
-          lang={menuLanguage.language}
-          dir={menuLanguage.direction}
-        >
-          {menuLinks.map((link) => (
-            <Link href={link.href} prefetch key={`${link.href}-${link.label}`}>
-              {link.label}
-            </Link>
-          ))}
+        <div className="card-content-shell">
+          <div
+            className={`menu-links${menuLanguage.isArabic ? " rtl" : ""}`}
+            id="menuLinks"
+            lang={menuLanguage.language}
+            dir={menuLanguage.direction}
+          >
+            {menuLinks.map((link) => (
+              <Link href={link.href} prefetch key={`${link.href}-${link.label}`}>
+                {link.label}
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
 
-      <div className="note-card blog-card" id="blogCard" style={heroCardsRevealStyle}>
+      <div
+        className={`note-card blog-card${openCards.blog ? "" : " is-collapsed"}`}
+        id="blogCard"
+        style={heroCardsRevealStyle}
+      >
         <div className="note-header" id="blogHeader">
           <div className="note-header-left">
             <span className="note-dot"></span>
@@ -1094,48 +1200,68 @@ export default function HomePageClient() {
             </span>
           </div>
 
-          <button
-            className="lang-toggle"
-            id="blogLangToggle"
-            lang="en"
-            type="button"
-            onClick={blogLanguage.toggleLanguage}
-          >
-            {blogLanguage.isArabic ? "EN" : "AR"}
-          </button>
+          <div className="card-header-actions">
+            <button
+              type="button"
+              className="card-toggle-btn"
+              aria-expanded={openCards.blog}
+              aria-label={blogLanguage.isArabic ? "فتح البطاقة" : "Expand card"}
+              onMouseDown={stopHeaderActionPropagation}
+              onTouchStart={stopHeaderActionPropagation}
+              onClick={(event) => {
+                event.stopPropagation();
+                toggleCard("blog");
+              }}
+            >
+              <CardToggleIcon />
+            </button>
+            <button
+              className="lang-toggle"
+              id="blogLangToggle"
+              lang="en"
+              type="button"
+              onMouseDown={stopHeaderActionPropagation}
+              onTouchStart={stopHeaderActionPropagation}
+              onClick={blogLanguage.toggleLanguage}
+            >
+              {blogLanguage.isArabic ? "EN" : "AR"}
+            </button>
+          </div>
         </div>
 
-        <div className="blog-inner">
-          <div
-            className={`note-body blog-body collapsed${blogPreview.direction === "rtl" ? " rtl" : ""}`}
-            id="blogBody"
-            lang={blogPreview.language}
-            dir={blogPreview.direction}
-          >
-            <Link
-              href={blogPreview.href}
-              className="blog-post-link note-link"
-              id="blogPostLink"
+        <div className="card-content-shell">
+          <div className="blog-inner">
+            <div
+              className={`note-body blog-body collapsed${blogPreview.direction === "rtl" ? " rtl" : ""}`}
+              id="blogBody"
               lang={blogPreview.language}
               dir={blogPreview.direction}
             >
-              {blogPreview.date ? (
-                <span className="blog-post-date" id="blogPostDate" lang="en">
-                  {blogPreview.date}
-                </span>
-              ) : null}
-              <span className="blog-post-title" id="blogPostTitle" lang={blogPreview.language}>
-                {blogPreview.title}
-              </span>
-              <p
-                className="blog-post-excerpt"
-                id="blogPostExcerpt"
+              <Link
+                href={blogPreview.href}
+                className="blog-post-link note-link"
+                id="blogPostLink"
                 lang={blogPreview.language}
                 dir={blogPreview.direction}
               >
-                {blogPreview.excerpt}
-              </p>
-            </Link>
+                {blogPreview.date ? (
+                  <span className="blog-post-date" id="blogPostDate" lang="en">
+                    {blogPreview.date}
+                  </span>
+                ) : null}
+                <span className="blog-post-title" id="blogPostTitle" lang={blogPreview.language}>
+                  {blogPreview.title}
+                </span>
+                <p
+                  className="blog-post-excerpt"
+                  id="blogPostExcerpt"
+                  lang={blogPreview.language}
+                  dir={blogPreview.direction}
+                >
+                  {blogPreview.excerpt}
+                </p>
+              </Link>
+            </div>
           </div>
         </div>
       </div>
@@ -1153,9 +1279,7 @@ export default function HomePageClient() {
               aria-label={defaultContent.controls.reorderCards}
             >
               <span
-                className={`icon-lines${isReorderIconSpread ? " is-spread" : ""}${
-                  areHeroCardsVisible ? " is-attention" : ""
-                }`}
+                className={`icon-lines${areHeroCardsVisible ? " is-attention" : ""}`}
                 aria-hidden="true"
               >
                 <span className="icon-line"></span>
