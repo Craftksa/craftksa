@@ -1,9 +1,13 @@
 ﻿"use client";
 
 import { useComponentLanguage } from "./useComponentLanguage";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 import { sharedPageMenu } from "../lib/siteTranslations";
 
 export default function PageMenuCard() {
+  const router = useRouter();
   const { language, isArabic, toggleLanguage } = useComponentLanguage();
   const content = sharedPageMenu[language];
   const links = content.links.some((link) => link.href === "/blog")
@@ -15,6 +19,12 @@ export default function PageMenuCard() {
           label: isArabic ? "المدونة" : "Blog",
         },
       ];
+
+  useEffect(() => {
+    links.forEach((link) => {
+      router.prefetch(link.href);
+    });
+  }, [links, router]);
 
   return (
     <div className="menu-card page-menu" id="pageMenuCard">
@@ -43,9 +53,9 @@ export default function PageMenuCard() {
         dir={isArabic ? "rtl" : "ltr"}
       >
         {links.map((link) => (
-          <a href={link.href} key={`${link.href}-${link.label}`}>
+          <Link href={link.href} prefetch key={`${link.href}-${link.label}`}>
             {link.label}
-          </a>
+          </Link>
         ))}
       </div>
     </div>

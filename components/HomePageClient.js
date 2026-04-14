@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { getBlogEntries } from "../lib/blogEntries";
 import { useComponentLanguage } from "./useComponentLanguage";
@@ -192,6 +193,7 @@ function getDockedControlBarPosition(heroRect, controlBarRect, isMobile) {
 }
 
 export default function HomePageClient() {
+  const router = useRouter();
   const contactLanguage = useComponentLanguage();
   const aboutLanguage = useComponentLanguage();
   const menuLanguage = useComponentLanguage();
@@ -250,6 +252,12 @@ export default function HomePageClient() {
     }),
     [areHeroCardsVisible]
   );
+
+  useEffect(() => {
+    ["/blog", "/services", "/projects"].forEach((href) => {
+      router.prefetch(href);
+    });
+  }, [router]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -753,7 +761,7 @@ export default function HomePageClient() {
       "click",
       (event) => {
         event.stopPropagation();
-        window.location.href = "/services";
+        router.push("/services");
       },
       { signal }
     );
@@ -852,7 +860,7 @@ export default function HomePageClient() {
       }
       controller.abort();
     };
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     const revealTimer = window.setTimeout(() => {
@@ -1070,9 +1078,9 @@ export default function HomePageClient() {
           dir={menuLanguage.direction}
         >
           {menuLinks.map((link) => (
-            <a href={link.href} key={`${link.href}-${link.label}`}>
+            <Link href={link.href} prefetch key={`${link.href}-${link.label}`}>
               {link.label}
-            </a>
+            </Link>
           ))}
         </div>
       </div>
