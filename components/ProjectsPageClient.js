@@ -56,9 +56,29 @@ export default function ProjectsPageClient() {
     let dragStartPosition = 0;
     let wasDragging = false;
     let animationFrameId = 0;
+    let dragFrameId = 0;
+    let resizeFrameId = 0;
+    let pendingDragClientX = 0;
     let pressedCardIndex = null;
+    let isMobileViewport = window.innerWidth <= 900;
+    let galleryStep = 0;
+    let dragUnit = 1;
 
     const projectCards = Array.from(projectsViewport.querySelectorAll(".project-card"));
+
+    function refreshGalleryMetrics() {
+      const viewportWidth = projectsViewport.clientWidth;
+      isMobileViewport = window.innerWidth <= 900;
+      galleryStep = isMobileViewport
+        ? Math.min(viewportWidth * 0.29, 96)
+        : Math.min(viewportWidth * 0.26, 268);
+      dragUnit = Math.max(
+        1,
+        isMobileViewport
+          ? Math.min(viewportWidth * 0.34, 118)
+          : Math.min(viewportWidth * 0.26, 268)
+      );
+    }
 
     function normalizePosition(value) {
       const total = projectCards.length;
@@ -96,11 +116,6 @@ export default function ProjectsPageClient() {
     }
 
     function updateGallery(position = currentProjectPosition) {
-      const viewportWidth = projectsViewport.clientWidth;
-      const step =
-        window.innerWidth <= 900
-          ? Math.min(viewportWidth * 0.29, 96)
-          : Math.min(viewportWidth * 0.26, 268);
       const nearestIndex = getNearestProjectIndex(position);
 
       projectCards.forEach((card, index) => {
@@ -118,18 +133,18 @@ export default function ProjectsPageClient() {
         let zIndex = 30;
 
         const clampedDistance = Math.min(distance, 1.4);
-        translateX = offset * step;
-        translateY = clampedDistance * (window.innerWidth <= 900 ? 8 : 18);
-        scale = 1 - clampedDistance * (window.innerWidth <= 900 ? 0.11 : 0.1);
-        opacity = 1 - clampedDistance * (window.innerWidth <= 900 ? 0.74 : 0.62);
+        translateX = offset * galleryStep;
+        translateY = clampedDistance * (isMobileViewport ? 8 : 18);
+        scale = 1 - clampedDistance * (isMobileViewport ? 0.11 : 0.1);
+        opacity = 1 - clampedDistance * (isMobileViewport ? 0.74 : 0.62);
         brightness = 1 - clampedDistance * 0.26;
         saturation = 1 - clampedDistance * 0.18;
         zIndex = Math.round(30 - clampedDistance * 10);
 
         if (!isVisible) {
-          translateX = offset > 0 ? step * 1.55 : step * -1.55;
-          translateY = window.innerWidth <= 900 ? 10 : 24;
-          scale = window.innerWidth <= 900 ? 0.84 : 0.82;
+          translateX = offset > 0 ? galleryStep * 1.55 : galleryStep * -1.55;
+          translateY = isMobileViewport ? 10 : 24;
+          scale = isMobileViewport ? 0.84 : 0.82;
           opacity = 0;
           brightness = 0.64;
           saturation = 0.74;
@@ -228,13 +243,6 @@ export default function ProjectsPageClient() {
       { signal }
     );
 
-    function getDragUnit() {
-      const viewportWidth = projectsViewport.clientWidth;
-      return window.innerWidth <= 900
-        ? Math.min(viewportWidth * 0.34, 118)
-        : Math.min(viewportWidth * 0.26, 268);
-    }
-
     function onGalleryPointerDown(event) {
       if (selectedProjectSlugRef.current) return;
       if (event.pointerType === "mouse" && event.button !== 0) return;
@@ -258,17 +266,38 @@ export default function ProjectsPageClient() {
     }
 
     function updateGalleryDrag(clientX) {
-      const deltaX = clientX - dragStartX;
-      if (Math.abs(deltaX) > 6) {
-        wasDragging = true;
-        wasDraggingRef.current = true;
+      pendingDragClientX = clientX;
+
+      if (dragFrameId) {
+        return;
       }
 
-      currentProjectPosition = dragStartPosition + (deltaX / getDragUnit());
-      updateGallery();
+      dragFrameId = requestAnimationFrame(() => {
+        dragFrameId = 0;
+        const deltaX = pendingDragClientX - dragStartX;
+        if (Math.abs(deltaX) > 6) {
+          wasDragging = true;
+          wasDraggingRef.current = true;
+        }
+
+        currentProjectPosition = dragStartPosition + (deltaX / dragUnit);
+        updateGallery();
+      });
     }
 
     function finishGalleryDrag() {
+      if (dragFrameId) {
+        cancelAnimationFrame(dragFrameId);
+        dragFrameId = 0;
+        const deltaX = pendingDragClientX - dragStartX;
+        if (Math.abs(deltaX) > 6) {
+          wasDragging = true;
+          wasDraggingRef.current = true;
+        }
+        currentProjectPosition = dragStartPosition + (deltaX / dragUnit);
+        updateGallery();
+      }
+
       isGalleryDragging = false;
       projectsViewport.classList.remove("is-dragging");
 
@@ -370,21 +399,33 @@ export default function ProjectsPageClient() {
     function resetProjectsGallery() {
       activeProjectIndex = 0;
       currentProjectPosition = 0;
+      refreshGalleryMetrics();
       updateGallery();
     }
 
     window.addEventListener(
       "resize",
       () => {
-        updateGallery();
+        if (resizeFrameId) {
+          return;
+        }
+
+        resizeFrameId = requestAnimationFrame(() => {
+          resizeFrameId = 0;
+          refreshGalleryMetrics();
+          updateGallery();
+        });
       },
       { signal }
     );
     window.addEventListener("pageshow", resetProjectsGallery, { signal });
+    refreshGalleryMetrics();
     resetProjectsGallery();
 
     return () => {
       cancelAnimationFrame(animationFrameId);
+      cancelAnimationFrame(dragFrameId);
+      cancelAnimationFrame(resizeFrameId);
       controller.abort();
     };
   }, [language]);

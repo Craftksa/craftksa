@@ -104,7 +104,9 @@
         filter 360ms ease,
         box-shadow 360ms ease,
         border-color 360ms ease;
-      will-change: transform, opacity;
+      will-change: transform, opacity, filter;
+      contain: paint;
+      backface-visibility: hidden;
       user-select: none;
       touch-action: none;
       -webkit-user-drag: none;
@@ -294,6 +296,7 @@
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-x: contain;
       overscroll-behavior-y: none;
+      will-change: scroll-position;
       scrollbar-width: thin;
       scrollbar-color: rgba(216, 118, 44, 0.35) rgba(255, 255, 255, 0.05);
       cursor: grab;
@@ -722,6 +725,7 @@
       -webkit-backdrop-filter: blur(4px);
       backdrop-filter: blur(4px);
       will-change: opacity, box-shadow;
+      contain: paint;
       transition:
         opacity 0.28s ease,
         box-shadow 0.28s ease,
@@ -868,6 +872,8 @@
       border: 1px solid rgba(255, 255, 255, 0.06);
       transform: translate3d(var(--project-grid-x, 0px), var(--project-grid-y, 0px), 0);
       z-index: var(--project-grid-z, 1);
+      will-change: transform;
+      contain: paint;
       transition:
         transform var(--project-grid-duration, 420ms) cubic-bezier(0.22, 1, 0.36, 1),
         box-shadow 420ms ease,

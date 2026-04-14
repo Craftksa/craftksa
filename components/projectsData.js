@@ -231,7 +231,7 @@ export const projects = [
         },
         logos: [
           {
-            src: "/assets/images/malqa_logo.jpg",
+            src: "/assets/images/malqa_logo.webp",
             alt: {
               en: "Malqa logo",
               ar: "شعار الملقا",
@@ -392,7 +392,7 @@ export const projects = [
         },
         logos: [
           {
-            src: "/assets/images/malqa_logo.jpg",
+            src: "/assets/images/malqa_logo.webp",
             alt: {
               en: "Malqa logo",
               ar: "شعار الملقا",
@@ -483,7 +483,7 @@ export const projects = [
       ar: "سكن القصيم الخاص",
     },
     image: {
-      src: "/assets/images/project06.png",
+      src: "/assets/images/project06.webp",
       width: 1024,
       height: 1536,
     },
@@ -498,7 +498,7 @@ export const projects = [
       },
       preserveIntroSpace: true,
       heroImage: {
-        src: "/assets/images/project06.png",
+        src: "/assets/images/project06.webp",
         alt: {
           en: "Main hero image of Qassim Private Residence",
           ar: "الصورة الرئيسية لمشروع سكن القصيم الخاص",
@@ -568,7 +568,7 @@ export const projects = [
       ar: "قصر القصيم",
     },
     image: {
-      src: "/assets/images/project07.png",
+      src: "/assets/images/project07.webp",
       width: 1024,
       height: 1536,
     },
@@ -583,7 +583,7 @@ export const projects = [
       },
       preserveIntroSpace: true,
       heroImage: {
-        src: "/assets/images/project07.png",
+        src: "/assets/images/project07.webp",
         alt: {
           en: "Main hero image of Qassim palace",
           ar: "الصورة الرئيسية لمشروع قصر القصيم",
@@ -642,7 +642,7 @@ export const projects = [
       ar: "فيلا خاصة",
     },
     image: {
-      src: "/assets/images/project08.png",
+      src: "/assets/images/project08.webp",
       width: 1122,
       height: 1402,
     },
@@ -657,7 +657,7 @@ export const projects = [
       },
       preserveIntroSpace: true,
       heroImage: {
-        src: "/assets/images/project08.png",
+        src: "/assets/images/project08.webp",
         alt: {
           en: "Main hero image of Private villa",
           ar: "الصورة الرئيسية لمشروع فيلا خاصة",
@@ -716,7 +716,7 @@ export const projects = [
       ar: "فيلا خاصة",
     },
     image: {
-      src: "/assets/images/project09.png",
+      src: "/assets/images/project09.webp",
       width: 1122,
       height: 1402,
     },

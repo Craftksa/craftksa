@@ -9,365 +9,365 @@ const PROJECT02_CARD_WIDTH = 220;
 const PROJECT02_CARD_HEIGHT = 186;
 const project01MosaicImages = [
   {
-    src: "/assets/images/al arid01.png",
+    src: "/assets/images/al arid01.webp",
     alt: { en: "AL Aarid project image 01", ar: "صورة من مشروع العارض 01" },
   },
   {
-    src: "/assets/images/al arid02.png",
+    src: "/assets/images/al arid02.webp",
     alt: { en: "AL Aarid project image 02", ar: "صورة من مشروع العارض 02" },
   },
   {
-    src: "/assets/images/al arid03.png",
+    src: "/assets/images/al arid03.webp",
     alt: { en: "AL Aarid project image 03", ar: "صورة من مشروع العارض 03" },
   },
   {
-    src: "/assets/images/al arid04.png",
+    src: "/assets/images/al arid04.webp",
     alt: { en: "AL Aarid project image 04", ar: "صورة من مشروع العارض 04" },
   },
   {
-    src: "/assets/images/al arid05.png",
+    src: "/assets/images/al arid05.webp",
     alt: { en: "AL Aarid project image 05", ar: "صورة من مشروع العارض 05" },
   },
   {
-    src: "/assets/images/al arid06.png",
+    src: "/assets/images/al arid06.webp",
     alt: { en: "AL Aarid project image 06", ar: "صورة من مشروع العارض 06" },
   },
   {
-    src: "/assets/images/al arid07.png",
+    src: "/assets/images/al arid07.webp",
     alt: { en: "AL Aarid project image 07", ar: "صورة من مشروع العارض 07" },
   },
   {
-    src: "/assets/images/al arid08.png",
+    src: "/assets/images/al arid08.webp",
     alt: { en: "AL Aarid project image 08", ar: "صورة من مشروع العارض 08" },
   },
 ];
 const project02MosaicImages = [
   {
-    src: "/assets/images/malqa01.jpeg",
+    src: "/assets/images/malqa01.webp",
     alt: { en: "Al Malqa project image 01", ar: "صورة من مشروع الملقا 01" },
   },
   {
-    src: "/assets/images/malqa02.jpeg",
+    src: "/assets/images/malqa02.webp",
     alt: { en: "Al Malqa project image 02", ar: "صورة من مشروع الملقا 02" },
   },
   {
-    src: "/assets/images/malqa03.jpeg",
+    src: "/assets/images/malqa03.webp",
     alt: { en: "Al Malqa project image 03", ar: "صورة من مشروع الملقا 03" },
   },
   {
-    src: "/assets/images/malqa04.jpeg",
+    src: "/assets/images/malqa04.webp",
     alt: { en: "Al Malqa project image 04", ar: "صورة من مشروع الملقا 04" },
   },
   {
-    src: "/assets/images/malqa05.jpg",
+    src: "/assets/images/malqa05.webp",
     alt: { en: "Al Malqa project image 05", ar: "صورة من مشروع الملقا 05" },
   },
   {
-    src: "/assets/images/malqa06.jpg",
+    src: "/assets/images/malqa06.webp",
     alt: { en: "Al Malqa project image 06", ar: "صورة من مشروع الملقا 06" },
   },
   {
-    src: "/assets/images/malqa07.jpg",
+    src: "/assets/images/malqa07.webp",
     alt: { en: "Al Malqa project image 07", ar: "صورة من مشروع الملقا 07" },
   },
   {
-    src: "/assets/images/malqa08.png",
+    src: "/assets/images/malqa08.webp",
     alt: { en: "Al Malqa project image 08", ar: "صورة من مشروع الملقا 08" },
   },
   {
-    src: "/assets/images/malqa09.png",
+    src: "/assets/images/malqa09.webp",
     alt: { en: "Al Malqa project image 09", ar: "صورة من مشروع الملقا 09" },
   },
   {
-    src: "/assets/images/malqa010.png",
+    src: "/assets/images/malqa010.webp",
     alt: { en: "Al Malqa project image 010", ar: "صورة من مشروع الملقا 010" },
   },
   {
-    src: "/assets/images/malqa011.png",
+    src: "/assets/images/malqa011.webp",
     alt: { en: "Al Malqa project image 011", ar: "صورة من مشروع الملقا 011" },
   },
   {
-    src: "/assets/images/malqa012.png",
+    src: "/assets/images/malqa012.webp",
     alt: { en: "Al Malqa project image 012", ar: "صورة من مشروع الملقا 012" },
   },
   {
-    src: "/assets/images/malqa013.png",
+    src: "/assets/images/malqa013.webp",
     alt: { en: "Al Malqa project image 013", ar: "صورة من مشروع الملقا 013" },
   },
   {
-    src: "/assets/images/malqa014.png",
+    src: "/assets/images/malqa014.webp",
     alt: { en: "Al Malqa project image 014", ar: "صورة من مشروع الملقا 014" },
   },
   {
-    src: "/assets/images/malqa017.png",
+    src: "/assets/images/malqa017.webp",
     alt: { en: "Al Malqa project image 017", ar: "صورة من مشروع الملقا 017" },
   },
   {
-    src: "/assets/images/malqa015.png",
+    src: "/assets/images/malqa015.webp",
     alt: { en: "Al Malqa project image 015", ar: "صورة من مشروع الملقا 015" },
   },
   {
-    src: "/assets/images/malqa016.png",
+    src: "/assets/images/malqa016.webp",
     alt: { en: "Al Malqa project image 016", ar: "صورة من مشروع الملقا 016" },
   },
   {
-    src: "/assets/images/malqa018.png",
+    src: "/assets/images/malqa018.webp",
     alt: { en: "Al Malqa project image 018", ar: "صورة من مشروع الملقا 018" },
   },
   {
-    src: "/assets/images/malqa019.png",
+    src: "/assets/images/malqa019.webp",
     alt: { en: "Al Malqa project image 019", ar: "صورة من مشروع الملقا 019" },
   },
   {
-    src: "/assets/images/malqa020.png",
+    src: "/assets/images/malqa020.webp",
     alt: { en: "Al Malqa project image 020", ar: "صورة من مشروع الملقا 020" },
   },
 ];
 const project03MosaicImages = [
   {
-    src: "/assets/images/Guest01.png",
+    src: "/assets/images/Guest01.webp",
     alt: { en: "The Guest Residence image 01", ar: "صورة من ذا جيست ريزيدنس 01" },
   },
   {
-    src: "/assets/images/Guest02.png",
+    src: "/assets/images/Guest02.webp",
     alt: { en: "The Guest Residence image 02", ar: "صورة من ذا جيست ريزيدنس 02" },
   },
   {
-    src: "/assets/images/Guest03.png",
+    src: "/assets/images/Guest03.webp",
     alt: { en: "The Guest Residence image 03", ar: "صورة من ذا جيست ريزيدنس 03" },
   },
   {
-    src: "/assets/images/Guest04.png",
+    src: "/assets/images/Guest04.webp",
     alt: { en: "The Guest Residence image 04", ar: "صورة من ذا جيست ريزيدنس 04" },
   },
   {
-    src: "/assets/images/Guest05.png",
+    src: "/assets/images/Guest05.webp",
     alt: { en: "The Guest Residence image 05", ar: "صورة من ذا جيست ريزيدنس 05" },
   },
   {
-    src: "/assets/images/Guest06.png",
+    src: "/assets/images/Guest06.webp",
     alt: { en: "The Guest Residence image 06", ar: "صورة من ذا جيست ريزيدنس 06" },
   },
   {
-    src: "/assets/images/Guest07.png",
+    src: "/assets/images/Guest07.webp",
     alt: { en: "The Guest Residence image 07", ar: "صورة من ذا جيست ريزيدنس 07" },
   },
   {
-    src: "/assets/images/Guest08.png",
+    src: "/assets/images/Guest08.webp",
     alt: { en: "The Guest Residence image 08", ar: "صورة من ذا جيست ريزيدنس 08" },
   },
   {
-    src: "/assets/images/Guest09.png",
+    src: "/assets/images/Guest09.webp",
     alt: { en: "The Guest Residence image 09", ar: "صورة من ذا جيست ريزيدنس 09" },
   },
   {
-    src: "/assets/images/Guest010.png",
+    src: "/assets/images/Guest010.webp",
     alt: { en: "The Guest Residence image 010", ar: "صورة من ذا جيست ريزيدنس 010" },
   },
 ];
 const project04MosaicImages = [
   {
-    src: "/assets/images/hitten01.png",
+    src: "/assets/images/hitten01.webp",
     alt: { en: "Hittin project image 01", ar: "صورة من مشروع حطين 01" },
   },
   {
-    src: "/assets/images/hitten02.png",
+    src: "/assets/images/hitten02.webp",
     alt: { en: "Hittin project image 02", ar: "صورة من مشروع حطين 02" },
   },
   {
-    src: "/assets/images/hitten04.png",
+    src: "/assets/images/hitten04.webp",
     alt: { en: "Hittin project image 04", ar: "صورة من مشروع حطين 04" },
   },
   {
-    src: "/assets/images/hitten05.png",
+    src: "/assets/images/hitten05.webp",
     alt: { en: "Hittin project image 05", ar: "صورة من مشروع حطين 05" },
   },
   {
-    src: "/assets/images/hitten06.png",
+    src: "/assets/images/hitten06.webp",
     alt: { en: "Hittin project image 06", ar: "صورة من مشروع حطين 06" },
   },
   {
-    src: "/assets/images/hitten07.png",
+    src: "/assets/images/hitten07.webp",
     alt: { en: "Hittin project image 07", ar: "صورة من مشروع حطين 07" },
   },
   {
-    src: "/assets/images/hitten08.png",
+    src: "/assets/images/hitten08.webp",
     alt: { en: "Hittin project image 08", ar: "صورة من مشروع حطين 08" },
   },
   {
-    src: "/assets/images/hitten09.png",
+    src: "/assets/images/hitten09.webp",
     alt: { en: "Hittin project image 09", ar: "صورة من مشروع حطين 09" },
   },
   {
-    src: "/assets/images/hitten010.png",
+    src: "/assets/images/hitten010.webp",
     alt: { en: "Hittin project image 010", ar: "صورة من مشروع حطين 010" },
   },
   {
-    src: "/assets/images/hitten011.png",
+    src: "/assets/images/hitten011.webp",
     alt: { en: "Hittin project image 011", ar: "صورة من مشروع حطين 011" },
   },
   {
-    src: "/assets/images/hitten012.png",
+    src: "/assets/images/hitten012.webp",
     alt: { en: "Hittin project image 012", ar: "صورة من مشروع حطين 012" },
   },
   {
-    src: "/assets/images/hitten013.png",
+    src: "/assets/images/hitten013.webp",
     alt: { en: "Hittin project image 013", ar: "صورة من مشروع حطين 013" },
   },
   {
-    src: "/assets/images/hitten014.png",
+    src: "/assets/images/hitten014.webp",
     alt: { en: "Hittin project image 014", ar: "صورة من مشروع حطين 014" },
   },
 ];
 const project05MosaicImages = [
   {
-    src: "/assets/images/VP01.png",
+    src: "/assets/images/VP01.webp",
     alt: { en: "Private villa image 01", ar: "صورة من مشروع الفيلا الخاصة 01" },
   },
   {
-    src: "/assets/images/VP02.png",
+    src: "/assets/images/VP02.webp",
     alt: { en: "Private villa image 02", ar: "صورة من مشروع الفيلا الخاصة 02" },
   },
   {
-    src: "/assets/images/PV03.png",
+    src: "/assets/images/PV03.webp",
     alt: { en: "Private villa image 03", ar: "صورة من مشروع الفيلا الخاصة 03" },
   },
   {
-    src: "/assets/images/PV04.png",
+    src: "/assets/images/PV04.webp",
     alt: { en: "Private villa image 04", ar: "صورة من مشروع الفيلا الخاصة 04" },
   },
   {
-    src: "/assets/images/PV05.png",
+    src: "/assets/images/PV05.webp",
     alt: { en: "Private villa image 05", ar: "صورة من مشروع الفيلا الخاصة 05" },
   },
   {
-    src: "/assets/images/PV06.png",
+    src: "/assets/images/PV06.webp",
     alt: { en: "Private villa image 06", ar: "صورة من مشروع الفيلا الخاصة 06" },
   },
   {
-    src: "/assets/images/PV07.png",
+    src: "/assets/images/PV07.webp",
     alt: { en: "Private villa image 07", ar: "صورة من مشروع الفيلا الخاصة 07" },
   },
   {
-    src: "/assets/images/PV8.png",
+    src: "/assets/images/PV8.webp",
     alt: { en: "Private villa image 08", ar: "صورة من مشروع الفيلا الخاصة 08" },
   },
   {
-    src: "/assets/images/PV09.jpg",
+    src: "/assets/images/PV09.webp",
     alt: { en: "Private villa image 09", ar: "صورة من مشروع الفيلا الخاصة 09" },
   },
   {
-    src: "/assets/images/PV010.png",
+    src: "/assets/images/PV010.webp",
     alt: { en: "Private villa image 010", ar: "صورة من مشروع الفيلا الخاصة 010" },
   },
 ];
 const project06MosaicImages = [
   {
-    src: "/assets/images/p0601.png",
+    src: "/assets/images/p0601.webp",
     alt: { en: "Qassim Private Residence image 01", ar: "صورة من مشروع سكن القصيم الخاص 01" },
   },
   {
-    src: "/assets/images/p0602.png",
+    src: "/assets/images/p0602.webp",
     alt: { en: "Qassim Private Residence image 02", ar: "صورة من مشروع سكن القصيم الخاص 02" },
   },
   {
-    src: "/assets/images/p0603.png",
+    src: "/assets/images/p0603.webp",
     alt: { en: "Qassim Private Residence image 03", ar: "صورة من مشروع سكن القصيم الخاص 03" },
   },
   {
-    src: "/assets/images/p0604.png",
+    src: "/assets/images/p0604.webp",
     alt: { en: "Qassim Private Residence image 04", ar: "صورة من مشروع سكن القصيم الخاص 04" },
   },
   {
-    src: "/assets/images/p0605.png",
+    src: "/assets/images/p0605.webp",
     alt: { en: "Qassim Private Residence image 05", ar: "صورة من مشروع سكن القصيم الخاص 05" },
   },
   {
-    src: "/assets/images/p0606.png",
+    src: "/assets/images/p0606.webp",
     alt: { en: "Qassim Private Residence image 06", ar: "صورة من مشروع سكن القصيم الخاص 06" },
   },
   {
-    src: "/assets/images/p0607.png",
+    src: "/assets/images/p0607.webp",
     alt: { en: "Qassim Private Residence image 07", ar: "صورة من مشروع سكن القصيم الخاص 07" },
   },
 ];
 const project07MosaicImages = [
   {
-    src: "/assets/images/p0701.png",
+    src: "/assets/images/p0701.webp",
     alt: { en: "Qassim palace image 01", ar: "صورة من مشروع قصر القصيم 01" },
   },
   {
-    src: "/assets/images/P0702.png",
+    src: "/assets/images/P0702.webp",
     alt: { en: "Qassim palace image 02", ar: "صورة من مشروع قصر القصيم 02" },
   },
   {
-    src: "/assets/images/P0703.png",
+    src: "/assets/images/P0703.webp",
     alt: { en: "Qassim palace image 03", ar: "صورة من مشروع قصر القصيم 03" },
   },
   {
-    src: "/assets/images/P0704.png",
+    src: "/assets/images/P0704.webp",
     alt: { en: "Qassim palace image 04", ar: "صورة من مشروع قصر القصيم 04" },
   },
   {
-    src: "/assets/images/P0705.png",
+    src: "/assets/images/P0705.webp",
     alt: { en: "Qassim palace image 05", ar: "صورة من مشروع قصر القصيم 05" },
   },
   {
-    src: "/assets/images/P0706.png",
+    src: "/assets/images/P0706.webp",
     alt: { en: "Qassim palace image 06", ar: "صورة من مشروع قصر القصيم 06" },
   },
   {
-    src: "/assets/images/P0707.png",
+    src: "/assets/images/P0707.webp",
     alt: { en: "Qassim palace image 07", ar: "صورة من مشروع قصر القصيم 07" },
   },
   {
-    src: "/assets/images/P0708.png",
+    src: "/assets/images/P0708.webp",
     alt: { en: "Qassim palace image 08", ar: "صورة من مشروع قصر القصيم 08" },
   },
   {
-    src: "/assets/images/P0709.png",
+    src: "/assets/images/P0709.webp",
     alt: { en: "Qassim palace image 09", ar: "صورة من مشروع قصر القصيم 09" },
   },
   {
-    src: "/assets/images/P0710.png",
+    src: "/assets/images/P0710.webp",
     alt: { en: "Qassim palace image 10", ar: "صورة من مشروع قصر القصيم 10" },
   },
   {
-    src: "/assets/images/P0711.png",
+    src: "/assets/images/P0711.webp",
     alt: { en: "Qassim palace image 11", ar: "صورة من مشروع قصر القصيم 11" },
   },
 ];
 const project08MosaicImages = [
   {
-    src: "/assets/images/p0801.png",
+    src: "/assets/images/p0801.webp",
     alt: { en: "Private villa image 01", ar: "صورة من مشروع الفيلا الخاصة 01" },
   },
   {
-    src: "/assets/images/p0802.png",
+    src: "/assets/images/p0802.webp",
     alt: { en: "Private villa image 02", ar: "صورة من مشروع الفيلا الخاصة 02" },
   },
   {
-    src: "/assets/images/p0803.png",
+    src: "/assets/images/p0803.webp",
     alt: { en: "Private villa image 03", ar: "صورة من مشروع الفيلا الخاصة 03" },
   },
   {
-    src: "/assets/images/p0804.png",
+    src: "/assets/images/p0804.webp",
     alt: { en: "Private villa image 04", ar: "صورة من مشروع الفيلا الخاصة 04" },
   },
   {
-    src: "/assets/images/p0805.png",
+    src: "/assets/images/p0805.webp",
     alt: { en: "Private villa image 05", ar: "صورة من مشروع الفيلا الخاصة 05" },
   },
   {
-    src: "/assets/images/p0806.png",
+    src: "/assets/images/p0806.webp",
     alt: { en: "Private villa image 06", ar: "صورة من مشروع الفيلا الخاصة 06" },
   },
   {
-    src: "/assets/images/p0807.png",
+    src: "/assets/images/p0807.webp",
     alt: { en: "Private villa image 07", ar: "صورة من مشروع الفيلا الخاصة 07" },
   },
   {
-    src: "/assets/images/p0808.png",
+    src: "/assets/images/p0808.webp",
     alt: { en: "Private villa image 08", ar: "صورة من مشروع الفيلا الخاصة 08" },
   },
 ];
@@ -437,8 +437,35 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
     let isDragging = false;
     let hasDragged = false;
     let suppressClick = false;
+    let scrollFrameId = 0;
+    let pendingScrollLeft = scrollElement.scrollLeft;
+
+    function flushQueuedScroll() {
+      if (!scrollFrameId) {
+        return;
+      }
+
+      cancelAnimationFrame(scrollFrameId);
+      scrollFrameId = 0;
+      scrollElement.scrollLeft = pendingScrollLeft;
+    }
+
+    function queueScroll(left) {
+      pendingScrollLeft = left;
+
+      if (scrollFrameId) {
+        return;
+      }
+
+      scrollFrameId = requestAnimationFrame(() => {
+        scrollFrameId = 0;
+        scrollElement.scrollLeft = pendingScrollLeft;
+      });
+    }
 
     function endDrag() {
+      flushQueuedScroll();
+
       if (pointerId !== null && scrollElement.hasPointerCapture(pointerId)) {
         scrollElement.releasePointerCapture(pointerId);
       }
@@ -487,7 +514,7 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
         suppressClick = true;
       }
 
-      scrollElement.scrollLeft = startScrollLeft - deltaX;
+      queueScroll(startScrollLeft - deltaX);
 
       if (hasDragged) {
         event.preventDefault();
@@ -518,7 +545,7 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
       }
 
       event.preventDefault();
-      scrollElement.scrollLeft += event.deltaY;
+      queueScroll(pendingScrollLeft + event.deltaY);
     }
 
     function onClickCapture(event) {
@@ -540,6 +567,9 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
 
     return () => {
       endDrag();
+      if (scrollFrameId) {
+        cancelAnimationFrame(scrollFrameId);
+      }
       scrollElement.removeEventListener("pointerdown", onPointerDown);
       scrollElement.removeEventListener("pointermove", onPointerMove);
       scrollElement.removeEventListener("pointerup", onPointerUp);

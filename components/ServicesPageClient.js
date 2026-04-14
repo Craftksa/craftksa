@@ -6,11 +6,11 @@ import { useComponentLanguage } from "./useComponentLanguage";
 import SiteLogo from "./SiteLogo";
 
 const serviceImageDimensions = {
-  "/assets/images/services01.jpg": { width: 736, height: 1104 },
-  "/assets/images/services02.png": { width: 1024, height: 1536 },
-  "/assets/images/services03.png": { width: 1024, height: 1536 },
-  "/assets/images/services04.png": { width: 1024, height: 1536 },
-  "/assets/images/services05.png": { width: 1024, height: 1536 },
+  "/assets/images/services01.webp": { width: 736, height: 1104 },
+  "/assets/images/services02.webp": { width: 1024, height: 1536 },
+  "/assets/images/services03.webp": { width: 1024, height: 1536 },
+  "/assets/images/services04.webp": { width: 1024, height: 1536 },
+  "/assets/images/services05.webp": { width: 1024, height: 1536 },
 };
 
 const serviceTileSlots = Array.from({ length: 8 }, (_, index) => ({
@@ -41,7 +41,7 @@ export default function ServicesPageClient() {
   const { language, isArabic, toggleLanguage, direction } = useComponentLanguage();
   const initialContent = initialServicesContent[language];
   const initialTitleIsCompact = isCompactServiceTitle(initialContent.title, language);
-  const [currentServiceImage, setCurrentServiceImage] = useState("/assets/images/services01.jpg");
+  const [currentServiceImage, setCurrentServiceImage] = useState("/assets/images/services01.webp");
   const servicesUi = isArabic
     ? {
         previousService: "الخدمة السابقة",
@@ -72,6 +72,7 @@ export default function ServicesPageClient() {
     const servicesCopy = document.querySelector(".services-copy");
     const serviceTitle = document.getElementById("serviceTitle");
     const serviceContent = document.getElementById("serviceContent");
+    const mobileViewportQuery = window.matchMedia("(max-width: 900px)");
 
     if (
       !mosaic ||
@@ -88,35 +89,35 @@ export default function ServicesPageClient() {
     const servicePagesByLanguage = {
       en: [
         {
-          image: "/assets/images/services01.jpg",
+          image: "/assets/images/services01.webp",
           title: "Project Planning & Management",
           bodyType: "paragraph",
           description:
             "Leading the project from kickoff to handover through precise execution plans, schedule control, and coordination across all parties to achieve the owner's goals efficiently.",
         },
         {
-          image: "/assets/images/services02.png",
+          image: "/assets/images/services02.webp",
           title: "Site Supervision",
           bodyType: "paragraph",
           description:
             "Continuous on-site presence to monitor progress against approved drawings and address remarks or delays immediately.",
         },
         {
-          image: "/assets/images/services03.png",
+          image: "/assets/images/services03.webp",
           title: "Reporting & Communication Management",
           bodyType: "paragraph",
           description:
             "Providing periodic reports that clearly show project progress, along with coordination meetings that support timely and informed decisions.",
         },
         {
-          image: "/assets/images/services04.png",
+          image: "/assets/images/services04.webp",
           title: "Cost Control & Payment Certificates",
           bodyType: "paragraph",
           description:
             "Reviewing contractor claims, verifying quantities, and linking payments to actual progress to maintain cost control and financial transparency.",
         },
         {
-          image: "/assets/images/services05.png",
+          image: "/assets/images/services05.webp",
           title: "Quality Control & Documentation",
           bodyType: "paragraph",
           description:
@@ -125,35 +126,35 @@ export default function ServicesPageClient() {
       ],
       ar: [
         {
-          image: "/assets/images/services01.jpg",
+          image: "/assets/images/services01.webp",
           title: "إدارة وتخطيط المشروع",
           bodyType: "paragraph",
           description:
             "قيادة المشروع من البداية حتى التسليم عبر إعداد خطط تنفيذ دقيقة، تنظيم الجدول الزمني، والتنسيق بين جميع الأطراف لضمان سير العمل بكفاءة وتحقيق أهداف المالك.",
         },
         {
-          image: "/assets/images/services02.png",
+          image: "/assets/images/services02.webp",
           title: "المتابعة الميدانية",
           bodyType: "paragraph",
           description:
             "حضور مستمر في الموقع لمتابعة سير الأعمال وفقًا للمخططات المعتمدة، ومعالجة أي ملاحظات أو تأخيرات بشكل فوري.",
         },
         {
-          image: "/assets/images/services03.png",
+          image: "/assets/images/services03.webp",
           title: "التقارير وإدارة التواصل",
           bodyType: "paragraph",
           description:
             "تقديم تقارير دورية توضح تقدم المشروع، مع عقد اجتماعات تنظيمية تضمن وضوح الرؤية واتخاذ القرارات في الوقت المناسب.",
         },
         {
-          image: "/assets/images/services04.png",
+          image: "/assets/images/services04.webp",
           title: "إدارة التكاليف والمستخلصات",
           bodyType: "paragraph",
           description:
             "مراجعة مستحقات المقاولين، تدقيق الكميات، وربط الدفعات بنسبة الإنجاز الفعلي لضمان ضبط التكاليف وتحقيق الشفافية المالية.",
         },
         {
-          image: "/assets/images/services05.png",
+          image: "/assets/images/services05.webp",
           title: "ضبط الجودة والتوثيق",
           bodyType: "paragraph",
           description:
@@ -302,7 +303,7 @@ export default function ServicesPageClient() {
     }
 
     function isMobileViewport() {
-      return window.matchMedia("(max-width: 900px)").matches;
+      return mobileViewportQuery.matches;
     }
 
     function shouldIgnoreServiceSwipeTarget(target) {
@@ -412,11 +413,15 @@ export default function ServicesPageClient() {
       let isDesktopAnimating = false;
       let activeIndex = Math.min(storyIndices[serviceIndex] || 0, slides.length - 1);
       const isRtl = isArabicContent();
+      let cachedTargets = [];
+      let moveFrameId = 0;
+      let pendingPointerClientX = 0;
+      let lastFocusedIndex = activeIndex;
 
       viewport.setAttribute("dir", isRtl ? "rtl" : "ltr");
 
       function isMobileStory() {
-        return window.matchMedia("(max-width: 900px)").matches;
+        return mobileViewportQuery.matches;
       }
 
       function getTargets() {
@@ -434,7 +439,7 @@ export default function ServicesPageClient() {
       }
 
       function getNearestIndex(translate) {
-        const targets = getTargets();
+        const targets = cachedTargets.length ? cachedTargets : getTargets();
         let nearestIndex = 0;
         let smallestDistance = Infinity;
 
@@ -452,6 +457,10 @@ export default function ServicesPageClient() {
       function clampTranslate(value) {
         const maxTranslate = Math.max(0, track.scrollWidth - viewport.clientWidth);
         return Math.min(Math.max(value, 0), maxTranslate);
+      }
+
+      function refreshTargets() {
+        cachedTargets = getTargets();
       }
 
       function setPreviewContent(preview, slide) {
@@ -575,6 +584,7 @@ export default function ServicesPageClient() {
       function syncToIndex(index, animate = true) {
         activeIndex = Math.min(Math.max(index, 0), slides.length - 1);
         storyIndices[serviceIndex] = activeIndex;
+        lastFocusedIndex = activeIndex;
 
         if (!isMobileStory()) {
           track.classList.remove("is-dragging");
@@ -585,8 +595,8 @@ export default function ServicesPageClient() {
           return;
         }
 
-        const targets = getTargets();
-        currentTranslate = targets[activeIndex] || 0;
+        refreshTargets();
+        currentTranslate = cachedTargets[activeIndex] || 0;
         track.classList.toggle("is-dragging", !animate);
         if (animate) {
           track.style.removeProperty("transition");
@@ -598,6 +608,24 @@ export default function ServicesPageClient() {
         syncDesktopPreviews();
       }
 
+      function applyDragMove() {
+        moveFrameId = 0;
+
+        if (!isMobileStory() || !isDraggingStory) {
+          return;
+        }
+
+        const deltaX = pendingPointerClientX - startX;
+        currentTranslate = clampTranslate(startTranslate - deltaX);
+        track.style.transform = `translateX(${-currentTranslate}px)`;
+
+        const nextFocusedIndex = getNearestIndex(currentTranslate);
+        if (nextFocusedIndex !== lastFocusedIndex) {
+          lastFocusedIndex = nextFocusedIndex;
+          updateStoryFocus(track, nextFocusedIndex);
+        }
+      }
+
       function onPointerDown(event) {
         if (!isMobileStory()) return;
         if (event.pointerType === "mouse" && event.button !== 0) return;
@@ -606,6 +634,7 @@ export default function ServicesPageClient() {
         pointerId = event.pointerId;
         startX = event.clientX;
         startTranslate = currentTranslate;
+        pendingPointerClientX = event.clientX;
         track.classList.add("is-dragging");
         track.style.transition = "none";
         viewport.setPointerCapture(pointerId);
@@ -615,15 +644,24 @@ export default function ServicesPageClient() {
         if (!isMobileStory()) return;
         if (!isDraggingStory || event.pointerId !== pointerId) return;
 
-        const deltaX = event.clientX - startX;
-        currentTranslate = clampTranslate(startTranslate - deltaX);
-        track.style.transform = `translateX(${-currentTranslate}px)`;
-        updateStoryFocus(track, getNearestIndex(currentTranslate));
+        pendingPointerClientX = event.clientX;
+
+        if (moveFrameId) {
+          return;
+        }
+
+        moveFrameId = requestAnimationFrame(applyDragMove);
       }
 
       function onPointerEnd(event) {
         if (!isMobileStory()) return;
         if (!isDraggingStory || event.pointerId !== pointerId) return;
+
+        if (moveFrameId) {
+          cancelAnimationFrame(moveFrameId);
+          moveFrameId = 0;
+          applyDragMove();
+        }
 
         isDraggingStory = false;
         track.classList.remove("is-dragging");
@@ -690,6 +728,9 @@ export default function ServicesPageClient() {
       });
 
       return () => {
+        if (moveFrameId) {
+          cancelAnimationFrame(moveFrameId);
+        }
         storyController.abort();
       };
     }

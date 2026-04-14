@@ -326,6 +326,7 @@ export default function HomePageClient() {
     const availableThemes = shouldUseMobileThemeSet ? mobileThemes : desktopThemes;
     const themes = shuffleArray(availableThemes);
     let currentTheme = 0;
+    let resizeFrameId = 0;
     let isDraggingCard = false;
     let isTouchInsideCardBody = false;
     let isTouchInsideOverlay = false;
@@ -451,6 +452,54 @@ export default function HomePageClient() {
       let offsetY = 0;
       let startPointerX = 0;
       let startPointerY = 0;
+      let dragFrameId = 0;
+      let pendingClientX = 0;
+      let pendingClientY = 0;
+      let dragBounds = null;
+
+      function createDragBounds() {
+        const heroRect = hero.getBoundingClientRect();
+        const cardRect = card.getBoundingClientRect();
+
+        return {
+          heroWidth: heroRect.width,
+          heroHeight: heroRect.height,
+          cardWidth: cardRect.width,
+          cardHeight: cardRect.height,
+        };
+      }
+
+      function clampDragPosition(left, top) {
+        if (!dragBounds) {
+          return { left, top };
+        }
+
+        return {
+          left: clampValue(left, 0, Math.max(0, dragBounds.heroWidth - dragBounds.cardWidth)),
+          top: clampValue(top, 0, Math.max(0, dragBounds.heroHeight - dragBounds.cardHeight)),
+        };
+      }
+
+      function flushQueuedMove() {
+        if (!dragFrameId) {
+          return;
+        }
+
+        cancelAnimationFrame(dragFrameId);
+        dragFrameId = 0;
+        applyQueuedMove();
+      }
+
+      function applyQueuedMove() {
+        dragFrameId = 0;
+
+        if (!isPointerDown) {
+          return;
+        }
+
+        const { left, top } = clampDragPosition(pendingClientX - offsetX, pendingClientY - offsetY);
+        setCardPosition(hero, card, left, top);
+      }
 
       function beginPointerDrag(clientX, clientY) {
         bringCardToFront(card);
@@ -460,6 +509,9 @@ export default function HomePageClient() {
         startPointerY = clientY;
         offsetX = clientX - card.offsetLeft;
         offsetY = clientY - card.offsetTop;
+        pendingClientX = clientX;
+        pendingClientY = clientY;
+        dragBounds = createDragBounds();
       }
 
       function moveCard(clientX, clientY) {
@@ -478,16 +530,26 @@ export default function HomePageClient() {
           card.style.transition = "none";
         }
 
-        setCardPosition(hero, card, clientX - offsetX, clientY - offsetY);
+        pendingClientX = clientX;
+        pendingClientY = clientY;
+
+        if (dragFrameId) {
+          return;
+        }
+
+        dragFrameId = requestAnimationFrame(applyQueuedMove);
       }
 
       function endPointerDrag() {
         if (!isPointerDown) return;
 
+        flushQueuedMove();
         suppressClick = hasDragged;
         isPointerDown = false;
         hasDragged = false;
         isDraggingCard = false;
+        dragBounds = null;
+        card.style.removeProperty("transition");
       }
 
       header.addEventListener(
@@ -760,12 +822,20 @@ export default function HomePageClient() {
     window.addEventListener(
       "resize",
       () => {
-        if (hasSpreadCards || isMobileViewport()) {
-          applyCardOrderLayout();
+        if (resizeFrameId) {
           return;
         }
 
-        keepAllCardsInBounds();
+        resizeFrameId = window.requestAnimationFrame(() => {
+          resizeFrameId = 0;
+
+          if (hasSpreadCards || isMobileViewport()) {
+            applyCardOrderLayout();
+            return;
+          }
+
+          keepAllCardsInBounds();
+        });
       },
       { signal }
     );
@@ -777,6 +847,9 @@ export default function HomePageClient() {
     }
 
     return () => {
+      if (resizeFrameId) {
+        window.cancelAnimationFrame(resizeFrameId);
+      }
       controller.abort();
     };
   }, []);
