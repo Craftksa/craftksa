@@ -1,21 +1,8 @@
-import fs from "node:fs";
-import path from "node:path";
-import ServicesPageClient from "../../components/ServicesPageClient";
+import { redirect } from "next/navigation";
+import { homePath, resolveLocale } from "../../lib/siteLocale";
+import { servicesHash } from "../../lib/siteTranslations";
 
-export const metadata = {
-  title: "Craft | Services",
-};
-
-const pageStyles = fs.readFileSync(
-  path.join(process.cwd(), "app", "services-page.css"),
-  "utf8"
-);
-
-export default function ServicesPage() {
-  return (
-    <>
-      <style>{pageStyles}</style>
-      <ServicesPageClient />
-    </>
-  );
+export default async function ServicesPage({ searchParams }) {
+  const { lang } = await searchParams;
+  redirect(homePath(resolveLocale(lang)) + servicesHash);
 }

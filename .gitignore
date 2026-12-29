@@ -1,4 +1,8 @@
-node_modules
-.next
-.env
+node_modules/
+.next/
+.env*
+!.env.example
 .DS_Store
+*.log
+/prev_logo_tmp.png
+/artifacts/

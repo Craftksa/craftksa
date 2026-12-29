@@ -1,10 +1,31 @@
+const isDevelopment = process.env.NODE_ENV === 'development';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: false,
   compress: true,
+  devIndicators: false,
   images: {
     formats: ['image/webp'],
     minimumCacheTTL: 60 * 60 * 24,
+  },
+  // Project photography lives in /assets/images_backup, but the case-study component still
+  // requests /assets/images/<file>. Serve the backup only when no file exists at the original path.
+  async rewrites() {
+    return {
+      afterFiles: [
+        {
+          source: '/assets/images_backup/logo.webp',
+          destination: '/assets/images/logo.webp',
+        },
+      ],
+      fallback: [
+        {
+          source: '/assets/images/:path*',
+          destination: '/assets/images_backup/:path*',
+        },
+      ],
+    };
   },
   async headers() {
     return [
@@ -14,7 +35,7 @@ const nextConfig = {
           {
             key: 'Content-Security-Policy',
             value:
-              "default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';",
+              `default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ''}; style-src 'self' 'unsafe-inline';`,
           },
           {
             key: 'X-Frame-Options',

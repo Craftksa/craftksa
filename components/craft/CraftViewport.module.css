@@ -1,0 +1,26 @@
+.viewport {
+  --gutter: clamp(16px, 4.5vw, 20px);
+  --gutter-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  --gutter-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+  --journal-columns: minmax(0, 1fr);
+  --journal-column-gap: 0px;
+}
+
+@media (min-width: 900px) {
+  .viewport {
+    --journal-columns: clamp(11rem, 20%, 18rem) minmax(0, 1fr);
+    --journal-column-gap: clamp(24px, 4vw, 68px);
+  }
+}
+
+@media (min-width: 768px) {
+  .viewport {
+    --gutter: clamp(24px, 3vw, 32px);
+  }
+}
+
+@media (min-width: 1100px) {
+  .viewport {
+    --gutter: clamp(40px, 3vw, 48px);
+  }
+}

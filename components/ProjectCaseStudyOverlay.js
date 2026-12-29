@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { guestResidenceTitleAr } from "./projectsData";
 import { useComponentLanguage } from "./useComponentLanguage";
 
 const PROJECT02_OVERVIEW_ROWS = 3;
@@ -126,43 +127,43 @@ const project02MosaicImages = [
 const project03MosaicImages = [
   {
     src: "/assets/images/Guest01.webp",
-    alt: { en: "The Guest Residence image 01", ar: "صورة من ذا جيست ريزيدنس 01" },
+    alt: { en: "The Guest Residence image 01", ar: `صورة من ${guestResidenceTitleAr} 01` },
   },
   {
     src: "/assets/images/Guest02.webp",
-    alt: { en: "The Guest Residence image 02", ar: "صورة من ذا جيست ريزيدنس 02" },
+    alt: { en: "The Guest Residence image 02", ar: `صورة من ${guestResidenceTitleAr} 02` },
   },
   {
     src: "/assets/images/Guest03.webp",
-    alt: { en: "The Guest Residence image 03", ar: "صورة من ذا جيست ريزيدنس 03" },
+    alt: { en: "The Guest Residence image 03", ar: `صورة من ${guestResidenceTitleAr} 03` },
   },
   {
     src: "/assets/images/Guest04.webp",
-    alt: { en: "The Guest Residence image 04", ar: "صورة من ذا جيست ريزيدنس 04" },
+    alt: { en: "The Guest Residence image 04", ar: `صورة من ${guestResidenceTitleAr} 04` },
   },
   {
     src: "/assets/images/Guest05.webp",
-    alt: { en: "The Guest Residence image 05", ar: "صورة من ذا جيست ريزيدنس 05" },
+    alt: { en: "The Guest Residence image 05", ar: `صورة من ${guestResidenceTitleAr} 05` },
   },
   {
     src: "/assets/images/Guest06.webp",
-    alt: { en: "The Guest Residence image 06", ar: "صورة من ذا جيست ريزيدنس 06" },
+    alt: { en: "The Guest Residence image 06", ar: `صورة من ${guestResidenceTitleAr} 06` },
   },
   {
     src: "/assets/images/Guest07.webp",
-    alt: { en: "The Guest Residence image 07", ar: "صورة من ذا جيست ريزيدنس 07" },
+    alt: { en: "The Guest Residence image 07", ar: `صورة من ${guestResidenceTitleAr} 07` },
   },
   {
     src: "/assets/images/Guest08.webp",
-    alt: { en: "The Guest Residence image 08", ar: "صورة من ذا جيست ريزيدنس 08" },
+    alt: { en: "The Guest Residence image 08", ar: `صورة من ${guestResidenceTitleAr} 08` },
   },
   {
     src: "/assets/images/Guest09.webp",
-    alt: { en: "The Guest Residence image 09", ar: "صورة من ذا جيست ريزيدنس 09" },
+    alt: { en: "The Guest Residence image 09", ar: `صورة من ${guestResidenceTitleAr} 09` },
   },
   {
     src: "/assets/images/Guest010.webp",
-    alt: { en: "The Guest Residence image 010", ar: "صورة من ذا جيست ريزيدنس 010" },
+    alt: { en: "The Guest Residence image 010", ar: `صورة من ${guestResidenceTitleAr} 010` },
   },
 ];
 const project04MosaicImages = [
@@ -398,11 +399,34 @@ function DetailIcon({ icon }) {
   );
 }
 
-export default function ProjectCaseStudyOverlay({ project, onClose }) {
+export default function ProjectCaseStudyOverlay({ project, onClose, locale, onLanguageChange }) {
   const closeButtonRef = useRef(null);
   const scrollRef = useRef(null);
-  const { language, isArabic, toggleLanguage } = useComponentLanguage();
+  const local = useComponentLanguage();
+  const language = locale ?? local.language;
+  const isArabic = language === "ar";
   const [activeImageId, setActiveImageId] = useState(null);
+  const arabicTitle = project?.detail?.title?.ar;
+  const location = project?.detail?.location;
+  const arabicLocation = location?.preview?.ar ?? location?.value?.ar;
+
+  useEffect(() => {
+    if (!isArabic || !arabicTitle) return;
+
+    const previousTitle = document.title;
+    const description = document.querySelector('meta[name="description"]');
+    const previousDescription = description?.content;
+    const title = `${arabicTitle} | كرافت`;
+    const summary = [arabicTitle, arabicLocation].filter(Boolean).join("، ");
+
+    document.title = title;
+    if (description) description.content = summary;
+
+    return () => {
+      if (document.title === title) document.title = previousTitle;
+      if (description?.content === summary) description.content = previousDescription;
+    };
+  }, [isArabic, arabicTitle, arabicLocation]);
 
   useEffect(() => {
     closeButtonRef.current?.focus();
@@ -589,7 +613,8 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
       conceptSection?.images?.[0]
   );
   const locationLabel = detail.location?.label?.[language] || detail.location?.label?.en || "";
-  const locationValue = detail.location?.value?.[language] || detail.location?.value?.en || "";
+  const locationValue = (isArabic ? arabicLocation : detail.location?.value?.[language])
+    || detail.location?.value?.en || "";
   const workScopeLabel = detail.workScope?.label?.[language] || detail.workScope?.label?.en || "";
   const workScopeValue = detail.workScope?.value?.[language] || detail.workScope?.value?.en || "";
   const infoHeading = detail.infoHeading?.[language] || detail.infoHeading?.en || "";
@@ -752,7 +777,7 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
         type="button"
         className="case-study-close"
         onClick={onClose}
-        aria-label={isArabic ? "Ø¥ØºÙ„Ø§Ù‚ ØªÙØ§ØµÙŠÙ„ Ø§Ù„Ù…Ø´Ø±ÙˆØ¹" : "Close project details"}
+        aria-label={isArabic ? "إغلاق تفاصيل المشروع" : "Close project details"}
       >
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d={isArabic ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"} />
@@ -762,8 +787,9 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
       <button
         type="button"
         className="lang-toggle case-study-lang-toggle"
-        onClick={toggleLanguage}
+        onClick={onLanguageChange ?? local.toggleLanguage}
         lang="en"
+        aria-label={isArabic ? "Switch to English" : "التبديل إلى العربية"}
       >
         {isArabic ? "EN" : "AR"}
       </button>
@@ -839,7 +865,9 @@ export default function ProjectCaseStudyOverlay({ project, onClose }) {
           <section className={heroPanelClassName} lang={language}>
             <div className="case-study-meta" dir={isArabic ? "rtl" : "ltr"} lang={language}>
               <h1 className="case-study-title" id="caseStudyTitle">
-                {detail.title[language]}
+                {isArabic && arabicTitle === detail.title.en
+                  ? <bdi lang="en">{arabicTitle}</bdi>
+                  : detail.title[language]}
               </h1>
               {detail.intro?.[language] ? (
                 <p className={introClassName}>

@@ -1,9 +1,14 @@
+const guestResidenceTitle = "The Guest Residence";
+// Proposed Arabic display name pending confirmation.
+export const guestResidenceTitleAr = "مشروع الضيافة السكني";
+const hittinTitleAr = "مشروع حطين السكني";
+
 export const projects = [
   {
     slug: "project-01",
     title: {
       en: "AL Aarid Private Palace",
-      ar: "قصر العارض الخاص",
+      ar: "قصر خاص",
     },
     image: {
       src: "/assets/images/project01.webp",
@@ -13,7 +18,7 @@ export const projects = [
     detail: {
       title: {
         en: "AL Aarid Private Palace",
-        ar: "قصر العارض الخاص",
+        ar: "قصر خاص",
       },
       intro: {
         en: "",
@@ -23,7 +28,7 @@ export const projects = [
         src: "/assets/images/project01.webp",
         alt: {
           en: "Main hero image of AL Aarid Private Palace",
-          ar: "الصورة الرئيسية لمشروع قصر العارض الخاص",
+          ar: "الصورة الرئيسية لمشروع القصر الخاص في العارض",
         },
       },
       location: {
@@ -35,6 +40,7 @@ export const projects = [
           en: "Riyadh, Saudi Arabia - AL Aarid",
           ar: "المملكة العربية السعودية، الرياض - العارض",
         },
+        preview: { ar: "الرياض — حي العارض" },
       },
       workScope: {
         label: {
@@ -87,7 +93,8 @@ export const projects = [
     slug: "project-02",
     title: {
       en: "Luxury Residential Villa",
-      ar: "قصر الملقا الخاص",
+      // Use the existing district-based label until the official name and property type are confirmed.
+      ar: "مشروع الملقا",
     },
     image: {
       src: "/assets/images/project02.webp",
@@ -97,7 +104,7 @@ export const projects = [
     detail: {
       title: {
         en: "Luxury Residential Villa",
-        ar: "قصر الملقا الخاص",
+        ar: "مشروع الملقا",
       },
       intro: {
         en: "A luxury residential palace in Al Malqa district, Riyadh, combining modern architectural design with the highest standards of quality and execution to deliver an elevated residential experience defined by luxury and precision in every detail.",
@@ -112,6 +119,7 @@ export const projects = [
           en: "Riyadh, Saudi Arabia - Al Malqa District",
           ar: "المملكة العربية السعودية، الرياض - حي الملقا",
         },
+        preview: { ar: "الرياض — حي الملقا" },
       },
       workScope: {
         label: {
@@ -127,7 +135,7 @@ export const projects = [
         src: "/assets/images/project02.webp",
         alt: {
           en: "Main hero image of Al Malqa Private Estate",
-          ar: "الصورة الرئيسية لمشروع فيلا سكنية فاخرة في حي الملقا",
+          ar: "الصورة الرئيسية لمشروع الملقا",
         },
       },
       heroOverlay: {
@@ -244,8 +252,8 @@ export const projects = [
   {
     slug: "project-03",
     title: {
-      en: "The Guest Residence",
-      ar: "ذا جيست ريزيدنس",
+      en: guestResidenceTitle,
+      ar: guestResidenceTitleAr,
     },
     image: {
       src: "/assets/images/project03.webp",
@@ -254,8 +262,8 @@ export const projects = [
     },
     detail: {
       title: {
-        en: "The Guest Residence",
-        ar: "ذا جيست ريزيدنس",
+        en: guestResidenceTitle,
+        ar: guestResidenceTitleAr,
       },
       intro: {
         en: "A modern luxury palace delivered by Craft with exceptional precision, premium materials, and a refined residential experience that reflects elegance and distinction.",
@@ -265,7 +273,7 @@ export const projects = [
         src: "/assets/images/project03.webp",
         alt: {
           en: "Main hero image of The Guest Residence",
-          ar: "الصورة الرئيسية لمشروع ذا جيست ريزيدنس",
+          ar: `الصورة الرئيسية — ${guestResidenceTitleAr}`,
         },
       },
       location: {
@@ -277,6 +285,7 @@ export const projects = [
           en: "Riyadh, Saudi Arabia",
           ar: "المملكة العربية السعودية، الرياض",
         },
+        preview: { ar: "الرياض" },
       },
       workScope: {
         label: {
@@ -329,7 +338,7 @@ export const projects = [
     slug: "project-04",
     title: {
       en: "Hittin Residence",
-      ar: "حطين ريزيدنس",
+      ar: hittinTitleAr,
     },
     image: {
       src: "/assets/images/project04.webp",
@@ -339,7 +348,7 @@ export const projects = [
     detail: {
       title: {
         en: "Hittin Residence",
-        ar: "حطين ريزيدنس",
+        ar: hittinTitleAr,
       },
       intro: {
         en: "A luxurious and elegant residential palace executed by Craft with premium finishes, precise delivery, and an exceptional living experience defined by quality and distinction.",
@@ -361,6 +370,7 @@ export const projects = [
           en: "Riyadh, Saudi Arabia - Hittin District",
           ar: "المملكة العربية السعودية، الرياض - حي حطين",
         },
+        preview: { ar: "الرياض — حي حطين" },
       },
       workScope: {
         label: {
@@ -439,6 +449,7 @@ export const projects = [
           en: "Al Qassim - Buraidah",
           ar: "القصيم - بريدة",
         },
+        preview: { ar: "بريدة — القصيم" },
       },
       workScope: {
         label: {
@@ -480,7 +491,7 @@ export const projects = [
     slug: "project-06",
     title: {
       en: "Qassim Private Residence",
-      ar: "سكن القصيم الخاص",
+      ar: "مسكن خاص",
     },
     image: {
       src: "/assets/images/project06.webp",
@@ -490,7 +501,7 @@ export const projects = [
     detail: {
       title: {
         en: "Qassim Private Residence",
-        ar: "سكن القصيم الخاص",
+        ar: "مسكن خاص",
       },
       intro: {
         en: "",
@@ -501,7 +512,7 @@ export const projects = [
         src: "/assets/images/project06.webp",
         alt: {
           en: "Main hero image of Qassim Private Residence",
-          ar: "الصورة الرئيسية لمشروع سكن القصيم الخاص",
+          ar: "الصورة الرئيسية لمشروع المسكن الخاص في القصيم",
         },
       },
       location: {
@@ -513,6 +524,7 @@ export const projects = [
           en: "Al Qassim - Buraidah",
           ar: "القصيم - بريدة",
         },
+        preview: { ar: "بريدة — القصيم" },
       },
       workScope: {
         label: {

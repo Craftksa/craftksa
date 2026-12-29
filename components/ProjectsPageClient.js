@@ -2,9 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { homePath } from "../lib/siteLocale";
 import ProjectCaseStudyOverlay from "./ProjectCaseStudyOverlay";
 import SiteLogo from "./SiteLogo";
 import { projects } from "./projectsData";
+import { useDocumentLanguage } from "./useDocumentLanguage";
 
 export default function ProjectsPageClient() {
   const language = "ar";
@@ -20,6 +22,8 @@ export default function ProjectsPageClient() {
   const activeProjectIndexRef = useRef(0);
   const wasDraggingRef = useRef(false);
   const animateToProjectRef = useRef(() => {});
+
+  useDocumentLanguage(language);
 
   function openProject(index) {
     const project = projects[index];
@@ -467,7 +471,7 @@ export default function ProjectsPageClient() {
 
   return (
     <>
-      <SiteLogo />
+      <SiteLogo href={homePath(language)} />
 
       <main className="projects-hero" lang={language} dir={direction}>
         <div className="projects-shell" lang={language}>
@@ -480,54 +484,8 @@ export default function ProjectsPageClient() {
             <div className="projects-viewport" id="projectsViewport" lang={language}>
               {projects.map((project, index) => {
                 const localizedTitle = project.title[language];
-                const projectCardCaption =
-                  project.slug === "project-01"
-                    ? {
-                        title: "AL Aarid Private Palace",
-                        subtitle: "",
-                      }
-                    : project.slug === "project-02"
-                    ? {
-                        title: project.detail?.heroOverlay?.title?.en || "Al Malqa Private Estate",
-                        subtitle:
-                          project.detail?.heroOverlay?.subtitle?.en || "Riyadh, Saudi Arabia",
-                      }
-                    : project.slug === "project-03"
-                      ? {
-                          title: "The Guest Residence",
-                          subtitle: "",
-                        }
-                    : project.slug === "project-04"
-                      ? {
-                          title: "Hittin Residence",
-                          subtitle: "",
-                        }
-                    : project.slug === "project-05"
-                      ? {
-                          title: "Private villa",
-                          subtitle: "",
-                        }
-                    : project.slug === "project-06"
-                      ? {
-                          title: "Qassim Private Residence",
-                          subtitle: "",
-                        }
-                    : project.slug === "project-07"
-                      ? {
-                          title: "Qassim palace",
-                          subtitle: "",
-                        }
-                    : project.slug === "project-08"
-                      ? {
-                          title: "Private villa",
-                          subtitle: "",
-                        }
-                    : project.slug === "project-09"
-                      ? {
-                          title: "Private villa",
-                          subtitle: "",
-                        }
-                    : null;
+                const location = project.detail?.location;
+                const captionLocation = location?.preview?.[language] ?? location?.value?.[language];
 
                 return (
                   <article
@@ -578,16 +536,13 @@ export default function ProjectsPageClient() {
                         loading={index === 0 ? "eager" : "lazy"}
                       />
                     ) : null}
-                    {projectCardCaption ? (
-                      <span className="project-card-caption" lang="en" dir="ltr">
-                        <span className="project-card-caption-title">{projectCardCaption.title}</span>
-                        {projectCardCaption.subtitle ? (
-                          <span className="project-card-caption-subtitle">
-                            {projectCardCaption.subtitle}
-                          </span>
-                        ) : null}
+                    <span className="project-card-caption">
+                      <span className="project-card-caption-title"
+                        lang={localizedTitle === project.title.en ? "en" : undefined}>
+                        {localizedTitle}
                       </span>
-                    ) : null}
+                      {captionLocation && <span className="project-card-caption-subtitle">{captionLocation}</span>}
+                    </span>
                   </article>
                 );
               })}
