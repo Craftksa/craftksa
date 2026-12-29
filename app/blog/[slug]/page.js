@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
+import Image from "next/image";
 import { notFound } from "next/navigation";
+import ArticleBody from "../../../components/ArticleBody";
 import JournalArticlePage from "../../../components/JournalArticlePage";
 import { resolveLocale } from "../../../lib/siteLocale";
 import {
@@ -28,8 +30,8 @@ export async function generateMetadata({ params, searchParams }) {
 
   const copy = getLocalizedBlogCopy(entry, locale);
   return {
-    title: `Craft | ${copy.title}`,
-    description: copy.excerpt,
+    title: copy.metaTitle ?? `Craft | ${copy.title}`,
+    description: copy.metaDescription ?? copy.excerpt,
   };
 }
 
@@ -56,7 +58,23 @@ export default async function BlogArticlePage({ params, searchParams }) {
           </p>
           <div className="internal-blog-copy" lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
             <h1>{copy.title}</h1>
-            {copy.content.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+            {entry.image.showInArticle && (
+              <Image
+                className="internal-blog-image"
+                src={entry.image.src}
+                alt={entry.image.alt[locale]}
+                width={entry.image.width}
+                height={entry.image.height}
+                sizes="(max-width: 899px) 100vw, 60rem"
+                priority
+              />
+            )}
+            <ArticleBody
+              content={copy.content}
+              references={entry.references}
+              referencesTitle={copy.referencesTitle}
+              referencesNote={copy.referencesNote}
+            />
           </div>
         </article>
       </JournalArticlePage>
